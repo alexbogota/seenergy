@@ -1,0 +1,63 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HomeSun from '../../components/tools/HomeSun.astro';
+import SunFigure from '../../components/SunFigure.astro';
+import PageList from '../../components/PageList.astro';
+import Art from '../../components/Art.astro';
+import { pagesOf } from '../../lib/pages';
+import { allCities } from '../../lib/pv';
+import { arts } from '../../lib/art';
+const solar = await pagesOf('balkonkraftwerk', 'de'), akku = await pagesOf('notstrom', 'de');
+const lands = new Set(allCities.map((c) => c.country)).size;
+// things on one baseline, each made of exactly the energy it uses
+const walk = ([
+  ['rechner/stromkosten', 'kettle', 'Ein Liter Tee', 'einmal kochen'], ['notstrom/welche-powerstation', 'wifi', 'WLAN', 'ein Tag'], ['rechner/laufzeit', 'fish', 'Aquarium', 'eine Nacht'],
+  ['rechner/laufzeit', 'laptop', 'Homeoffice', 'ein Tag'], ['notstrom/stromausfall', 'kuehlschrank', 'Kühlschrank', 'ein Tag'], ['notstrom/welche-powerstation', 'station', 'Powerstation', 'mittlere Größe'],
+] as const).map(([id, art, name, time]) => ({ href: `/de/${id}/`, art, name, time, n: arts[art].n }));
+---
+<Layout home title="See Energy: Balkonkraftwerk und Notstrom, im Maßstab gezeichnet" description="Balkonkraftwerk und Notstrom für Mietwohnung und kleines Haus. Regeln an der Quelle gelesen, ehrlich gerechnet und jede Zahl im selben Maßstab gezeichnet." sky="day">
+  <HomeSun lang="de" h1="Sieh, was ein Balkon voll Sonne schafft" lead="Balkonkraftwerk und Notstrom für Mietwohnung und kleines Haus. Jede Zahl auf dieser Seite ist im selben Maßstab gezeichnet: Du siehst die Antwort, bevor du sie liest." />
+  <section class="wrap" style="padding-block:clamp(3rem,7vw,5.5rem)">
+    <h2 style="margin:0">Module haben Tagschicht</h2>
+    <p class="measure">Ein Set am Geländer senkt die Rechnung jeden sonnigen Tag ein bisschen. Was erlaubt ist, was es in deiner Stadt bringt und wie du den Vermieter fragst.</p>
+    <PageList pages={solar.slice(0, 6)} />
+    <p><a href="/de/balkonkraftwerk/">Alle {solar.length} Seiten zum Balkonkraftwerk</a></p>
+  </section>
+
+  <section class="golden band">
+    <div class="wrap">
+      <div class="g2">
+        <div><h2 style="margin:0">Drei Städte, ein Jahr, ein Maßstab</h2>
+          <p>Jeder Strahl ist ein echter Tag Sonnenlicht aus Satellitendaten. Du kannst die Sonne deiner Stadt zeichnen, eine von {allCities.length} in {lands} Ländern, für jedes Jahr seit 1984 oder ab einem Geburtstag. Kostenlos, zum Aufhängen, Sticken und Verschenken.</p>
+          <p><a class="btn" href="/de/deine-sonne/">Zeichne deine Sonne</a></p></div>
+        <div class="three">{[['freiburg', 'Freiburg'], ['berlin', 'Berlin'], ['kiel', 'Kiel']].map(([id, n]) => <div><SunFigure city={id} name={n} caption={false} cls="use" size={300} from="2025-01-01" lang="de" /><span>{n}</span></div>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="night band">
+    <div class="wrap">
+      <h2 style="margin:0">Akkus übernehmen die Nacht</h2>
+      <p class="measure">Fällt das Netz aus, geht das Balkonkraftwerk mit. Was eine Wohnung am Laufen hält, ist ein Akku, und die Frage ist immer dieselbe: wie viel, wie lange? Jedes Bild besteht aus genau der Energie, die das Ding braucht.</p>
+      <ul class="walk">{walk.map((x) => <li><a href={x.href}><Art id={x.art} label={`${x.name}, ${x.time}: ${x.n} Quadrate, ${x.n * 10} Wattstunden`} /><b>{x.name}</b><span>{x.time}, {(x.n * 10).toLocaleString('de-DE')} Wh</span></a></li>)}</ul>
+      <PageList pages={akku} />
+      <p>Oder fang mit einem Rechner an: <a href="/de/rechner/laufzeit/">Wie lange hält die Powerstation?</a></p>
+      <div class="how">
+        <div><h3>Regeln an der Quelle</h3><p>Wir lesen das Gesetz oder die amtliche Seite, verlinken sie und schreiben das Datum dazu. <a href="/de/balkonkraftwerk/regeln/">Die Regeln fürs Balkonkraftwerk</a>.</p></div>
+        <div><h3>Rechnungen zum Prüfen</h3><p>Jede Tabelle und jeder Rechner folgt einer offenen Formel, die Verluste sind eingerechnet. <a href="/de/so-rechnen-wir/">So rechnen wir</a>.</p></div>
+        <div><h3>Was wir nicht wissen</h3><p>Jede Seite endet mit dem, was wir nicht geprüft haben. Niemand bezahlt dafür, genannt zu werden. <a href="/de/ueber-uns/">Wer wir sind</a>.</p></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+<style is:global>
+  .band { padding-block: clamp(3rem, 7vw, 6rem); }
+  .g2 { display: grid; gap: 2rem 3.5rem; align-items: center; }
+  @media (min-width: 60rem) { .g2 { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); } }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; font-weight: 640; text-align: center; } .three .scale { margin: 0 !important; } .three svg { width: 100%; }
+  .walk { list-style: none; padding: 0; margin: 2.6rem 0 1.4rem; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2.2rem 2.4rem; }
+  .walk li { margin: 0; } .walk a { color: inherit; text-decoration: none; display: grid; justify-items: start; } .walk b { margin-top: 0.8rem; font-stretch: 104%; line-height: 1.2; } .walk span { color: var(--soft); font-stretch: 88%; } .walk a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+  .walk .artfig svg { --k: 0.86; }
+  .how { display: grid; gap: 1.6rem 3rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+  .how h3 { margin: 0; } .how p { margin-top: 0.5rem; }
+</style>

@@ -2,12 +2,13 @@
 // Plain text pages: about, policies, legal.
 import Layout from './Layout.astro';
 import { site, type Sky } from '../lib/site';
+const de = Astro.url.pathname.startsWith('/de/');
 interface Props { title: string; h1?: string; description: string; lead?: string; sky?: Sky; stamp?: boolean }
 const { title, h1, description, lead, sky = 'day', stamp = false } = Astro.props;
 ---
 <Layout title={title} description={description} sky={sky}>
   <div class="wrap" style="padding-bottom:clamp(3rem,7vw,6rem)">
-    <header class="head" style="padding-top:clamp(1.5rem,4vw,3.4rem)"><h1>{h1 ?? title}</h1>{lead && <p class="answer">{lead}</p>}{stamp && <p class="stamp">Last updated {site.legalUpdated}.</p>}</header>
+    <header class="head" style="padding-top:clamp(1.5rem,4vw,3.4rem)"><h1>{h1 ?? title}</h1>{lead && <p class="answer">{lead}</p>}{stamp && <p class="stamp">{de ? `Stand: ${site.legalUpdatedDe}.` : `Last updated ${site.legalUpdated}.`}</p>}</header>
     <div class="prose measure" style="margin-top:clamp(1.6rem,4vw,2.6rem)"><slot /></div>
     <slot name="wide" />
   </div>

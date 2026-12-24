@@ -8,6 +8,7 @@ export const site = {
   // As long as this is null, the German pages are a preview: search engines are kept out even if "open" is true.
   impressum: null as null | { name: string; street: string; city: string; country: string },
   legalUpdated: 'December 24, 2026',
+  legalUpdatedDe: '24. Dezember 2026',
   checked: '2026-12-24',
 };
 

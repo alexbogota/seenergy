@@ -1,0 +1,42 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageList from '../../../components/PageList.astro';
+import Cost from '../../../components/tools/Cost.astro';
+import { prices, tariff } from '../../../lib/pv';
+import { refById } from '../../../lib/pages';
+import { fmtNum } from '../../../lib/energy';
+const names: Record<string, string> = { CA: 'Kalifornien', FL: 'Florida', HI: 'Hawaii', NY: 'New York', TX: 'Texas', WA: 'Washington' };
+const states = Object.entries(prices.states as Record<string, number>).filter(([k]) => names[k]).map(([k, v]) => ({ k, v, n: names[k] }));
+const p = tariff('DE')!.v;
+const eur = (w: number, h: number) => { const x = ((w * h * 365) / 1000) * p; return `${fmtNum(x, x < 10 ? 2 : 0, 'de', x < 10)} €`; };
+const table = [['Ein Watt, das nie schläft', 1, 24], ['WLAN-Router', 10, 24], ['LED-Lampe, 5 Stunden am Tag', 9, 5], ['Fernseher, 4 Stunden am Tag', 90, 4], ['Laptop, 8 Stunden am Tag', 30, 8], ['Kühlschrank, 200 kWh im Jahr', 23, 24], ['Aquarium', 65, 24], ['Mobiles Klimagerät, 60 Tage je 6 Stunden', 900, (60 * 6) / 365], ['Heizlüfter, 90 Tage je 4 Stunden', 2000, (90 * 4) / 365]] as [string, number, number][];
+const related = (await Promise.all(['rechner/ertrag', 'balkonkraftwerk/stromtarif', 'balkonkraftwerk/lohnt-sich', 'rechner/laufzeit'].map((id) => refById(id, 'de')))).filter(Boolean) as any[];
+---
+<Layout title="Stromkosten-Rechner: Was kostet das im Betrieb?" description="Gerät, Stunden und Strompreis wählen und sehen, was es im Monat und im Jahr kostet. Mit Durchschnittspreisen für 40 Länder und offener Formel." sky="day" kind="WebApplication" crumbs={[{ name: 'Rechner', href: '/de/rechner/' }]}>
+  <div class="wrap">
+    <p class="crumb" style="margin:0"><a href="/de/rechner/">Rechner</a></p>
+    <header class="head"><h1>Was kostet das im Betrieb?</h1>
+      <p class="answer">Wähl ein Gerät und wie lange es läuft. Jedes Quadrat sind 10 Wattstunden. So siehst du sofort, warum die Lampe nicht dein Problem ist und der Heizlüfter schon.</p></header>
+    <Cost lang="de" states={states} />
+    <section class="measure prose" style="padding-block:clamp(2.5rem,6vw,4.5rem) 0">
+      <h2 style="margin-top:0">Ein Jahr mit gewöhnlichen Dingen</h2>
+      <p>Bei {fmtNum(p * 100, 1, 'de')} Cent je Kilowattstunde.</p>
+      <div class="tbl"><table>
+        <thead><tr><th scope="col">Was</th><th scope="col" class="n">kWh im Jahr</th><th scope="col" class="n">Kosten im Jahr</th></tr></thead>
+        <tbody>{table.map(([n, w, h]) => <tr><th scope="row">{n}<br /><span class="soft small">{fmtNum(w, 0, 'de')} W</span></th><td class="n">{fmtNum((w * h * 365) / 1000, w * h < 100 ? 1 : 0, 'de')}</td><td class="n">{eur(w, h)}</td></tr>)}</tbody>
+      </table></div>
+      <h2>Die eine Regel, die sich lohnt</h2>
+      <p><strong>Ein Watt, das nie schläft, kostet {eur(1, 24)} im Jahr.</strong> Zieht ein Kasten in der Ecke Tag und Nacht 12 Watt, weißt du die Antwort ohne Rechner: rund {fmtNum(Math.round(((12 * 24 * 365) / 1000) * p), 0, 'de')} €.</p>
+      <h2>Wo du die Watt findest</h2>
+      <ul>
+        <li><strong>Auf dem Typenschild</strong>, wenn etwas heizt. Wasserkocher und Heizlüfter ziehen wirklich, was darauf steht.</li>
+        <li><strong>Auf dem Energielabel</strong> bei Kühlschrank und Fernseher. Dort steht der Verbrauch im Jahr oder je 1.000 Stunden. Kilowattstunden im Jahr geteilt durch 8,76 sind die Watt im Mittel.</li>
+        <li><strong>Mit einem Messgerät</strong> für alles andere. Lass es einen Tag am Gerät und teile die Wattstunden durch 24.</li>
+      </ul>
+      <h2>Was der Rechner weglässt</h2>
+      <p>Den Grundpreis. Du zahlst ihn, egal was läuft. Teilst du deine ganze Jahresrechnung durch die Kilowattstunden, steckt er im Preis mit drin, und das Ergebnis passt besser zu deinem Konto. Die Watt sind typische Werte, keine Messungen von uns.</p>
+      <p>Die Preise stammen für Deutschland vom <a href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/" rel="noopener">BDEW</a>, für das übrige Europa von <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table" rel="noopener">Eurostat</a>, für die USA von der <a href={prices.source} rel="noopener">EIA</a>.</p>
+    </section>
+    <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Passt dazu</h2><PageList pages={related} /></section>
+  </div>
+</Layout>

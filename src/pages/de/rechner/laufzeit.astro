@@ -1,0 +1,22 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageList from '../../../components/PageList.astro';
+import Runtime from '../../../components/tools/Runtime.astro';
+import { refById } from '../../../lib/pages';
+const related = (await Promise.all(['notstrom/welche-powerstation', 'notstrom/stromausfall', 'notstrom/ohne-steckdose', 'rechner/stromkosten'].map((id) => refById(id, 'de')))).filter(Boolean) as any[];
+---
+<Layout title="Powerstation-Rechner: Wie lange hält der Akku?" description="Powerstation wählen, Geräte ankreuzen und sehen, wie viele Stunden sie durchhält. Verluste und Eigenverbrauch der Station sind eingerechnet." sky="night" kind="WebApplication" crumbs={[{ name: 'Rechner', href: '/de/rechner/' }]}>
+  <div class="wrap">
+    <p class="crumb" style="margin:0"><a href="/de/rechner/">Rechner</a></p>
+    <header class="head"><h1>Wie lange hält die Powerstation?</h1>
+      <p class="answer">Jedes Fenster sind 10 Wattstunden. Kreuz an, was heute Nacht anbleibt, schieb die Uhr weiter und sieh zu, wie das Haus dunkel wird.</p></header>
+    <Runtime lang="de" />
+    <section class="measure" style="padding-block:clamp(2.5rem,6vw,4.5rem) 0">
+      <h2 style="margin-top:0">Was der Rechner mitzählt</h2>
+      <p>Er nimmt 85 Prozent von der Zahl auf dem Karton, weil zwischen Akku und Steckdose etwas zu Wärme wird. Dazu kommen 10 Watt für die Station selbst, deren Elektronik wach bleibt, solange die Steckdosen eingeschaltet sind. Darum hält ein kleiner Verbraucher wie der Router nicht so lange, wie eine einfache Division verspricht.</p>
+      <p>Die Watt in der Liste sind Mittelwerte. Ein Kühlschrank zieht viel mehr, solange der Kompressor läuft, und dazwischen nichts. Hast du ein Messgerät, trag deine eigenen Zahlen ein.</p>
+      <p>Für kleine Dinge nimm die USB- oder 12-Volt-Buchsen und schalte die Steckdosen der Station aus. Dann hältst du länger durch, als hier steht.</p>
+    </section>
+    <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Passt dazu</h2><PageList pages={related} /></section>
+  </div>
+</Layout>

@@ -1,0 +1,58 @@
+---
+import Text from '../../layouts/Text.astro';
+import { allCities, tariff } from '../../lib/pv';
+import { fmtNum } from '../../lib/energy';
+const lands = new Set(allCities.map((c) => c.country)).size;
+---
+<Text title="So rechnen wir" description="Die Formeln hinter jeder Tabelle und jedem Rechner: Laufzeit, Ertrag, 800-Watt-Grenze, Speicher und Stromkosten, mit Annahmen und Schwachstellen." lead="Jede Tabelle und jeder Rechner auf dieser Seite folgt den Formeln hier. Findest du einen Fehler, hast du ihn überall gefunden. Sag uns also bitte Bescheid.">
+  <h2 id="massstab">Der Maßstab</h2>
+  <p>Ein Quadrat sind 10 Wattstunden. Auf den Artikelseiten sind alle Quadrate gleich groß, du kannst also zwei beliebige Bilder vergleichen. Eine Ausnahme sind sehr große Ergebnisse in den Rechnern, dort schrumpfen die Quadrate. Die kleinen Zeichnungen folgen derselben Regel: 55 Quadrate im Kühlschrank stehen für 550 Wattstunden.</p>
+
+  <h2 id="laufzeit">Wie lange ein Akku hält</h2>
+  <p><strong>Stunden = Kapazität × 0,85 ÷ (Watt der Geräte + 10 W)</strong></p>
+  <ul>
+    <li><strong>Kapazität</strong> ist die Zahl auf dem Karton, in Wattstunden.</li>
+    <li><strong>0,85:</strong> Wir nehmen an, dass 85 Prozent davon an der Steckdose ankommen. Der Rest wird Wärme oder bleibt zum Schutz in den Zellen.</li>
+    <li><strong>Watt der Geräte</strong> sind Mittelwerte. Ein Kühlschrank zählt mit seinen Pausen.</li>
+    <li><strong>10 W</strong> braucht die Station für sich, solange ihre Steckdosen eingeschaltet sind. Für einen Kühlschrank ist das fast egal. Bei einem Router halbiert es die Zeit.</li>
+  </ul>
+  <p>An USB- und 12-Volt-Buchsen lassen wir die 10 Watt weg. Wir runden ab. Schwachstellen: alte Akkus, kalte Akkus und deine eigenen Geräte.</p>
+
+  <h2 id="solar">Was ein Modul macht</h2>
+  <p>Am Anfang steht das Sonnenlicht, das an jedem Tag der letzten 20 abgeschlossenen Jahre am Boden ankam, für {allCities.length} Städte in {lands} Ländern. Die Daten kommen aus dem Projekt POWER der NASA. Dann macht ein Programm für jeden Tag vier Dinge:</p>
+  <ol>
+    <li>Es teilt das Licht in einen direkten Teil, der Schatten wirft, und einen diffusen, der vom ganzen Himmel kommt. Je klarer der Tag, desto kleiner der diffuse Teil.</li>
+    <li>Es verteilt den Tag auf halbe Stunden, nach dem Stand der Sonne.</li>
+    <li>Es dreht das Licht auf das Modul: senkrecht mit 90 Grad oder schräg mit 30, nach Süden, Osten oder Westen. Vom Boden kommen 20 Prozent zurück.</li>
+    <li>Es nimmt 78 Prozent von dem, was auf dem Modul landet. Der Rest geht verloren durch Wärme, Kabel, Wechselrichter, Schmutz und ungleiche Zellen.</li>
+  </ol>
+  <p>Die Methode steht im Lehrbuch von Duffie und Beckman, „Solar Engineering of Thermal Processes“. Geprüft haben wir sie an <a href="https://pvwatts.nlr.gov/" rel="noopener">PVWatts</a>, dem Rechner eines staatlichen Labors in den USA: Für New York und Phoenix lagen unsere vier Ergebnisse höchstens 4 Prozent daneben. Für ein senkrechtes Modul mit 400 Watt am Südbalkon nennt die <a href="https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/steckersolar-solarstrom-vom-balkon-direkt-in-die-steckdose-44715" rel="noopener">Verbraucherzentrale</a> etwa 280 Kilowattstunden im Jahr. Wir kommen für Köln auf 279.</p>
+  <p>Alles das gilt bei freiem Himmel. Ein Balkon hat eine Decke, Seitenwände und Nachbarn. Dort ist es weniger, manchmal die Hälfte.</p>
+
+  <h2 id="wechselrichter">Was der Wechselrichter abschneidet</h2>
+  <p>In Deutschland und Österreich darf er 800 Watt abgeben, in der Schweiz 600. Hängen mehr Module daran, zählt jeder helle Moment einzeln. Darum zerlegt das Programm jeden Tag in sonnige und graue Zeiten, die zusammen das gemessene Licht ergeben, und wendet die Grenze auf beide an. Das ist gröber als der Rest. Ein paar Prozent mehr oder weniger sind möglich.</p>
+
+  <h2 id="ersparnis">Was es wert ist</h2>
+  <p><strong>Ersparnis = Ertrag × Anteil, den du selbst nutzt × Preis je Kilowattstunde</strong></p>
+  <p>Für Deutschland rechnen wir mit {fmtNum(tariff('DE')!.v * 100, 0, 'de')} Cent: Das ist der <a href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/" rel="noopener">BDEW-Durchschnitt für 2026</a> mit 37,3 Cent, abzüglich rund 1,5 Cent Entlastung ab Januar 2027. In den Tabellen nutzt du 65 Prozent selbst. Im Rechner sinkt der Vorschlag mit der Zahl der Module, und du kannst ihn ändern. Für Strom, der ins Netz fließt, zählen wir nichts, weil es im einfachen Verfahren nichts gibt. Preissteigerungen und Förderung rechnen wir nicht ein.</p>
+
+  <h2 id="speicher">Der Haushalt mit Speicher</h2>
+  <p>Für die Tabellen mit und ohne Speicher rechnet ein Programm 20 Jahre in halben Stunden durch. Die Annahmen:</p>
+  <ul>
+    <li><strong>Der Haushalt</strong> verbraucht 2.500 Kilowattstunden im Jahr. 110 Watt laufen immer. Vom Rest sind 40 Prozent Licht, Fernseher und Computer nach Tageszeit, 60 Prozent kurze Spitzen von 1.500 Watt: Herd, Wasserkocher, Waschmaschine.</li>
+    <li><strong>Der Speicher</strong> hat 1,8 Kilowattstunden nutzbar. Beim Laden und beim Entladen gehen je 10 Prozent verloren, und seine Elektronik braucht ständig 5 Watt.</li>
+    <li><strong>Er sitzt vor dem Wechselrichter</strong> und fängt auf, was dieser abschneiden würde. In die Wohnung gibt er zusammen mit den Modulen höchstens 800 Watt.</li>
+    <li><strong>Er folgt dem Verbrauch sofort.</strong> Echte Geräte brauchen dafür ein Messgerät am Zähler und reagieren mit Verzögerung.</li>
+  </ul>
+  <p>Schwachstellen: Kein Haushalt ist wie dieser, der Akku altert, und im Urlaub ist niemand da. Nimm die Tabelle als Größenordnung.</p>
+
+  <h2 id="stromkosten">Was ein Gerät kostet</h2>
+  <p><strong>Kosten im Jahr = Watt × Stunden am Tag × 365 ÷ 1.000 × Preis je Kilowattstunde</strong></p>
+  <p>Ein Liter Wasser von 20 auf 100 Grad braucht 93 Wattstunden. Ein echter Wasserkocher verliert etwas, wir rechnen mit 105.</p>
+
+  <h2 id="sonnen">Die Sonnen</h2>
+  <p>Tägliche Sonnenenergie am Boden seit dem 1. Januar 1984, aus dem Projekt POWER der NASA (Größe ALLSKY_SFC_SW_DWN), in Kilowattstunden je Quadratmeter und Tag. Sie wird aus Satellitenbildern und Wettermodellen für ein Gebiet von vielen Quadratkilometern berechnet, nicht in deiner Straße gemessen. Neue Tage kommen mit etwa einer Woche Verspätung. Wir holen sie jeden Montag. Die NASA empfiehlt diese Seite nicht.</p>
+
+  <h2 id="pruefung">Wie wir prüfen</h2>
+  <p>Ein Programm zählt bei jeder Änderung die Quadrate in den Zeichnungen. Stimmt eine Zahl nicht, geht die Seite nicht online. Ein zweites öffnet jede Woche die Quellen, die wir nennen, und sucht nach dem, was wir daraus übernommen haben.</p>
+</Text>

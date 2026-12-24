@@ -1,0 +1,59 @@
+---
+title: "Welche Powerstation brauche ich?"
+seo: "Welche Powerstation für die Wohnung? Größe und Laufzeit"
+short: "Welche Powerstation?"
+description: "Klein für WLAN und Licht, 1.000 Wattstunden für einen Tag Kühlschrank, 2.000 für zwei. Tabelle, Formel und Modelle mit Schuko-Steckdosen."
+line: 300, 1.000 oder 2.000 Wattstunden. Was jede Größe schafft, mit Tabelle.
+order: 3
+answer: |
+  **Für WLAN, Licht und Handys reichen 250 bis 500 Wattstunden. Soll der Kühlschrank einen Tag durchhalten, nimm 1.000. Für zwei Tage oder mehrere Geräte 2.000.** Wattstunden sagen, wie lange es reicht. Watt sagen, was du überhaupt einstecken darfst. Auf dem Karton steht meistens das Falsche groß.
+art: station
+artNote: Diese Station besteht aus 102 Quadraten, rund 1.000 Wh. Sie wiegt um die zwölf Kilo.
+plateTitle: Faustregeln
+plate:
+  - ["WLAN und Licht, ein Abend", "300 Wh"]
+  - ["Kühlschrank, ein Tag", "1.000 Wh"]
+  - ["Kühlschrank, zwei Tage", "2.000 Wh"]
+  - ["Kommt an der Steckdose an", "etwa 85 %"]
+related: [rechner/laufzeit, notstrom/stromausfall, notstrom/ohne-steckdose]
+sources:
+  - { t: "Stiftung Warentest: Powerstations im Test", u: "https://www.test.de/Powerstation-Test-6023127-0/", q: "Powerstation", n: "Von 2023, fünf von elf waren gut" }
+  - { t: "Vergleich dreier Powerstations mit 1.024 Wh, europäische Versionen", u: "https://www.drohnen.de/95981/ecoflow-bluetti-anker-vergleich/", q: "11,5 kg", n: "Stand 2. November 2026, zitiert auch Messungen des ADAC" }
+  - { t: "Netzwelt: Powerstations nach Größe", u: "https://www.netzwelt.de/schnaeppchen/262371-powerstation-angebote.html", q: "2.400 Watt" }
+gaps:
+  - "Wir haben keine Station gemessen. Die Angaben zu Watt und Gewicht stammen von Herstellern und Händlern."
+  - "Lautstärke, App und Service. Dafür brauchst du einen Test aus dem Labor. Der letzte, den wir kennen, ist von 2023."
+---
+
+## Zwei Zahlen, und beide zählen
+
+**Wattstunden (Wh)** sind der Tank. Doppelt so viele halten doppelt so lange.
+
+**Watt (W)** sind die Breite der Leitung. Ein Wasserkocher will 2.000 Watt, auch wenn er nur drei Minuten läuft. Eine Station mit 1.000 Watt schaltet dann ab, egal wie voll sie ist.
+
+## So lange hält sie
+
+<RunTable sizes={[288, 512, 1024, 2048]} loads={[{ name: 'Router', watts: 10 }, { name: 'Router und LED-Lampe', watts: 19 }, { name: 'Kühlschrank, 200 kWh im Jahr', watts: 23 }, { name: 'CPAP-Gerät mit Befeuchter', watts: 56 }, { name: 'Homeoffice: Laptop, Monitor, Router', watts: 65 }, { name: 'Fernseher und Router', watts: 100 }]} />
+
+Die Formel zum Nachrechnen: **Stunden = Wattstunden × 0,85 ÷ (Watt der Geräte + 10).** Die 0,85 stehen für Verluste. Laut dem Vergleich, den wir zitieren, kam der ADAC 2025 auf 10 bis 15 Prozent weniger, als auf dem Karton steht. Die 10 Watt braucht die Station für sich, solange ihre Steckdosen an sind. Manche Modelle brauchen deutlich mehr.
+
+Für dein eigenes Gerät gibt es [den Rechner](/de/rechner/laufzeit/).
+
+## Der Trick mit der USB-Buchse
+
+Ein Router braucht wenig. Trotzdem ist eine Station mit 1.000 Wattstunden nach 43 Stunden leer, weil sie für die Steckdose ständig ihren Wechselrichter laufen lässt. Viele Router laufen mit 12 Volt. Mit dem passenden Kabel an der 12-Volt-Buchse und ausgeschalteten Steckdosen hältst du etwa doppelt so lange durch. Prüf vorher Spannung und Stecker auf dem Netzteil des Routers.
+
+<Gear
+  look={[
+    '<strong>Schuko-Steckdosen</strong>, und zwar so viele, wie du brauchst. Europäische und amerikanische Versionen tragen denselben Namen.',
+    '<strong>Lithium-Eisenphosphat</strong> (LFP, LiFePO4). Diese Zellen halten mehr Ladungen aus und sind gutmütiger bei Hitze.',
+    '<strong>Dauerleistung über dem größten Gerät.</strong> Die Spitzenleistung auf dem Karton gilt nur für Sekunden.',
+    '<strong>Solareingang mit passender Spannung</strong>, wenn du ein Modul anschließen willst. <a href="/de/notstrom/balkonkraftwerk-bei-stromausfall/">Diese drei Zahlen vergleichen</a>.',
+    '<strong>Ein Gewicht, das du tragen kannst.</strong> 20 Kilo in den Keller sind leicht. Wieder hinauf im Dunkeln nicht.'
+  ]}
+  models={['small', 'mid', 'large']}
+/>
+
+## Aufbewahren
+
+Kühl und trocken, bei etwa halber Ladung, nicht neben der Heizung und nicht im heißen Auto. Alle drei Monate nachsehen und nachladen. Unter null Grad nicht laden.

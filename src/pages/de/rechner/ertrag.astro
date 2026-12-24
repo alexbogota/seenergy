@@ -1,0 +1,26 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageList from '../../../components/PageList.astro';
+import Earn from '../../../components/tools/Earn.astro';
+import { pvCities } from '../../../lib/pv';
+import { refById } from '../../../lib/pages';
+const lands = new Set(pvCities.map((c) => c.country)).size;
+const related = (await Promise.all(['balkonkraftwerk/lohnt-sich', 'balkonkraftwerk/ausrichten', 'balkonkraftwerk/wie-viele-module', 'balkonkraftwerk/speicher'].map((id) => refById(id, 'de')))).filter(Boolean) as any[];
+---
+<Layout title="Balkonkraftwerk-Rechner: Ertrag und Ersparnis in deiner Stadt" description={`Was bringt ein Balkonkraftwerk? Ertrag und Ersparnis für ${pvCities.length} Städte in ${lands} Ländern, mit Richtung, Schatten, 800-Watt-Grenze und offener Formel.`} sky="day" kind="WebApplication" crumbs={[{ name: 'Rechner', href: '/de/rechner/' }]}>
+  <div class="wrap">
+    <p class="crumb" style="margin:0"><a href="/de/rechner/">Rechner</a></p>
+    <header class="head"><h1>Was bringt ein Balkonkraftwerk in meiner Stadt?</h1>
+      <p class="answer">Wähl Land und Stadt und wie das Modul hängt. Du bekommst die Energie eines mittleren Tages in Quadraten, die Ersparnis im Jahr und die Formel mit deinen Zahlen.</p></header>
+    <Earn lang="de" />
+    <section class="measure" style="padding-block:clamp(2.5rem,6vw,4.5rem) 0">
+      <h2 style="margin-top:0">Woher die Zahlen kommen</h2>
+      <p>Der Ertrag ist aus den täglichen Sonnendaten der NASA gerechnet, Mittel der letzten 20 abgeschlossenen Jahre, auf das Modul gedreht und um 22 Prozent gekürzt für Wärme, Kabel und Wechselrichter. <a href="/de/so-rechnen-wir/#solar">Der Weg steht hier</a>. Zum Vergleich: Die Verbraucherzentrale nennt für ein Modul mit 400 Watt, senkrecht am Südbalkon, etwa 280 Kilowattstunden im Jahr. Der Rechner kommt für Köln auf 279.</p>
+      <p>Der Preis für Deutschland geht vom <a href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/" rel="noopener">BDEW-Durchschnitt für 2026</a> aus, abzüglich der Entlastung ab Januar 2027. Für Österreich und das übrige Europa ist es der Durchschnitt von <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table" rel="noopener">Eurostat</a>. Für die Schweiz bleibt das Feld leer, weil jede Gemeinde ihren eigenen Preis hat.</p>
+      <p>In Deutschland und Österreich darf der Wechselrichter 800 Watt abgeben, in der Schweiz 600. Hängst du mehr Module auf, zieht der Rechner ab, was an hellen Tagen <a href="/de/balkonkraftwerk/wie-viele-module/">abgeschnitten wird</a>.</p>
+      <p>Der Anteil, den du selbst verbrauchst, ist eine Schätzung und die wichtigste Zahl von allen. Der Vorschlag stammt aus unserem <a href="/de/so-rechnen-wir/#speicher">Modellhaushalt</a> mit 2.500 Kilowattstunden im Jahr: 65 Prozent bei zwei Modulen, knapp die Hälfte bei 2.000 Watt. Arbeitet tagsüber jemand zu Hause, ist es mehr, in einer leeren Wohnung weniger.</p>
+      <p>Deine Bäume, das Nachbarhaus und das Dach über dem Balkon kennt der Rechner nicht. Schau dir die Sonne im Winter an der Stelle an, bevor du irgendeiner Zahl glaubst.</p>
+    </section>
+    <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Passt dazu</h2><PageList pages={related} /></section>
+  </div>
+</Layout>

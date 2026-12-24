@@ -19,7 +19,7 @@ const data = { cities, lands, limits: clips.limits, sizes: clips.sizes, clip: Ob
     <div class="field"><label for="mount">{t('How they stand', 'Wie sie stehen')}</label><select id="mount" autocomplete="off"><option value="0">{t('Upright on a railing or wall', 'Senkrecht am Geländer oder an der Wand')}</option><option value="1">{t('Tilted at 30 degrees', 'Schräg, 30 Grad')}</option></select></div>
     <div class="field"><label for="dir">{t('Facing', 'Richtung')}</label><select id="dir" autocomplete="off"><option value="0">{t('South', 'Süden')}</option><option value="1">{t('East', 'Osten')}</option><option value="2">{t('West', 'Westen')}</option></select></div>
     <div class="field"><label for="shade">{t('Shade', 'Schatten')}</label><select id="shade" autocomplete="off"><option value="1">{t('None worth mentioning', 'Kaum')}</option><option value="0.8">{t('Some, for an hour or two', 'Etwas, ein bis zwei Stunden')}</option><option value="0.5">{t('A lot, half the day', 'Viel, den halben Tag')}</option></select></div>
-    <div class="field"><label for="use">{t('Used at home', 'Selbst verbraucht')}: <output id="usel"></output></label><input id="use" type="range" min="30" max="100" step="5" value={t('80', '70')} autocomplete="off" /><p class="hint" style="margin:0">{t('The rest flows to the grid, usually for nothing.', 'Der Rest fließt ins Netz, meist ohne Geld dafür.')}</p></div>
+    <div class="field"><label for="use">{t('Used at home', 'Selbst verbraucht')}: <output id="usel"></output></label><input id="use" type="range" min="30" max="100" step="5" value="80" autocomplete="off" /><p class="hint" id="usenote" style="margin:0"></p></div>
     <div class="field"><label for="rate">{t('Your price for one kWh', 'Dein Preis für eine kWh')}</label><div style="display:flex;gap:.6rem;align-items:center"><input id="rate" type="number" min="0" step="any" style="width:7.5rem" autocomplete="off" /><span id="unit"></span></div><p class="hint" id="ratenote" style="margin:0"></p></div>
     <div class="field"><label for="cost">{t('Price of the kit', 'Preis des Sets')}</label><div style="display:flex;gap:.6rem;align-items:center"><input id="cost" type="number" min="0" step="any" value={t('1500', '500')} style="width:8rem" autocomplete="off" /><span id="cur"></span></div></div>
   </div>
@@ -52,7 +52,15 @@ const data = { cities, lands, limits: clips.limits, sizes: clips.sizes, clip: Ob
   const rate = $<HTMLInputElement>('#rate'), cost = $<HTMLInputElement>('#cost');
   // Example prices of a kit in countries where we know what kits cost. Elsewhere the field starts empty.
   const kit: Record<string, number> = { US: 1500, DE: 500, AT: 500, GB: 500 };
-  let own = false, ownKit = false, land = '';
+  // How much of the output a home uses itself: our own simulation for 2,500 kWh a year (scripts/calc-storage.mjs), read off at half the panels for homes that use much more.
+  const big = ['US', 'CA', 'AU', 'NZ', 'NO', 'SE', 'FI', 'IS', 'AE', 'SA'], share: [number, number][] = [[100, 95], [200, 90], [400, 80], [800, 65], [1200, 57], [1600, 51], [2000, 47]];
+  const use = $<HTMLInputElement>('#use');
+  function setUse() {
+    const b = big.includes(chosen('city').land);
+    if (!ownUse) { const x = Number(v('#watts')) / (b ? 2 : 1), i = Math.max(0, share.findIndex(([w]) => w >= x) - 1), [w0, s0] = share[i], [w1, s1] = share[i + 1]; use.value = String(Math.round((s0 + ((s1 - s0) * (x - w0)) / (w1 - w0)) / 5) * 5); }
+    $('#usenote').textContent = `${ownUse ? '' : t(`Our guess for a home that uses about ${num(b ? 10000 : 2500)} kWh a year. `, `Unser Vorschlag für einen Haushalt mit etwa ${num(b ? 10000 : 2500)} kWh im Jahr. `)}${t('The rest flows to the grid, usually for nothing.', 'Der Rest fließt ins Netz, meist ohne Geld dafür.')}`;
+  }
+  let own = false, ownKit = false, ownUse = false, land = '';
   function setRate() {
     const c = chosen('city'), [cur, small, p] = D.lands[c.land], state = D.cities[c.id][8] as number;
     if (!own) { const x = state || (p ? p * (small ? 100 : 1) : 0); rate.value = x ? String(Math.round(x * 100) / 100) : ''; }
@@ -70,27 +78,29 @@ const data = { cities, lands, limits: clips.limits, sizes: clips.sizes, clip: Ob
     return a[i] + ((a[i + 1] - a[i]) * (w - s[i])) / (s[i + 1] - s[i]);
   }
   function calc() {
-    const c = chosen('city'), y = D.cities[c.id], [cur, small] = D.lands[c.land], div = small ? 100 : 1, w = Number(v('#watts')), mt = Number(v('#mount')), dir = Number(v('#dir')), sh = Number(v('#shade')), use = Number(v('#use')) / 100, r = Number(rate.value) || 0, k = Number(cost.value) || 0;
-    const per = y[mt * 3 + dir] as number, cut = sh < 1 ? 1 : pass(c.id, mt * 2 + (dir ? 1 : 0), w), kwh = (per * w * sh * cut) / 1000, day = (kwh * 1000) / 365, worth = (kwh * use * r) / div;
+    const c = chosen('city'), y = D.cities[c.id], [cur, small] = D.lands[c.land], div = small ? 100 : 1, w = Number(v('#watts')), mt = Number(v('#mount')), dir = Number(v('#dir')), sh = Number(v('#shade')), part = Number(use.value) / 100, r = Number(rate.value) || 0, k = Number(cost.value) || 0;
+    const per = y[mt * 3 + dir] as number, cut = sh < 1 ? 1 : pass(c.id, mt * 2 + (dir ? 1 : 0), w), kwh = (per * w * sh * cut) / 1000, day = (kwh * 1000) / 365, worth = (kwh * part * r) / div;
     const cash = (n: number) => money(Math.round(n), cur, l);
-    $('#wattsl').textContent = t(`${num(w)} W`, `${num(w)} Wp`); $('#usel').textContent = t(`${Math.round(use * 100)}%`, `${Math.round(use * 100)} %`);
+    $('#wattsl').textContent = t(`${num(w)} W`, `${num(w)} Wp`); $('#usel').textContent = t(`${Math.round(part * 100)}%`, `${Math.round(part * 100)} %`);
     $('#out').textContent = r ? t(`About ${cash(worth)} a year`, `Rund ${cash(worth)} im Jahr`) : t(`About ${num(Math.round(kwh))} kWh a year`, `Rund ${num(Math.round(kwh))} kWh im Jahr`);
-    const years = worth > 0 ? k / worth : Infinity, yy = years < 10 ? Math.ceil(years * 2) / 2 : Math.ceil(years);
+    const years = worth > 0 ? k / worth : Infinity, yy = years < 10 ? Math.ceil(years * 2 - 0.1) / 2 : Math.ceil(years - 0.1);
     $('#why').textContent = t(`${num(Math.round(kwh))} kWh a year in ${c.name}, ${num(Math.round(day / 10) * 10)} Wh on an average day.`, `${num(Math.round(kwh))} kWh im Jahr in ${c.name}, ${num(Math.round(day / 10) * 10)} Wh an einem mittleren Tag.`)
-      + (k && r ? ' ' + (years < 40 ? t(`A kit for ${cash(k)} pays for itself in about ${yy} ${yy === 1 ? 'year' : 'years'}.`, `Ein Set für ${cash(k)} hat sich nach etwa ${num(yy, 1)} ${yy === 1 ? 'Jahr' : 'Jahren'} bezahlt.`) : t('At this price the kit does not pay for itself.', 'Zu diesem Preis rechnet sich das Set nicht.')) : '');
+      + (r && w > 1000 && !ownKit && kit[c.land] ? t(' Type in the price of a set this big to see when it has paid for itself.', ' Trag den Preis eines so großen Sets ein, dann siehst du, wann es bezahlt ist.') : k && r ? ' ' + (years < 40 ? t(`A kit for ${cash(k)} pays for itself in about ${yy} ${yy === 1 ? 'year' : 'years'}.`, `Ein Set für ${cash(k)} hat sich nach etwa ${num(yy, 1)} ${yy === 1 ? 'Jahr' : 'Jahren'} bezahlt.`) : t('At this price the kit does not pay for itself.', 'Zu diesem Preis rechnet sich das Set nicht.')) : '');
     const s = squares(day / 10, 20, 12, 2), q = num(Math.round(day / 10));
     $('#day').innerHTML = `<svg width="${20 * 14}" height="${s.height + 2}" viewBox="-1 -1 ${20 * 14} ${s.height + 2}" role="img" aria-label="${t(`An average day: ${q} squares of 10 watt-hours`, `Ein mittlerer Tag: ${q} Quadrate zu 10 Wattstunden`)}"><path class="make" d="${s.d}"/></svg><p class="small soft" style="margin:.7rem 0 0">${t(`An average day: ${q} squares of 10 Wh. ${day >= 1200 ? `A refrigerator uses 120, so this is ${num(day / 1200, 1)} of them.` : 'An American refrigerator uses 120 in a day.'}`, `Ein mittlerer Tag: ${q} Quadrate zu 10 Wh. Ein Kühlschrank mit 200 kWh im Jahr braucht davon 55.`)}</p>`;
     const mon = (y[6 + mt] as number[]).map((x, i) => ((x * w * sh * cut) / N[i]) * (per / (y[mt * 3] as number)));
     $('#months').innerHTML = mon.map((x, i) => { const q = squares(x / 10, 5, 7, 1.4); return `<div><svg viewBox="0 0 41 ${Math.max(8, q.height)}" aria-hidden="true"><path d="${q.d}" fill="#e8900c"/></svg><span>${M[i]}</span></div>`; }).join('');
     $('#months').setAttribute('aria-label', `${t('Watt-hours on an average day', 'Wattstunden an einem mittleren Tag')}: ${mon.map((x, i) => `${M[i]} ${Math.round(x)}`).join(', ')}`);
-    $('#sum').textContent = `${num(per)} kWh ${t('per', 'je')} kW × ${num(w / 1000, 1)} kW${sh < 1 ? ` × ${num(sh, 1)} ${t('for shade', 'wegen Schatten')}` : ''}${cut < 0.995 ? ` × ${num(cut, 2)} ${t(`through a ${num(D.limits[c.land])} W inverter`, `durch einen Wechselrichter mit ${num(D.limits[c.land])} W`)}` : ''} = ${num(Math.round(kwh))} kWh.${r ? ` × ${t(`${Math.round(use * 100)}%`, `${Math.round(use * 100)} %`)} × ${num(r, 2)} ${coin(small) || cur} = ${cash(worth)}` : ''}`;
+    $('#sum').textContent = `${num(per)} kWh ${t('per', 'je')} kW × ${num(w / 1000, 1)} kW${sh < 1 ? ` × ${num(sh, 1)} ${t('for shade', 'wegen Schatten')}` : ''}${cut < 0.995 ? ` × ${num(cut, 2)} ${t(`through a ${num(D.limits[c.land])} W inverter`, `durch einen Wechselrichter mit ${num(D.limits[c.land])} W`)}` : ''} = ${num(Math.round(kwh))} kWh.${r ? ` × ${t(`${Math.round(part * 100)}%`, `${Math.round(part * 100)} %`)} × ${num(r, 2)} ${coin(small) || cur} = ${cash(worth)}` : ''}`;
     $('#src').textContent = t(`Average of the years ${D.year}.${dir ? ' Months for east and west are scaled from the yearly total.' : ''} Best month: ${M[mon.indexOf(Math.max(...mon))]}.`, `Mittel der Jahre ${D.year}.${dir ? ' Die Monate für Ost und West sind aus der Jahressumme umgerechnet.' : ''} Bester Monat: ${M[mon.indexOf(Math.max(...mon))]}.`)
       + (cut < 0.995 ? t(` What the inverter cuts off is an estimate: about ${Math.round((1 - cut) * 100)}%.`, ` Was der Wechselrichter abschneidet, ist geschätzt: etwa ${Math.round((1 - cut) * 100)} %.`) : '');
   }
   cityPick('city', l === 'de' ? ['DE', 'AT', 'CH'] : undefined);
-  $('#city').addEventListener('change', () => { own = false; setRate(); calc(); });
+  $('#city').addEventListener('change', () => { own = false; setRate(); setUse(); calc(); });
+  $('#watts').addEventListener('input', setUse);
+  use.addEventListener('input', () => { ownUse = true; setUse(); });
   rate.addEventListener('input', () => { own = true; setRate(); calc(); });
   cost.addEventListener('input', () => { ownKit = true; });
   $('#ps').addEventListener('input', calc);
-  setRate(); calc();
+  setRate(); setUse(); calc();
 </script>

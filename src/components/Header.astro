@@ -3,7 +3,7 @@ import Mark from './Mark.astro';
 import { sectionsOf } from '../lib/site';
 import { langOf, twinOf } from '../lib/i18n';
 const here = Astro.url.pathname, lang = langOf(here), de = lang === 'de', base = de ? '/de' : '';
-const links = [...sectionsOf(lang).filter((s) => s.menu).map((s) => ({ href: `${base}/${s.id}/`, name: s.name })), ...(de ? [{ href: '/de/deine-sonne/', name: 'Deine Sonne' }] : [{ href: '/about/', name: 'About' }])];
+const links = [...sectionsOf(lang).filter((s) => s.menu).map((s) => ({ href: `${base}/${s.id}/`, name: s.name })), ...(de ? [{ href: '/de/deine-sonne/', name: 'Sonne' }] : [{ href: '/about/', name: 'About' }])];
 const other = twinOf(here, lang) ?? (de ? '/' : '/de/');
 ---
 <header class="wrap top">

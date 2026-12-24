@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SunMaker from '../../components/tools/SunMaker.astro';
+import PageList from '../../components/PageList.astro';
+import { refById } from '../../lib/pages';
+const related = (await Promise.all(['rechner/ertrag', 'balkonkraftwerk/ausrichten', 'balkonkraftwerk/lohnt-sich'].map((id) => refById(id, 'de')))).filter(Boolean) as any[];
+---
+<Layout title="Zeichne deine Sonne: ein Strahl für jeden Tag" description="Land, Stadt und Jahr oder Geburtstag wählen und eine Sonne mit einem Strahl für jeden echten Tag bekommen. Kostenlos als SVG und PNG, zum Drucken und Sticken." sky="golden" kind="WebApplication">
+  <div class="wrap">
+    <header class="head" style="padding-top:clamp(1.5rem,4vw,3.4rem)"><h1>Zeichne deine Sonne</h1>
+      <p class="answer">Wähl ein Land und eine Stadt. Du bekommst einen Strahl für jeden Tag, so lang, wie der Tag dort hell war. Kostenlos, für Wände, Stickrahmen, Fenster und Haut.</p></header>
+    <SunMaker lang="de" />
+    <section class="measure" style="padding-block:clamp(2.5rem,6vw,4.5rem) 0">
+      <h2 style="margin-top:0">Was du damit darfst</h2>
+      <p>Drucken, sticken, ausschneiden, tätowieren, verschenken und ein paar Dinge verkaufen, die du von Hand damit gemacht hast. Um eines bitten wir: Wenn du die Vorlage selbst veröffentlichst, verlinke diese Seite. Die Daten kommen aus dem Projekt POWER der NASA und sind frei. Die NASA hat mit dieser Seite nichts zu tun und empfiehlt sie nicht.</p>
+      <h2>Für Rahmen, Fenster oder Nadel</h2>
+      <ul>
+        <li><strong>Sticken:</strong> Stil „Linie“, ein Strahl für jede Woche. 52 gerade Stiche sind ein Abend, 365 ein Winter.</li>
+        <li><strong>Plotter:</strong> das SVG eines Posterstils. Die Strahlen sind geschlossene Flächen.</li>
+        <li><strong>Tattoo:</strong> ein Strahl für jede Woche. Frag vorher, wie dünn eine Linie sein darf, damit sie hält.</li>
+        <li><strong>Großer Druck:</strong> Das PNG hat 2.400 mal 3.000 Pixel, scharf bis etwa 20 mal 25 Zentimeter und gut bis 40 mal 50. Für mehr nimm das SVG mit in den Copyshop.</li>
+      </ul>
+      <h2>Was die Länge bedeutet</h2>
+      <p>Die Sonnenenergie, die an diesem Tag auf einem Quadratmeter Boden ankam, in Kilowattstunden. Ein klarer Junitag bringt etwa acht, ein schwarzer im Dezember nicht einmal ein Zehntel davon. Alle Sonnen haben denselben Maßstab. Du kannst Freiburg neben Kiel legen.</p>
+    </section>
+    <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Passt dazu</h2><PageList pages={related} /></section>
+  </div>
+</Layout>

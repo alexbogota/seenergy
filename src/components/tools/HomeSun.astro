@@ -54,12 +54,12 @@ const data = Object.fromEntries(pvCities.map((c) => [c.id, c.lat < 0 ? -pv[c.id]
   const mins = (x: number) => Math.floor((x * 60) / 5) * 5;
   const things: [string, number, (h: number) => string][] = l === 'de' ? [
     ['Kühlschrank', 550, (x) => (x >= 1 ? 'ein ganzer Tag' : `${Math.floor(x * 24)} Stunden`)],
-    ['WLAN-Router', 240, (x) => (x >= 2 ? `ein Tag und ${Math.floor((x - 1) * 24)} Stunden dazu` : 'ein Tag')],
+    ['WLAN-Router', 240, (x) => (x >= 2 ? `${Math.floor(x)} Tage` : x >= 1 ? 'ein Tag' : `${Math.floor(x * 24)} Stunden`)],
     ['Arbeitstag am Laptop', 240, (x) => (x >= 1 ? (Math.floor(x) === 1 ? 'für eine Person' : `für ${Math.floor(x)} Personen`) : `${Math.floor(x * 8)} Stunden`)],
     ['Heizlüfter, eine Stunde', 2000, (x) => (x >= 1 ? 'die ganze Stunde' : `${mins(x)} Minuten`)],
   ] : [
     ['Refrigerator', 1200, (x) => (x >= 1 ? 'a whole day' : `${Math.floor(x * 24)} hours`)],
-    ['Wi-Fi router', 240, (x) => (x >= 2 ? `a day, and ${Math.floor((x - 1) * 24)} hours more` : 'a day')],
+    ['Wi-Fi router', 240, (x) => (x >= 2 ? `${Math.floor(x)} days` : x >= 1 ? 'a day' : `${Math.floor(x * 24)} hours`)],
     ['Laptop work day', 240, (x) => (x >= 1 ? `${Math.floor(x)} ${Math.floor(x) === 1 ? 'person' : 'people'}` : `${Math.floor(x * 8)} hours`)],
     ['Space heater, one hour', 1500, (x) => (x >= 1 ? 'the whole hour' : `${mins(x)} minutes`)],
   ];

@@ -26,7 +26,12 @@ export function cityPick(id: string, only?: string[]) {
     const list = rows.filter((r) => r[2] === cc).sort((a, b) => a[1].localeCompare(b[1], l));
     city.replaceChildren(...list.map((r) => { const o = new Option(r[3] ? `${r[1]}, ${r[3]}` : r[1], r[0], r[0] === pick, r[0] === pick); o.dataset.name = r[1]; return o; }));
   };
-  land.addEventListener('change', () => { fill(land.value, rows.find((r) => r[2] === land.value)![0]); city.dispatchEvent(new Event('change', { bubbles: true })); });
+  // "input" comes before "change" and before the tool around the fields hears of it, so the tool never sees a city of the old country.
+  const sync = () => {
+    if (rows.find((r) => r[0] === city.value)?.[2] === land.value) return;
+    fill(land.value, rows.find((r) => r[2] === land.value)![0]); city.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  land.addEventListener('input', sync); land.addEventListener('change', sync);
   const h = here(rows);
   if (h && h[0] !== city.value && (!only || only.includes(h[2]))) { land.value = h[2]; fill(h[2], h[0]); }
 }

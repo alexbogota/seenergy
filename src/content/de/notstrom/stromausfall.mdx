@@ -1,0 +1,70 @@
+---
+title: "Stromausfall: was zuerst, und was ein Akku kann"
+seo: "Stromausfall in der Wohnung: was tun, was vorher besorgen"
+short: "Stromausfall: was zuerst?"
+description: "Erst Licht, Wasser und Radio, dann ein Akku. Was Feuerwehren raten und wie lange Kühlschrank, WLAN und Lampe an einer Powerstation laufen."
+line: Die ersten zehn Minuten, der Vorrat und die Frage, wie lange der Akku hält.
+order: 1
+answer: |
+  **Das Wichtigste kostet wenig: Wasser, eine Taschenlampe, ein Radio mit Batterien, eine warme Decke.** Ein Akku kommt danach. Eine Powerstation mit 1.000 Wattstunden hält einen sparsamen Kühlschrank gut einen Tag kalt, oder Router und Lampe 30 Stunden wach. Heizen und kochen kann sie nicht.
+art: darkbulb
+artNote: Eine Lampe ohne ein einziges Quadrat. So sieht ein Stromausfall in unserem Maßstab aus.
+plateTitle: Am vollen Akku, 1.024 Wh
+plate:
+  - ["Router und LED-Lampe", "30 Stunden"]
+  - ["Kühlschrank", "26 Stunden"]
+  - ["Beides zusammen", "16 Stunden"]
+  - ["Heizlüfter, 2.000 W", "25 Minuten"]
+plateNote: "Kühlschrank mit 200 kWh im Jahr. Viele Stationen dieser Größe schaffen 2.000 W gar nicht."
+scale:
+  items:
+    - { name: "Kühlschrank", wh: 550, kind: use, note: "ein Tag" }
+    - { name: "WLAN-Router", wh: 240, kind: use, note: "ein Tag" }
+    - { name: "Zwei Handys", wh: 30, kind: use, note: "einmal voll" }
+    - { name: "LED-Lampe", wh: 45, kind: use, note: "ein Abend" }
+    - { name: "Powerstation", wh: 1024, kind: store, note: "mittlere Größe" }
+related: [notstrom/welche-powerstation, notstrom/balkonkraftwerk-bei-stromausfall, rechner/laufzeit]
+sources:
+  - { t: "Stadt Köln: sicher durch eine Krise", u: "https://www.stadt-koeln.de/politik-und-verwaltung/feuerwehr/74614/index.html", q: "2 Liter", n: "Vorrat für zehn Tage, mindestens drei" }
+  - { t: "Feuerwehr Heidelberg: Stromausfall", u: "https://www.heidelberg.de/Feuerwehr,Len/feuerwehr/Berufsfeuerwehr/stromausfall.html", q: "nur im Freien" }
+gaps:
+  - "Wie lange Lebensmittel in deinem Gerät sicher bleiben. In der Anleitung steht oft eine „Lagerzeit bei Störung“. Im Zweifel wegwerfen."
+  - "Medizinische Geräte. Wer auf eines angewiesen ist, klärt mit Praxis und Hersteller, was bei Stromausfall gilt. Bei Gefahr die 112 rufen."
+---
+
+## Die ersten zehn Minuten
+
+- [ ] Ist es nur bei dir dunkel? Schau in den Sicherungskasten und aus dem Fenster.
+- [ ] Herd, Bügeleisen und Heizgeräte ausschalten, damit sie nicht von selbst wieder angehen.
+- [ ] Kühlschrank und Gefrierfach zu lassen. Jedes Öffnen kostet Kälte.
+- [ ] Taschenlampe statt Kerze. Kerzen nie allein lassen.
+- [ ] Handy auf Stromsparen stellen und nur kurz telefonieren.
+- [ ] Bei den Nachbarn klingeln, vor allem bei denen, die allein sind oder im Aufzug stecken könnten.
+
+## Was vorher im Haus sein sollte
+
+Die Feuerwehr der Stadt Köln empfiehlt einen Vorrat für zehn Tage, mindestens aber für drei. Dazu gehören zwei Liter Wasser je Person und Tag und Lebensmittel, die du kalt essen kannst. Dann: Taschenlampen, Batterien, ein Radio, das ohne Steckdose läuft, warme Decken, deine Medikamente und etwas Bargeld. Das Radio ist wichtiger, als es klingt, denn bei einem langen Ausfall ist das Handynetz irgendwann weg.
+
+<div class="warn">
+
+**Nie in der Wohnung:** Grill, Campingkocher, Heizpilz, Stromerzeuger. Sie erzeugen Kohlenmonoxid. Das Gas ist unsichtbar, riecht nicht und tötet. Die Feuerwehr Heidelberg rät, Campingkocher und Stromerzeuger nur im Freien zu benutzen.
+
+</div>
+
+## Wie lange der Akku hält
+
+<RunTable loads={[{ name: 'Router und LED-Lampe', watts: 19 }, { name: 'Kühlschrank, 200 kWh im Jahr', watts: 23 }, { name: 'Router, Lampe und Kühlschrank', watts: 42 }, { name: 'Homeoffice: Laptop, Monitor, Router', watts: 65 }, { name: 'Fernseher und Router', watts: 100 }]} />
+
+Alte Kühlschränke brauchen das Zwei- bis Dreifache. Auf dem Energielabel steht der Verbrauch im Jahr. Teile ihn durch 8,76, dann hast du die Watt im Mittel: 200 Kilowattstunden sind 23 Watt.
+
+## Was er nicht schafft
+
+**Heizen.** Ein Heizlüfter zieht 2.000 Watt. Selbst wenn die Station das liefert, ist sie nach 25 Minuten leer. Eine Wärmflasche, eine Decke und ein gemeinsames Zimmer helfen länger.
+
+**Kochen.** Ein Liter Tee kostet etwa 105 Wattstunden, ein Zehntel der Station. Einmal am Tag geht das, wenn sie genug Watt für den Kocher hat. Ein Backofen geht nicht.
+
+**Die Zentralheizung.** Gastherme und Pumpe brauchen wenig Strom, sind aber fest angeschlossen. Daran arbeitet nur eine Elektrofachkraft, und zwar vor dem Ausfall.
+
+## Lohnt sich eine Station dafür?
+
+Nur für den einen großen Blackout ist sie teuer. Sinn ergibt sie, wenn du sie auch sonst benutzt: im Garten, beim Zelten, auf dem Balkon. [Welche Größe passt](/de/notstrom/welche-powerstation/), steht auf der nächsten Seite. Lade sie alle paar Monate nach, sonst ist sie leer, wenn du sie brauchst.

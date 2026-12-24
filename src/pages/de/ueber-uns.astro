@@ -1,0 +1,24 @@
+---
+import Text from '../../layouts/Text.astro';
+import { site } from '../../lib/site';
+import { anyLive } from '../../lib/partners';
+---
+<Text title="Über uns" description="See Energy erklärt Balkonkraftwerk und Notstrom für Leute ohne eigenes Dach. Regeln an der Quelle gelesen, jede Zahl im selben Maßstab gezeichnet." lead="Energie ist unsichtbar, und darum lässt sie sich so leicht schlecht verkaufen. Wir zeichnen sie. Ein Quadrat sind 10 Wattstunden, auf jeder Seite. Wer einmal einen Kühlschrank neben einem Handy in diesen Quadraten gesehen hat, dem kann eine Werbeseite weniger vormachen.">
+  <h2>Für wen das ist</h2>
+  <p>Für Leute, die zur Miete wohnen oder in einem kleinen Haus und die bei Solarstrom lange nicht mitmachen durften. Für alle, die wissen wollen, was ein Balkonkraftwerk wirklich bringt, bevor sie eines kaufen. Und für alle, die bei Stromausfall etwas am Laufen halten müssen: einen Kühlschrank, ein Aquarium, den Router für die Arbeit.</p>
+  <h2>Wie wir arbeiten</h2>
+  <ul>
+    <li>Regeln kommen aus dem Gesetz oder von einer amtlichen Seite, mit Link und Datum. Wo wir uns auf Berichte anderer stützen, steht das dabei.</li>
+    <li>Zahlen kommen aus einer Quelle, die wir nennen, oder aus einer Rechnung, die wir zeigen. <a href="/de/so-rechnen-wir/">Alle Formeln stehen auf einer Seite</a>.</li>
+    <li>Angaben zu Geräten stammen von Herstellern und Händlern. Wir haben sie nicht getestet. Wenn wir einmal etwas testen, siehst du die Messwerte.</li>
+    <li>Jede Seite endet mit dem, was wir nicht geprüft haben.</li>
+  </ul>
+  <h2>Wer dahintersteckt</h2>
+  <p>See Energy ist ein kleines unabhängiges Projekt, gestartet im Dezember 2026. Es gehört keinem Hersteller, keinem Shop, keinem Stromversorger und keinem Handwerksbetrieb. Wir sind keine Elektriker, Anwälte oder Ärzte, und wo eine Frage einen davon braucht, steht es da. Eine künstliche Intelligenz hilft bei Recherche, Rechnungen, Texten und Programmierung. Auf <a href="/">Englisch</a> ist die Seite größer: Dort geht es auch um die Regeln in den USA und Großbritannien.</p>
+  <h2>Womit wir Geld verdienen</h2>
+  {anyLive('de')
+    ? <p>Einige Links zu Shops bringen uns eine Provision, wenn du dort kaufst. Sie sind als Anzeige markiert und ändern weder eine Reihenfolge noch eine Zahl noch eine Meinung. Mehr unter <a href="/de/werbung/">Werbung und Links</a>.</p>
+    : <p>Heute mit nichts. Später sollen einige Links zu Shops eine Provision bringen, wenn du dort kaufst. Sie werden als Anzeige markiert und ändern weder eine Reihenfolge noch eine Zahl noch eine Meinung. Mehr unter <a href="/de/werbung/">Werbung und Links</a>.</p>}
+  <h2 id="kontakt">Schreib uns</h2>
+  <p>Eine falsche Zahl, eine geänderte Regel, eine Stadt, die fehlt, oder ein Gerät, das du gemessen hast: <a href={`mailto:${site.email}`}>{site.email}</a>. Ob deine Leitungen sicher sind oder dein Vertrag ein Modul erlaubt, können wir dir nicht sagen. Dafür gibt es Elektrofachbetriebe und Mietervereine.</p>
+</Text>

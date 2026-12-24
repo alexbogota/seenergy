@@ -1,0 +1,22 @@
+---
+import Text from '../../layouts/Text.astro';
+import { site } from '../../lib/site';
+const i = site.impressum;
+---
+<Text title="Impressum" description="Wer für die deutschen Seiten von See Energy verantwortlich ist und wie du uns erreichst." stamp>
+  {i
+    ? <>
+      <p><strong>Angaben nach § 5 Digitale-Dienste-Gesetz</strong></p>
+      <p>{i.name}<br />{i.street}<br />{i.city}<br />{i.country}</p>
+      <p>E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p>Verantwortlich für den Inhalt: {i.name}, Anschrift wie oben.</p>
+    </>
+    : <>
+      <p><strong>Die deutschen Seiten sind eine Vorschau.</strong> Sie sind für Suchmaschinen gesperrt, enthalten keine Werbung und verdienen kein Geld. Name und Anschrift des Betreibers stehen hier, bevor sie offiziell starten.</p>
+      <p>Bis dahin erreichst du uns unter <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </>}
+  <h2>Was diese Seite nicht ist</h2>
+  <p>Hier stehen allgemeine Informationen, keine Beratung in Elektro-, Rechts- oder Gesundheitsfragen. Wir prüfen sorgfältig und schreiben dazu, wann. Regeln und Preise ändern sich trotzdem. Bevor du Geld ausgibst oder etwas an der Elektrik machst, frag jemanden, der dafür geradesteht.</p>
+  <h2>Bilder und Daten</h2>
+  <p>Die Zeichnungen sind von uns. Die Sonnendaten kommen aus dem Projekt POWER der NASA, die mit dieser Seite nichts zu tun hat und sie nicht empfiehlt.</p>
+</Text>

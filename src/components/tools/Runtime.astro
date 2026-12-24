@@ -52,7 +52,7 @@ const models = (lang === 'de' ? stationsDe : stations).stations;
     const warn = $<HTMLElement>('#warn');
     warn.hidden = !(max && peak > max);
     if (!warn.hidden) warn.textContent = t(`Check the outlet power. Together these can ask for about ${num(Math.round(peak / 50) * 50)} W for a moment, and this station is rated for ${num(max)} W. It may switch off when the largest one starts.`, `Achte auf die Leistung. Zusammen können diese Geräte kurz etwa ${num(Math.round(peak / 50) * 50)} W ziehen, die Station ist für ${num(max)} W gebaut. Sie schaltet vielleicht ab, wenn das größte Gerät anläuft.`);
-    $('#sum').textContent = load ? `${num(wh)} Wh × ${num(0.85, 2)} ÷ (${num(load)} W + 10 W) = ${num(h, h < 10 ? 1 : 0)} ${t('hours', 'Stunden')}` : '';
+    $('#sum').textContent = load ? `${num(wh)} Wh × ${num(0.85, 2)} ÷ (${num(load)} W + 10 W) = ${num(h, h < 48 ? 1 : 0)} ${t('hours', 'Stunden')}` : '';
     // the building
     const n = Math.min(2000, Math.max(1, Math.round(wh / 10))), cols = n > 260 ? 20 : 12, P = n > 260 ? 13 : 22, S = P - (n > 260 ? 3 : 5);
     const rows = Math.ceil(n / cols), lost = Math.round(n * (1 - USABLE)), at = (Number(clock.value) / 100) * h, used = h ? Math.round((n - lost) * (at / h)) : 0;

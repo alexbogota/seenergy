@@ -1,0 +1,24 @@
+---
+import Text from '../../layouts/Text.astro';
+import { site } from '../../lib/site';
+const i = site.impressum;
+---
+<Text title="Datenschutz" description="See Energy hat keine Konten, keine Statistik und keine Werbeskripte. Was der Webhoster aufzeichnet, was in deinem Browser bleibt und welche Rechte du hast." stamp>
+  <p>Wir sammeln so wenig wie möglich. Es gibt keine Konten, keine Kommentare, keinen Newsletter, keine Statistik und keine Werbeskripte. Wir setzen keine Cookies und speichern nichts auf deinem Gerät. Darum siehst du hier auch keinen Cookie-Hinweis.</p>
+  <h2>Wer verantwortlich ist</h2>
+  {i
+    ? <p>{i.name}, {i.street}, {i.city}, {i.country}. E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    : <p>Die deutschen Seiten sind eine Vorschau. Name und Anschrift des Verantwortlichen stehen vor dem Start im <a href="/de/impressum/">Impressum</a>. Bis dahin erreichst du uns unter <a href={`mailto:${site.email}`}>{site.email}</a>.</p>}
+  <h2>Was beim Aufruf aufgezeichnet wird</h2>
+  <p>Unser Webhoster speichert technische Daten jeder Anfrage: IP-Adresse, Zeit, aufgerufene Seite und Art des Browsers. Er braucht sie, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist unser berechtigtes Interesse daran (Artikel 6 Absatz 1 Buchstabe f DSGVO). Wir nutzen sie nicht, um herauszufinden, wer du bist.</p>
+  <h2>Was in deinem Browser bleibt</h2>
+  <p>Die Rechner und das Zeichenprogramm arbeiten in deinem Browser. Was du dort einträgst, auch einen Geburtstag, einen Namen unter dem Bild oder den Preis von deiner Rechnung, wird nicht an uns geschickt und ist weg, sobald du die Seite schließt. Wählst du eine Stadt, lädt dein Browser die Sonnendaten dieser Stadt von unserer Seite. Die erste Stadt in der Liste richtet sich nach der Zeitzone, die in deinem Gerät eingestellt ist. Der Vergleich passiert in deinem Browser und verlässt ihn nicht.</p>
+  <h2>Wenn du uns schreibst</h2>
+  <p>Dann bewahren wir deine Nachricht und deine Adresse auf, um dir zu antworten, und löschen sie, wenn wir sie nicht mehr brauchen.</p>
+  <h2>Links zu anderen Seiten</h2>
+  <p>Wir verlinken Gesetze, Behörden, Hersteller und Shops. Folgst du einem Link, gelten deren Regeln. Ist ein Link als Anzeige markiert, kann der Shop oder ein Partnernetzwerk ein Cookie setzen und uns mitteilen, dass ein Kauf stattfand, aber nicht, wer du bist. Mehr unter <a href="/de/werbung/">Werbung und Links</a>.</p>
+  <h2>Deine Rechte</h2>
+  <p>Du kannst erfahren, was wir über dich gespeichert haben, und es berichtigen, löschen oder einschränken lassen. Du kannst der Verarbeitung widersprechen und deine Daten in einem gängigen Format verlangen. Bei uns kann es dabei nur um eine E-Mail gehen, die du geschickt hast. Schreib an <a href={`mailto:${site.email}`}>{site.email}</a>. Außerdem kannst du dich bei einer Datenschutzbehörde beschweren.</p>
+  <h2>Änderungen</h2>
+  <p>Kommt einmal eine Statistik oder ein Newsletter dazu, steht es zuerst hier, und das Datum oben ändert sich.</p>
+</Text>

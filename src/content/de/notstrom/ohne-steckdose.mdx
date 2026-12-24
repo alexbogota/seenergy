@@ -1,0 +1,58 @@
+---
+title: "Strom im Gartenhaus, im Kleingarten und beim Zelten"
+seo: "Strom ohne Steckdose: Gartenhaus, Kleingarten, Camping"
+short: "Gartenhaus, Kleingarten, Camping"
+description: "Ein langes Wochenende mit Licht, Radio und Handys braucht etwa 300 Wattstunden. Welcher Akku und welches Modul reichen, und was im Kleingarten gilt."
+line: 300 Wattstunden für ein langes Wochenende. Welcher Akku und welches Modul dafür reichen.
+order: 4
+sky: day
+answer: |
+  **Ein langes Wochenende mit Licht, Radio und zwei Handys braucht rund 300 Wattstunden.** Das steckt in einer Powerstation, die du mit einer Hand trägst. Kommt ein Kühlschrank dazu, sind es 550 am Tag, und dann gehört ein Modul aufs Dach. Im Kleingarten fragst du vorher den Verein.
+art: gartenhaus
+artNote: Dieses Gartenhaus besteht aus 30 Quadraten, 300 Wh. Das sind Licht, Radio und zwei Handys für ein langes Wochenende.
+plateTitle: Ein langes Wochenende
+plate:
+  - ["LED-Lampe, 3 × 5 Stunden", "135 Wh"]
+  - ["Radio, 16 Stunden", "80 Wh"]
+  - ["Zwei Handys, dreimal voll", "90 Wh"]
+  - ["Zusammen", "rund 300 Wh"]
+  - ["Kühlschrank, je Tag", "550 Wh"]
+related: [notstrom/welche-powerstation, rechner/laufzeit, balkonkraftwerk/regeln]
+sources:
+  - { t: "§ 3 Bundeskleingartengesetz: Kleingarten und Gartenlaube", u: "https://www.gesetze-im-internet.de/bkleingg/__3.html", q: "24 Quadratmetern" }
+  - { t: "NASA POWER, tägliche Sonnenenergie am Boden", u: "https://power.larc.nasa.gov/" }
+gaps:
+  - "Die Gartenordnung deines Vereins und den Pachtvertrag. Sie entscheiden, was aufs Dach darf."
+  - "Diebstahl und Versicherung. Eine Station im unverschlossenen Gartenhaus ist schnell weg."
+---
+
+## Akku oder Kabel?
+
+Liegt eine Leitung bis zum Gartenhaus, ist sie fast immer die beste Lösung. Verlegt wird sie von einer Elektrofachkraft, als Erdkabel in der richtigen Tiefe. Ein Verlängerungskabel über den Rasen ist etwas für einen Nachmittag, nicht für einen Sommer.
+
+Ohne Leitung rechnest du von hinten: Was soll laufen, wie viele Stunden, wie viele Tage?
+
+<RunTable sizes={[288, 512, 1024]} loads={[{ name: 'LED-Lampe', watts: 9, dc: true }, { name: 'Lichterkette mit LED', watts: 10, dc: true }, { name: 'Laptop', watts: 30 }, { name: 'Kompressor-Kühlbox, sparsam eingestellt', watts: 25, dc: true }, { name: 'Kühlschrank, 200 kWh im Jahr', watts: 23 }]} caption="So lange hält eine volle Powerstation" />
+
+Lampen, Lichterketten und Kühlboxen laufen am besten über USB oder 12 Volt. Dann bleibt der Wechselrichter der Station aus und verbraucht nichts.
+
+## Ein Modul dazu
+
+Ein Modul auf dem Dach macht aus einem Wochenende einen ganzen Sommer. Wie groß es sein muss, sagt eine einfache Rechnung: **Wattstunden am Tag ÷ 3 = Watt des Moduls im Sommer.** Für Licht und Radio reichen 50 Watt. Für den Kühlschrank sind es rund 200, mit dem Eigenverbrauch der Station besser 300. Von Oktober bis Februar funktioniert das nicht: Im Dezember bringt dasselbe Modul nur ein Sechstel vom Juni.
+
+Ein Balkonkraftwerk mit Wechselrichter hilft hier nicht. Ohne Netz [schaltet es ab](/de/notstrom/balkonkraftwerk-bei-stromausfall/). Du brauchst ein Modul, das direkt in die Station oder in einen Laderegler mit Batterie geht.
+
+## Was im Kleingarten gilt
+
+Das Bundeskleingartengesetz erlaubt eine einfache Laube mit höchstens 24 Quadratmetern, die nicht zum dauernden Wohnen taugt. Von Solarmodulen steht dort nichts. Entscheidend sind deshalb Pachtvertrag und Gartenordnung. Ein kleines Modul für Licht und Handy sehen viele Vereine gelassen, eine Anlage am gemeinsamen Netz nicht. Frag den Vorstand schriftlich, mit einem Foto und zwei Zahlen: Größe und Watt.
+
+## Beim Zelten
+
+Für ein Wochenende zu zweit mit Handys, Lampe und Lautsprecher reicht eine große Powerbank. Eine Station lohnt sich, sobald eine Kühlbox mitfährt. Ein faltbares Modul mit 100 Watt bringt im Juli an einem guten Tag 400 bis 500 Wattstunden, wenn du es der Sonne nachdrehst, im Schatten der Bäume fast nichts.
+
+<Gear look={[
+  '<strong>12-Volt-Buchse und USB-C</strong> mit genug Leistung für den Laptop, damit die Steckdosen aus bleiben können.',
+  '<strong>Solareingang</strong>, der dein Modul verträgt: Spannung vergleichen.',
+  '<strong>Schutz gegen Staub und Spritzwasser</strong> hat kaum eine Station. Stell sie ins Trockene.',
+  '<strong>Ein Griff, der hält</strong>, und ein Gewicht unter fünf Kilo für alles, was du trägst.'
+]} models={['small']} />

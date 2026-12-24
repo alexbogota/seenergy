@@ -1,0 +1,22 @@
+---
+import Text from '../../layouts/Text.astro';
+import { site } from '../../lib/site';
+import { anyLive } from '../../lib/partners';
+---
+<Text title="Werbung und Links" description="Wie See Energy mit Links Geld verdient oder verdienen will, woran du eine Anzeige erkennst und was sie nicht verändert." stamp>
+  {anyLive('de')
+    ? <p><strong>Einige Links auf den deutschen Seiten sind Anzeigen.</strong> Kaufst du nach einem Klick etwas, zahlt uns der Shop oder ein Partnernetzwerk eine Provision. Dein Preis bleibt derselbe.</p>
+    : <p><strong>Heute verdient kein Link auf den deutschen Seiten Geld.</strong> Wir wollen später an Partnerprogrammen teilnehmen. Dann bringen einige Links zu Shops eine Provision, wenn du nach dem Klick kaufst. Dein Preis bleibt derselbe, und auf dieser Seite steht dann, dass es begonnen hat.</p>}
+  <h2>Woran du eine Anzeige erkennst</h2>
+  <p>Direkt am Link steht das Wort „Anzeige“, und über der Tabelle steht ein Satz dazu. Links ohne dieses Wort bringen uns nichts.</p>
+  <h2>Was eine Provision nicht verändert</h2>
+  <ul>
+    <li>Worüber wir schreiben und welches Gerät oben steht. Tabellen sind nach Tatsachen sortiert.</li>
+    <li>Eine Zahl, eine Warnung oder eine Meinung.</li>
+    <li>Die Aussage, ob wir etwas getestet haben. Wenn ja, steht es da, mit den Messwerten.</li>
+  </ul>
+  <h2>Cookies</h2>
+  <p>Klickst du auf eine Anzeige, kann der Shop oder das Netzwerk ein Cookie setzen, um sich zu merken, dass du von uns kommst. Das passiert dort und nach deren Regeln. Was bei uns passiert, steht unter <a href="/de/datenschutz/">Datenschutz</a>.</p>
+  <h2>Für Hersteller und Partnerprogramme</h2>
+  <p>Was wir anbieten und was nicht, steht auf der <a href="/partners/">Seite für Partner</a>, auf Englisch. Fragen gern auch auf Deutsch an <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</Text>
