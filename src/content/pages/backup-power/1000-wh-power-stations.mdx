@@ -1,0 +1,82 @@
+---
+title: Four 1,000 Wh power stations, side by side
+seo: "1000Wh power stations compared: Jackery, BLUETTI, Anker, EcoFlow"
+short: The 1,000 Wh class
+description: "Jackery Explorer 1000 v2, BLUETTI Elite 100 V2, Anker SOLIX C1000 Gen 2 and EcoFlow DELTA 3 store the same 1,024 Wh. What really differs, in one table."
+line: Four makers, the same 1,024 watt-hours. Weight, outlet power and switching time are what is left to choose.
+order: 7.2
+answer: |
+  **All four store 1,024 watt-hours, so all four run a refrigerator for about 14 hours.** What is left to choose: the Jackery is the lightest at 23.4 pounds, the Anker gives the most at the outlet with 2,000 watts, and Anker and EcoFlow print a switching time of 10 milliseconds for computers.
+art: station
+artNote: This station is made of 102 squares, 1,020 Wh. All four models in the table hold just as much.
+plateTitle: The 1,000 Wh class
+plate:
+  - ["Stores", "1,024 Wh, all four"]
+  - ["Outlet power", "1,500 to 2,000 W"]
+  - ["Weight", "23.4 to 27.6 lb"]
+  - ["Refrigerator", "14 hours"]
+  - ["Refrigerator, Wi-Fi, lamp", "10 hours"]
+scale:
+  items:
+    - { name: Refrigerator for a night, wh: 600, kind: use, note: 12 hours at 50 W }
+    - { name: Work from home, wh: 520, kind: use, note: one day }
+    - { name: Space heater, wh: 1500, kind: use, note: one hour }
+    - { name: Any of the four, wh: 1024, kind: store }
+related: [backup-power/2000-wh-power-stations, backup-power/small-power-stations, backup-power/refrigerator, tools/runtime]
+sources:
+  - { t: "Jackery Explorer 1000 v2", u: "https://www.jackery.com/products/jackery-explorer-1000-v2", q: "1024 Wh" }
+  - { t: "BLUETTI Elite 100 V2", u: "https://www.bluettipower.com/products/elite-100-v2-portable-power-station", q: "1,024Wh" }
+  - { t: "Anker SOLIX C1000 Gen 2", u: "https://www.ankersolix.com/products/c1000-gen2", q: "1,024Wh" }
+  - { t: "EcoFlow DELTA 3", u: "https://us.ecoflow.com/products/delta-3-portable-power-station", q: "1024Wh" }
+gaps:
+  - "Real capacity, noise and self-use. We have not had these units on a meter. With equal capacity, self-use may be the largest hidden difference."
+  - "Prices. They change weekly, so we do not print them."
+---
+
+## The four
+
+<ModelTable cls="mid" loads={[{ name: 'Refrigerator', watts: 50 }, { name: 'Refrigerator, Wi-Fi, lamp', watts: 70 }]} />
+
+Jackery's page also lists a version of the Explorer 1000 v2 with 1,070 watt-hours and 23.8 pounds. Look at the capacity line of the exact box you order.
+
+## How to choose when the capacity is the same
+
+**You will carry it.** Take the lightest. Between the first and the last are four pounds, a bag of sugar. You will not feel that in the store. You will on the third flight of stairs.
+
+**You want to run kitchen things for minutes.** A kettle, a toaster, a hair dryer or a microwave takes up to 1,500 watts. Each of the four can carry one of them. The Jackery is then at its limit, the others have something left for the router. None of them carries two.
+
+**A computer or a NAS hangs on it.** Look for a printed switching time. Anker and EcoFlow print 10 milliseconds. On the pages of the other two we found none, which does not mean that they are slow. [What the milliseconds do](/backup-power/ups-or-power-station/).
+
+**You may want more later.** Ask whether the model accepts an extra battery, and what that battery costs. It is cheaper to know before the first purchase than after it.
+
+**None of this matters to you.** Then the four are equal, and three dull things decide: the price on the day, the length of the warranty in your country, and how easily you reach the service.
+
+## What 1,024 watt-hours do
+
+<RunTable sizes={[1024, 2048]} loads={[
+  { name: 'Router, lamp, two phones', watts: 25 },
+  { name: 'Refrigerator', watts: 50 },
+  { name: 'CPAP with humidifier', watts: 56 },
+  { name: 'Fish tank: heater, pump, filter', watts: 65 },
+  { name: 'Refrigerator, router, lamp', watts: 70 },
+  { name: 'Sump pump, on a fifth of the time', watts: 160 },
+  { name: 'Space heater', watts: 1500 },
+]} />
+
+A refrigerator overnight is the job this class was made for. It is also the first size that gives an apartment a normal evening: food cold, light on, internet up.
+
+## When it is the wrong size
+
+- **Outages last longer than a night where you live.** Then [2,000 watt-hours](/backup-power/2000-wh-power-stations/), or this size and [a panel to refill it](/backup-power/charge-with-solar/).
+- **It is only about phones and the internet.** [A small one](/backup-power/small-power-stations/) weighs a third.
+- **It is about heat.** No battery you can lift will [heat a room](/backup-power/heating/).
+
+<Gear
+  title="Check before you pay"
+  look={[
+    '<strong>The capacity line of the exact version.</strong> Shops sell old and new generations under nearly the same name.',
+    '<strong>What the bundle adds.</strong> “Solar generator” means station plus panel. <a href="/backup-power/solar-generator/">How to read the bundle</a>.',
+    '<strong>Solar input: volts and watts.</strong> It decides which panels you can use, today and in five years.',
+    '<strong>Weight with the cable bag.</strong> The brick, the car cable and the solar cable come along too.',
+  ]}
+/>

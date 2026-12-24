@@ -1,0 +1,83 @@
+---
+title: Coffee and a hot meal without the grid
+seo: "Can a power station run a kettle, microwave or coffee maker?"
+short: Coffee and hot food
+description: "A quart of boiling water costs about 100 watt-hours. What a power station can cook, minute by minute, which appliances to forget, and what never to light indoors."
+line: A quart of hot water costs ten squares. What a battery can cook, and what it cannot.
+order: 11
+answer: |
+  **Yes, a 1,000 Wh station can make coffee and soup. A quart of boiling water costs about 100 watt-hours, and it has enough for eight of them.** The catch is watts: most kettles and coffee makers want 1,000 to 1,500 at the outlet, and small stations stop at 300 to 600. Fast heat for minutes works. Slow heat for hours does not.
+art: pan
+artNote: This pan of eggs is made of 25 squares, 250 Wh. That is ten minutes on a 1,500-watt hot plate.
+plateTitle: From the outlet
+plate:
+  - ["1 quart of boiling water", "100 Wh"]
+  - ["Toast", "45 Wh"]
+  - ["Soup in the microwave", "75 Wh"]
+  - ["Eggs on a hot plate", "250 Wh"]
+  - ["Slow cooker, all day", "1,600 Wh"]
+plateNote: "Watts on the label × minutes ÷ 60. Typical labels, yours may differ."
+scale:
+  items:
+    - { name: A quart of hot water, wh: 100, kind: use }
+    - { name: Ten minutes of hot plate, wh: 250, kind: use }
+    - { name: Slow cooker, wh: 1600, kind: use, note: 8 hours }
+    - { name: Small station, wh: 256, kind: store }
+    - { name: Middle station, wh: 1024, kind: store }
+related: [lights-out/food, backup-power/1000-wh-power-stations, backup-power/heating, tools/runtime]
+sources:
+  - { t: "Consumer Product Safety Commission, carbon monoxide", u: "https://www.cpsc.gov/s3fs-public/468_WhattoKnowGenerators_2022_v5.pdf", q: "INVISIBLE KILLER" }
+gaps:
+  - "Your appliances. The watts are on a label underneath or on the back, and they vary a lot."
+  - "How a given station takes the last seconds of a strong kettle. Try it once with the power on."
+---
+
+<div class="warn">
+
+**No grill, camp stove, charcoal or gas heater indoors**, not even with a window open. They make carbon monoxide, which has no color and no smell and kills in minutes. A battery is the one way to cook in an apartment without a flame.
+
+</div>
+
+## Watts first, then minutes
+
+Two questions decide. Can the station give the watts at all? And how many minutes will it take?
+
+| Thing | Typical label | Time | From the outlet | Times per 1,000 Wh station |
+|---|---|---|---|---|
+| Kettle, 1 quart | 1,500 W | 4 min | 100 Wh | 8 |
+| Toaster, 2 slices | 900 W | 3 min | 45 Wh | 19 |
+| Microwave, a bowl of soup | 1,500 W | 3 min | 75 Wh | 11 |
+| Hot plate, eggs | 1,500 W | 10 min | 250 Wh | 3 |
+| Rice cooker, 2 cups | 500 W | 30 min | 250 Wh | 3 |
+| Slow cooker | 200 W | 8 hours | 1,600 Wh | none |
+
+The last column counts 85 percent of the label capacity, 870 watt-hours, and nothing else running.
+
+**The microwave has two numbers.** The one on the front, 1,000 watts for example, is what reaches the food. The one on the back is what it takes from the outlet, and that is roughly half as much again. The station cares about the back.
+
+## The cheap way to hot
+
+- **Heat only what you drink.** A mug instead of a full kettle saves three quarters.
+- **Lid on.** Water in an open pot loses heat as fast as a small plate can bring it.
+- **Let it finish by itself.** Boil the noodles for a minute, wrap the pot in a towel, wait. Couscous, instant noodles and oats need boiling water and no stove at all.
+- **A vacuum flask.** Boil once in the morning, drink hot until the evening. It costs ten squares.
+- **Eat the fridge first**, cold. [What keeps and what does not](/lights-out/food/).
+
+## What to forget
+
+Anything that heats for hours: the slow cooker, the oven, the electric griddle for a family. An electric oven usually hangs on a 240-volt circuit that no portable station feeds. And cook one thing at a time: a kettle and a toaster together ask for 2,400 watts, more than any 1,000 Wh station in our tables gives.
+
+## A day of hot things
+
+Breakfast: a quart of water for coffee and oats, 100 Wh. Lunch: soup in the microwave, 75. Evening: another quart for noodles and tea, 100. Together 275 watt-hours from the outlet, a third of a [1,000 Wh station](/backup-power/1000-wh-power-stations/). What is left runs a router and a lamp through the night, but no longer a refrigerator. In an outage the kettle and the fridge compete, and it is good to know that before the second cup.
+
+<Gear
+  title="What to look for if you want to cook"
+  look={[
+    '<strong>1,500 watts or more at the outlet</strong>, printed as the normal output and not as the surge.',
+    '<strong>1,000 watt-hours or more.</strong> A small station can at best keep soup warm.',
+    '<strong>A small kettle of 600 to 1,000 watts.</strong> It is slower, gentler to the battery, and uses the same energy.',
+    '<strong>A good flask.</strong> The best battery for tea.',
+  ]}
+  models={['mid', 'large']}
+/>

@@ -11,6 +11,7 @@ import PageList from '../components/PageList.astro';
 import Squares from '../components/Squares.astro';
 import LawTable from '../components/LawTable.astro';
 import StationTable from '../components/StationTable.astro';
+import ModelTable from '../components/ModelTable.astro';
 import SavingsTable from '../components/SavingsTable.astro';
 import FillTable from '../components/FillTable.astro';
 import HouseDay from '../components/HouseDay.astro';
@@ -33,7 +34,7 @@ export async function getStaticPaths() {
 const { entry, section } = Astro.props as any;
 const inline = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
 const keep = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/plug-in|state-by-state/gi, '<span style="white-space:nowrap">$&</span>');
-const comps = { Scale, Plate, RunTable, Gear, Squares, LawTable, StationTable, SavingsTable, FillTable, HouseDay, UkTable, BlanketTool, SunniestWeek, MountTable, Letter, SunFigure };
+const comps = { Scale, Plate, RunTable, Gear, Squares, LawTable, StationTable, ModelTable, SavingsTable, FillTable, HouseDay, UkTable, BlanketTool, SunniestWeek, MountTable, Letter, SunFigure };
 let Content: any = null, d: any = null, sec: any = section, related: any[] = [], list: any[] = [], others: any[] = [];
 if (entry) {
   ({ Content } = await render(entry));
@@ -79,6 +80,10 @@ if (entry) {
     </div>
   </Layout>
 )}
+<script>
+  // Checklists in articles can be ticked. Nothing is stored.
+  document.querySelectorAll<HTMLInputElement>('.prose .task-list-item input').forEach((i) => { i.disabled = false; i.setAttribute('aria-label', i.parentElement!.textContent!.trim().slice(0, 90)); });
+</script>
 <style is:global>
   @media (max-width: 61.99rem) { .cols .rail { order: -1; } }
   .suns { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.8rem 1.4rem; margin-top: 2.2rem; text-align: center; font-weight: 600; font-stretch: 92%; }

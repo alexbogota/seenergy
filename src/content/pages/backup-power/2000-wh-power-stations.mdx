@@ -1,0 +1,76 @@
+---
+title: Four 2,000 Wh power stations, side by side
+seo: "2000Wh power stations compared: Jackery, Anker, EcoFlow, BLUETTI"
+short: The 2,000 Wh class
+description: "Jackery Explorer 2000 v2, Anker SOLIX C2000 Gen 2, EcoFlow DELTA 3 Max and BLUETTI Elite 200 V2: capacity, outlet watts, weight and hours of fridge."
+line: A fridge for more than a day. Four models, and 14 pounds between the lightest and the heaviest.
+order: 7.3
+answer: |
+  **All four keep a refrigerator cold for 28 to 29 hours.** The 32 watt-hours between the smallest and the largest are worth less than half an hour. The weight is worth a thought: the Jackery has 39.5 pounds and the BLUETTI 53.4. In return the BLUETTI gives the most at the outlet, 2,600 watts.
+art: bigstation
+artNote: This station is made of 205 squares, 2,050 Wh. The four in the table are within three squares of it.
+plateTitle: The 2,000 Wh class
+plate:
+  - ["Stores", "2,042 to 2,074 Wh"]
+  - ["Outlet power", "2,200 to 2,600 W"]
+  - ["Weight", "39.5 to 53.4 lb"]
+  - ["Refrigerator", "28 to 29 hours"]
+  - ["Refrigerator and sump pump", "7.5 to 8 hours"]
+scale:
+  items:
+    - { name: Refrigerator for a day, wh: 1200, kind: use }
+    - { name: Sump pump in a storm, wh: 1280, kind: use, note: 8 hours }
+    - { name: Any of the four, wh: 2048, kind: store }
+related: [backup-power/1000-wh-power-stations, lights-out/sump-pump, backup-power/charge-with-solar, backup-power/power-station-or-generator]
+sources:
+  - { t: "Jackery Explorer 2000 v2", u: "https://www.jackery.com/products/jackery-explorer-2000-v2-portable-power-station", q: "2042Wh" }
+  - { t: "Anker SOLIX C2000 Gen 2", u: "https://www.ankersolix.com/products/c2000-gen2", q: "2,048Wh" }
+  - { t: "EcoFlow DELTA 3 Max", u: "https://us.ecoflow.com/products/ecoflow-delta-3-max-portable-power-station-2048wh", q: "2048Wh" }
+  - { t: "BLUETTI Elite 200 V2", u: "https://www.bluettipower.com/products/elite-200-v2-portable-power-station", q: "2073.6" }
+gaps:
+  - "Real capacity, noise and self-use. We have not had these units on a meter. Anker prints 9 W of self-use for the C2000 Gen 2, the others print nothing we found."
+  - "Prices. They change weekly, so we do not print them."
+---
+
+## The four
+
+<ModelTable cls="large" loads={[{ name: 'Refrigerator', watts: 50 }, { name: 'Refrigerator and sump pump', watts: 210 }]} />
+
+## Fourteen pounds
+
+Two thousand watt-hours is where a power station stops being luggage. The lightest of the four weighs as much as a packed suitcase, the heaviest more than most airlines accept as one. So decide where it will live before you decide which one to buy: next to the fridge, near the sump, by the door you would leave through.
+
+If it never moves, forget the weight and look at the other columns. If it has to go up from the basement each time, the weight is the only column.
+
+## Watts: more than your wall gives
+
+An ordinary American outlet delivers 1,800 watts at most, 15 amps at 120 volts. All four stations give more than that. They start a refrigerator, a typical one-third horsepower sump pump and a microwave, though not all at once. The step from 2,200 to 2,600 watts matters for strong tools. For a kitchen it does not.
+
+## The slow leak
+
+With its outlets switched on, a station uses power even when nothing is plugged in. Anker prints 9 watts for the C2000 Gen 2. At 10 watts that is 240 watt-hours a day, 24 squares, an eighth of the battery. In a long outage, switch the outlets off whenever nobody needs them. The refrigerator can run in blocks, an hour on and an hour off, with the door shut and a thermometer inside.
+
+## What 2,000 watt-hours do
+
+<RunTable sizes={[1024, 2048]} loads={[
+  { name: 'Router, lamp, two phones', watts: 25 },
+  { name: 'Refrigerator', watts: 50 },
+  { name: 'Refrigerator, router, lamp', watts: 70 },
+  { name: 'Refrigerator and sump pump', watts: 210 },
+  { name: 'Small window air conditioner', watts: 320 },
+  { name: 'Space heater', watts: 1500 },
+]} />
+
+## One large or two middle ones?
+
+Two stations of 1,024 watt-hours hold the same as one of these. From Jackery, Anker and EcoFlow the pair weighs 7 to 10 pounds more than the large model, from BLUETTI almost 4 pounds less. You can carry them one at a time, leave one with the fridge and take the other to the desk. If one fails, you still have half. The single large one wins when one strong thing hangs on it, such as a pump, because watts do not add up across two boxes.
+
+<Gear
+  title="Check before you pay"
+  look={[
+    '<strong>A place for it</strong>, dry, above floor level in a basement, with a hand’s width of air around the vents.',
+    '<strong>Wheels or handles</strong> for two people.',
+    '<strong>Solar input of 400 watts or more</strong>, or the refill takes days. <a href="/backup-power/charge-with-solar/">How long it takes</a>.',
+    '<strong>Whether it takes an extra battery</strong>, if your outages are counted in days.',
+  ]}
+/>

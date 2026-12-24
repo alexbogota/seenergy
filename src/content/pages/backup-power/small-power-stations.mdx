@@ -1,0 +1,76 @@
+---
+title: Three small power stations, side by side
+seo: "Small power stations compared: RIVER 3, Elite 30 V2, SOLIX C300"
+short: Small ones, up to 300 Wh
+description: "EcoFlow RIVER 3, BLUETTI Elite 30 V2 and Anker SOLIX C300 side by side: watt-hours, outlet watts, weight, and how long they keep the light and Wi-Fi on."
+line: Lunch-box size. Three models, what they keep on, and the limit that matters more than capacity.
+order: 7.1
+answer: |
+  **All three hold about a quarter of a kilowatt-hour: an evening of light, Wi-Fi and phones.** The real difference is at the outlet. The BLUETTI gives 600 watts, the other two 300. None of the three is a refrigerator battery.
+art: smallstation
+artNote: This station is made of 26 squares, 260 Wh. That is the size of the whole class.
+plateTitle: The small class
+plate:
+  - ["Stores", "245 to 288 Wh"]
+  - ["Outlet power", "300 to 600 W"]
+  - ["Light, Wi-Fi, two phones", "5.5 to 7 hours"]
+  - ["Refrigerator", "no"]
+scale:
+  items:
+    - { name: Evening of light and Wi-Fi, wh: 185, kind: use }
+    - { name: Work from home, wh: 520, kind: use, note: one day }
+    - { name: EcoFlow RIVER 3, wh: 245, kind: store }
+    - { name: "BLUETTI Elite 30 V2, Anker SOLIX C300", wh: 288, kind: store }
+related: [backup-power/1000-wh-power-stations, backup-power/what-size, lights-out/wifi, tools/runtime]
+sources:
+  - { t: "EcoFlow RIVER 3", u: "https://us.ecoflow.com/products/river-3-portable-power-station", q: "245Wh" }
+  - { t: "BLUETTI Elite 30 V2", u: "https://www.bluettipower.com/products/elite-30-v2-portable-power-station", q: "288Wh" }
+  - { t: "Anker SOLIX buying guide, for the C300", u: "https://www.ankersolix.com/au/blogs/news/best-portable-power-station-buying-guide-in-australia", q: "288Wh" }
+gaps:
+  - "Real capacity, noise and self-use. We have not had these units on a meter."
+  - "The weight of the C300. The page we read does not print it."
+---
+
+## The three
+
+<ModelTable cls="small" loads={[{ name: 'Light, Wi-Fi, phones', watts: 25 }, { name: 'CPAP, no humidifier', watts: 18 }]} />
+
+## What separates them
+
+**Watts.** 300 watts are enough for everything with a screen or a lamp. They are not enough for a coffee maker, a toaster or a hair dryer, and neither are 600. The step to 600 opens the door for small kitchen and garden things whose label stays below that. Read the label before you count on it.
+
+**Capacity.** Between 245 and 288 watt-hours lies one more hour of light and Wi-Fi. That is all.
+
+**Switching time.** Anker prints 10 milliseconds and EcoFlow under 20. A laptop never notices either, a router blinks at worst. For a desktop computer, [test before you trust it](/backup-power/ups-or-power-station/).
+
+## The trick that doubles the hours
+
+A station uses power for its own electronics as long as its wall outlets are switched on, about 10 watts in our tables. On a small battery with a small load that is half of everything. So run small things from the USB or 12-volt ports and switch the outlets off.
+
+<RunTable sizes={[245, 288]} loads={[
+  { name: 'Router on a wall outlet of the station', watts: 10 },
+  { name: 'The same router on USB or 12 volts', watts: 10, dc: true },
+  { name: 'Router, lamp, two phones on outlets', watts: 25 },
+  { name: 'Laptop, monitor, router, lamp', watts: 65 },
+  { name: 'Box fan', watts: 40 },
+]} />
+
+Many routers take 12 volts from their power brick. If the brick says so, a short cable from the 12-volt port replaces it. [How to check the label](/lights-out/wifi/).
+
+## When to skip this class
+
+- **You want to save the food in the fridge.** A compressor asks for more than 300 watts when it starts, and even if it ran, it would run for three or four hours. That is [1,000 watt-hours](/backup-power/1000-wh-power-stations/) and up.
+- **You work from home and cannot miss a day.** A full day of laptop, monitor and router takes about 520 watt-hours, twice what is in here.
+- **You sleep with a CPAP and its heated humidifier.** Three hours is not a night. [The numbers for CPAP](/lights-out/cpap/).
+
+For everything else, small is a virtue. A station that lives on a shelf and gets used on picnics is charged when the lights go out. A large one in the basement often is not.
+
+<Gear
+  title="Check before you pay"
+  look={[
+    '<strong>The ports you own cables for.</strong> A USB-C port with 60 watts or more charges most laptops without the outlet.',
+    '<strong>A 12-volt port</strong>, if you want to run a router the efficient way.',
+    '<strong>The label of the largest thing</strong> you would plug in, against 300 or 600 watts.',
+    '<strong>A return window</strong>, and a rehearsal evening inside it.',
+  ]}
+/>

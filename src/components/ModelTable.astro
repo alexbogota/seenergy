@@ -1,0 +1,43 @@
+---
+// The models of one size class side by side. Bold marks the best value of a column. Makers' numbers from data/stations.json.
+import data from '../../data/stations.json';
+import { liveLink } from '../lib/partners';
+import { hours, fmtHours } from '../lib/energy';
+import { niceDate } from '../lib/site';
+interface Props { cls: 'small' | 'mid' | 'large'; loads: { name: string; watts: number }[] }
+const { cls, loads } = Astro.props;
+const rows = data.stations.filter((s) => s.class === cls).map((s) => ({ ...s, live: liveLink(s.id), lb: s.kg ? s.kg * 2.20462 : null }));
+const same = (v: (number | null)[]) => new Set(v).size === 1;
+const best = {
+  wh: same(rows.map((r) => r.wh)) ? NaN : Math.max(...rows.map((r) => r.wh)),
+  watts: same(rows.map((r) => r.watts)) ? NaN : Math.max(...rows.map((r) => r.watts)),
+  lb: Math.min(...rows.filter((r) => r.lb).map((r) => r.lb!)),
+  ms: Math.min(...rows.filter((r) => r.switchMs).map((r) => r.switchMs!)),
+};
+const paid = rows.some((r) => r.live);
+---
+{paid && <p class="tag">Paid links are marked. If you buy through one, we may earn a commission at no extra cost to you.</p>}
+<div class="tbl"><table class="stack models" style="--c:3">
+  <thead><tr>
+    <th scope="col">Power station</th><th scope="col" class="n">Stores</th><th scope="col" class="n">Outlet power</th><th scope="col" class="n">Weight</th><th scope="col" class="n">Switch-over</th>
+    {loads.map((l) => <th scope="col" class="n">{l.name}</th>)}
+  </tr></thead>
+  <tbody>{rows.map((r) => (
+    <tr>
+      <th scope="row">{r.live ? <><a href={r.live.href} rel="sponsored nofollow">{r.brand} {r.name}</a> <span class="tag">(paid link)</span></> : <a href={r.url} rel="nofollow noopener">{r.brand} {r.name}</a>}</th>
+      <td class="n"><span class:list={{ best: r.wh === best.wh }}>{r.wh.toLocaleString('en-US')} Wh</span></td>
+      <td class="n"><span class:list={{ best: r.watts === best.watts }}>{r.watts.toLocaleString('en-US')} W</span></td>
+      <td class="n"><span class:list={{ best: r.lb === best.lb }}>{r.lb ? `${r.lb.toFixed(1)} lb` : 'not found'}</span></td>
+      <td class="n"><span class:list={{ best: r.switchMs === best.ms }}>{r.switchMs ? `${r.switchMs} ms` : 'not found'}</span></td>
+      {loads.map((l) => <td class="n">{fmtHours(hours(r.wh, l.watts))}</td>)}
+    </tr>))}</tbody>
+</table></div>
+<p class="small soft">Bold is the best value in a column. The makers’ own numbers, read on their pages on {niceDate(data.checked)}. “Not found” means that the page did not show one when we looked. The hours are our estimate for {loads.map((l) => `${l.watts} W`).join(' and ')} on average, by <a href="/how-we-calculate/#runtime">one formula</a>. Sorted by capacity, not by preference.</p>
+<style>
+  .best { font-weight: 740; }
+  @media (min-width: 36.01rem) {
+    .models thead th { white-space: normal; }
+    .models :is(th, td).n { padding-left: 0.8em; }
+    .models tbody th { min-width: 8.6rem; }
+  }
+</style>

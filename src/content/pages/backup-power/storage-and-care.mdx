@@ -1,0 +1,82 @@
+---
+title: Where to keep a power station, and when not to charge it
+seo: "Storing a power station: garage, car, cold, heat and the yearly test"
+short: Storing and charging it
+description: "A garage in winter, a car in summer, a closet for two years: where a power station keeps well, why it must not be charged in frost, and a ten-minute test."
+line: Cold garage, hot car, forgotten closet. What hurts a battery, and a test that takes ten minutes.
+order: 7.5
+answer: |
+  **Keep it in a dry closet at room temperature, and never charge it below freezing.** Jackery, for example, prints 32 to 113 °F for charging its Explorer 1000 v2 and 14 to 113 °F for using it. The other thing that ends batteries is being forgotten, so put two dates in your calendar.
+art: powerbutton
+artNote: This button is made of 24 squares, 240 Wh. That is what a station burns in a day if its outlets stay switched on with nothing plugged in.
+plateTitle: Explorer 1000 v2, printed limits
+plate:
+  - ["Charge it at", "32 to 113 °F"]
+  - ["Use it at", "14 to 113 °F"]
+  - ["Life", "4,000 charges to 70%"]
+  - ["Warranty", "5 years"]
+plateNote: "Jackery's page, December 24, 2026. Your manual has the numbers for your model."
+scale:
+  items:
+    - { name: Outlets left on for a day, wh: 240, kind: use }
+    - { name: Refrigerator for the first evening, wh: 200, kind: use, note: 4 hours at 50 W }
+    - { name: What a forgotten station needs, wh: 1024, kind: store, note: a full charge }
+related: [backup-power/spec-sheet, backup-power/what-size, lights-out/before-the-storm]
+sources:
+  - { t: "Jackery Explorer 1000 v2: temperatures, cycles, warranty", u: "https://www.jackery.com/products/jackery-explorer-1000-v2", q: "32~113" }
+  - { t: "Federal Aviation Administration, batteries carried by passengers", u: "https://www.faa.gov/hazmat/packsafe/resources/airline-passengers-batteries", q: "100 Wh" }
+gaps:
+  - "The storage level your maker wants. Manuals differ, and yours wins over this page."
+  - "How fast your model empties itself on the shelf. The two test days will tell you."
+---
+
+## Four places
+
+**The closet in the hallway: yes.** Dry, neither hot nor cold, and close to where you will need it in the dark. Put it on the floor or a low shelf, with nothing on top.
+
+**The garage: in most climates, half the year.** The station may lie in the cold. It may even work in it. But charging a lithium battery below freezing can damage it for good, and that is why makers print the limit. Many models refuse by themselves. Do not count on it: bring the station indoors, let it warm up for some hours, then plug it in.
+
+**The car: no.** A closed car in summer goes past the 113 °F that Jackery prints as the limit. Take it along, and take it back out.
+
+**The basement: yes, if it is dry**, and never on the floor next to the sump. The day you need it there is the day there is water.
+
+## How full?
+
+A backup battery has two wishes that do not agree. It would live longest half full, and it is most use full. Do this:
+
+- **In the season when your outages come**, keep it full, or plugged in if the manual allows it.
+- **For the rest of the year**, follow the level in the manual. If you cannot find one, about three quarters is a fair compromise.
+- **Never put it away empty.** Batteries lose a little on the shelf, and one that falls below its lowest limit may not come back.
+
+And **switch the outlets off** before you put it away. With the outlets on it uses about 10 watts for nothing. A full 1,000 Wh station is empty after three to four days like that.
+
+## Ten minutes, twice a year
+
+Pick two days you will remember, such as the weekends when the clocks change.
+
+1. Look at the display. Below half? Then it was too long.
+2. Unplug the refrigerator from the wall and plug it into the station. Does it start? Read the watts.
+3. Let it run while you check the cables: wall, car, solar. All there, all in one bag?
+4. Look at the case and the vents. Dust out.
+5. Fridge back into the wall, station back to the level you want, outlets off.
+
+You now know that it works, which most owners find out in the dark.
+
+## When it is not well
+
+A battery that is swollen, hisses, smells sweet or sharp, or gets hot with nothing plugged in is not a repair job. Do not charge it and do not open it. If you can do it without risk, move it outdoors, away from anything that burns, and call the maker. Smoke or fire: get out and call 911.
+
+At the end of its life it does not go in the household trash. Ask the maker, the store or your town where they take lithium batteries.
+
+## On a trip
+
+You cannot take one on a plane. Up to 100 watt-hours are allowed on board, up to 160 with the airline's approval, and the smallest station on this site has 245. In a car, strap it down: 25 pounds fly far in a crash.
+
+<Gear
+  title="Small things that help"
+  look={[
+    '<strong>A bag for the cables</strong>, tied to the handle. A station without its charging cable is a doorstop.',
+    '<strong>A tag with two dates</strong>: last charged, last tested.',
+    '<strong>A plug-in watt meter.</strong> It tells you what your fridge really takes, and the plan gets honest.',
+  ]}
+/>

@@ -59,7 +59,7 @@ export const sections: Section[] = [
     id: 'tools', name: 'Tools', sky: 'day', menu: true,
     title: 'Tools that show their working',
     seo: 'Free solar and battery calculators that show their working',
-    description: 'Free calculators for battery runtime, battery size and plug-in solar earnings, plus a converter from watt-hours to croissants.',
+    description: 'Free calculators for battery runtime, battery size, running cost and plug-in solar earnings, plus a converter from watt-hours to croissants.',
     intro: 'No sign-up and no email box. Each tool prints the formula it used, so you can check it or argue with it.',
   },
 ];

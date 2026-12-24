@@ -25,6 +25,7 @@ export const toolRefs: PageRef[] = [
   tool('tools/runtime', 'How long will it run?', 'Pick a battery, tick what you want to keep on, and watch the windows go dark.', 1, 'smallstation'),
   tool('tools/battery-size', 'What size battery do I need?', 'Start from the hours you want to cover and get the size to look for.', 2, 'station'),
   tool('tools/plug-in-solar', 'What would a panel earn in my city?', 'Plug-in solar output and savings for 56 cities, with the formula in the open.', 3, 'panel'),
+  tool('tools/running-cost', 'What does it cost to run?', 'A device, your state, the hours: the cost of a month and a year, with prices for all 50 states.', 3.5, 'coin'),
   tool('tools/converter', 'The weird energy converter', 'Watt-hours into croissants, kettles, phone charges and chatbot questions.', 4, 'croissant'),
   tool('sunroom/make-your-sun', 'Make your sun', 'Any city, any year since 1984. Download the drawing as SVG or PNG, free.', 1),
   tool('sunroom/this-day', 'This day in sunlight', 'How sunny was this date in your city, every year since 1984?', 4),

@@ -152,6 +152,11 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 1em; white-space
 .idx a:hover b { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
 @media (min-width: 52rem) { .idx a { grid-template-columns: 6.4rem minmax(0, 5fr) minmax(0, 6fr); } .idx a > svg, .idx a > i { grid-row: 1; } .idx.bare a { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
 
+/* Checklists */
+.contains-task-list { list-style: none; padding: 0; }
+.task-list-item { position: relative; padding: 0.45rem 0 0.45rem 2.1rem; border-top: 1px solid var(--line); margin: 0 !important; }
+.task-list-item input { position: absolute; left: 0; top: 0.78rem; cursor: pointer; }
+
 /* Notes inside articles */
 .warn { border-left: 5px solid var(--link); padding: 0.1em 0 0.1em 1.1em; margin-top: 1.6em; }
 .warn p:first-child { margin-top: 0; }

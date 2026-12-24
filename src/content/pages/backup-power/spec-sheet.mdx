@@ -1,0 +1,82 @@
+---
+title: A power station's spec sheet, line by line
+seo: "How to read a power station spec sheet: Wh, W, cycles, UPS, LFP"
+short: Reading the spec sheet
+description: "Capacity, surge, cycles, UPS mode, solar input, charging temperature: what the lines on a power station's data sheet mean, and the six that should decide."
+line: Fifteen lines, translated. Three decide, three can spoil the purchase, the rest is good to know.
+order: 7.4
+answer: |
+  **Three lines decide: watt-hours, watts at the outlet, and weight. Three more can spoil the purchase if you skip them: the solar input, the temperature for charging, and the warranty.** Everything else on the sheet is good to know, or there to look good.
+art: battery
+artNote: "This battery is made of 48 squares, 480 Wh. A spec sheet could also call it 37.5 Ah at 12.8 V. It is the same battery."
+plateTitle: One line, translated
+plate:
+  - ["Printed", "20 Ah / 51.2 V DC"]
+  - ["The sum", "20 × 51.2"]
+  - ["Means", "1,024 Wh"]
+  - ["At the outlet, about", "870 Wh"]
+plateNote: "From Jackery's page for the Explorer 1000 v2. The last line is our 85 percent."
+related: [backup-power/what-size, backup-power/compare, backup-power/watts-and-watt-hours, backup-power/storage-and-care]
+sources:
+  - { t: "Jackery Explorer 1000 v2: capacity, cycles, temperatures, warranty", u: "https://www.jackery.com/products/jackery-explorer-1000-v2", q: "4000 cycles" }
+  - { t: "EcoFlow DELTA 3: output, surge, noise", u: "https://us.ecoflow.com/products/delta-3-portable-power-station", q: "surge 3600W" }
+  - { t: "Anker SOLIX C2000 Gen 2: self-use", u: "https://www.ankersolix.com/products/c2000-gen2" }
+  - { t: "OSHA, recognized testing laboratories", u: "https://www.osha.gov/nationally-recognized-testing-laboratory-program" }
+gaps:
+  - "Whether the printed numbers are true. We have not measured these units."
+---
+
+## The three that decide
+
+**Capacity, in watt-hours (Wh).** How long. If a seller prints only amp-hours, multiply by the volts next to them. If the volts are missing too, look for another seller. Our tables count 85 percent of this number, because some of it turns into heat on the way to the outlet.
+
+**AC output, in watts (W).** How much at once. It is the total of all wall outlets together, not of each one.
+
+**Weight.** The only line you will feel. Look for it before you order: some product pages leave it out.
+
+## The three that can spoil it
+
+**Solar input, in volts and watts.** The volts are the hard limit. The open-circuit voltage on the back of a panel, called Voc, has to stay below the upper number, with some room to spare, because panels give more volts on a cold morning. The watts tell you how fast it can fill.
+
+**Charging temperature.** Jackery, for example, prints 32 to 113 °F for charging the Explorer 1000 v2 and 14 to 113 °F for using it. So the station works in a frozen garage, but must not be charged there. [More on storage](/backup-power/storage-and-care/).
+
+**Warranty.** Five years are printed on that same page. Ask who pays the shipping: a battery of this size does not travel like a pair of shoes.
+
+## Good to know
+
+| On the sheet | In plain English |
+|---|---|
+| **Surge, peak** | What it gives for a moment, while a motor starts. EcoFlow prints 1,800 W and a surge of 3,600 W for the DELTA 3. Plan with the smaller number. |
+| **X-Boost and similar names** | A mode for simple heaters that ask for more than the rating. Do not build a plan for a pump or a fridge on it. |
+| **LiFePO4, LFP** | The cell chemistry that lasts for thousands of charges. Common today in all sizes. |
+| **4,000 cycles to 70%** | After 4,000 full charges at least 70 percent of the capacity is left. That is one a day for 11 years. |
+| **UPS, EPS, "10 ms"** | It takes over by itself when the wall goes dead, that fast. [What it means for computers](/backup-power/ups-or-power-station/). |
+| **Pure sine wave** | Clean alternating current, like from the wall. Motors and medical devices want it. |
+| **Expandable** | It accepts an extra battery. Look up the price of that battery first. |
+| **Pass-through** | It can charge and supply at the same time. |
+| **Self-use, idle, no-load** | What it burns with the outlets on and nothing plugged in. Anker prints 9 W for the C2000 Gen 2. Most makers print nothing. |
+| **Decibels** | Means little without the load. EcoFlow at least says when: 30 dB below 600 W. |
+| **0 to 80% in so many minutes** | True for the first four fifths. The last fifth is slower with every battery. |
+| **UL, ETL, CSA mark** | A recognized laboratory has tested it. [The list of laboratories](https://www.osha.gov/nationally-recognized-testing-laboratory-program) is public. "Tested to UL standards" without a laboratory's name is not the same. |
+
+## Why the cycles are not your problem
+
+Four thousand charges sound like the most important number on the page. For an outage battery it is the least important one. Even with one full charge a week it would take 77 years to use them up. What ends the life of a backup battery is heat, frost while charging, and being forgotten empty. That is [a different page](/backup-power/storage-and-care/).
+
+## Two minutes with the sheet
+
+1. Write down Wh, W and pounds.
+2. Hold the watts against the label of the strongest thing you want to run.
+3. Put the Wh and your list into the [runtime tool](/tools/runtime/).
+4. Look for the solar volts, the charging temperature and the years of warranty.
+5. If one of the six is missing from the page, ask the maker. The answer also tells you something about the service.
+
+<Gear
+  title="Words that should make you slow down"
+  look={[
+    '<strong>“Up to”</strong> in front of a number of hours. Up to what load?',
+    '<strong>A capacity in mAh</strong> on something with wall outlets. It makes a small battery look large.',
+    '<strong>Peak watts in the name</strong> of the product instead of the normal ones.',
+    '<strong>“Solar generator”</strong> for a box without a panel.',
+  ]}
+/>
