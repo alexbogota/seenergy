@@ -1,0 +1,42 @@
+name: Sun data
+
+# Fetches daily solar energy (NASA POWER) and panel output (PVGIS) for the cities in data/cities.json,
+# saves them in the repository and publishes the site again. Every Monday, by hand, and when the list of cities changes.
+on:
+  schedule:
+    - cron: '20 7 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/cities.json', 'scripts/fetch-sun.mjs', '.github/workflows/sun-data.yml']
+
+concurrency:
+  group: sun-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/fetch-sun.mjs
+      - name: Save the data and publish the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain public/data data/pv.json)" ]; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data data/pv.json
+          git commit -q -m "Update sun data"
+          git pull -q --rebase
+          git push -q
+          gh workflow run deploy.yml
