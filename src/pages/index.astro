@@ -1,0 +1,73 @@
+---
+// Placeholder until the real site is ready. Remove the noindex line below when the site opens.
+// The sun: 365 rays, one per day of 2027. Ray length = solar energy on a clear day in New York
+// (extraterrestrial radiation x 0.75, the FAO-56 clear-sky rule), so the picture is computed, not drawn.
+const LAT = 40.71;
+const energy = (n: number) => {
+  const { sin, cos, tan, acos, PI } = Math;
+  const g = ((2 * PI) / 365) * (n - 0.5);
+  const p = (LAT * PI) / 180;
+  const d = 0.006918 - 0.399912 * cos(g) + 0.070257 * sin(g) - 0.006758 * cos(2 * g) + 0.000907 * sin(2 * g) - 0.002697 * cos(3 * g) + 0.00148 * sin(3 * g);
+  const e = 1.00011 + 0.034221 * cos(g) + 0.00128 * sin(g) + 0.000719 * cos(2 * g) + 0.000077 * sin(2 * g);
+  const w = acos(-tan(p) * tan(d));
+  return ((0.75 * 24) / PI) * 1.361 * e * (cos(p) * cos(d) * sin(w) + w * sin(p) * sin(d));
+};
+const R0 = 118;
+const K = 40;
+const at = (a: number, r: number) => `${(500 + r * Math.cos(a)).toFixed(1)} ${(500 + r * Math.sin(a)).toFixed(1)}`;
+const rays = Array.from({ length: 365 }, (_, i) => {
+  const a = (2 * Math.PI * (i + 0.5)) / 365 - Math.PI / 2;
+  return `M${at(a, R0)}L${at(a, R0 + K * energy(i + 1))}`;
+}).join('');
+const title = 'See Energy';
+const description = 'Plug-in solar and backup power for renters and small homes. The site is being built.';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0f2a33" />
+    <link rel="canonical" href="https://seenergy.com/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <div class="text">
+        <h1>See Energy</h1>
+        <p class="lead">Plug-in solar and backup power for renters and small homes.</p>
+        <p class="soon">We're building the site. Come back soon.</p>
+      </div>
+      <figure>
+        <svg viewBox="139 262 762 708" role="img" aria-labelledby="sun-title">
+          <title id="sun-title">A sun made of 365 rays, longer in summer and shorter in winter</title>
+          <path d={rays} />
+          <circle cx="500" cy="500" r="104" />
+        </svg>
+        <figcaption>365 rays, one for each day of 2027. The longer the ray, the more sunlight New York can get on a clear day.</figcaption>
+      </figure>
+    </main>
+  </body>
+</html>
+
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f2a33; color: #f5efe2; font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; line-height: 1.5; }
+  main { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); max-width: 78rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem); }
+  h1 { margin: 0 0 1rem; font-size: clamp(3rem, 8vw, 6rem); line-height: 1; font-weight: 700; letter-spacing: -0.03em; }
+  .lead { margin: 0 0 1.25rem; font-size: clamp(1.25rem, 2.2vw, 1.65rem); line-height: 1.35; max-width: 24ch; }
+  .soon { margin: 0; color: #f6b73c; font-size: 1.1rem; }
+  figure { margin: 0; }
+  svg { display: block; width: 100%; height: auto; }
+  path { fill: none; stroke: #f6b73c; stroke-width: 1.7; }
+  circle { fill: #f6b73c; }
+  figcaption { margin: 0.25rem auto 0; max-width: 44ch; font-size: 0.95rem; color: #b9c9c9; text-align: center; }
+  @media (max-width: 760px) {
+    main { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 1rem; }
+    .lead { max-width: none; }
+  }
+</style>

@@ -1,0 +1,101 @@
+name: Deploy to hosting
+
+# Runs on every push to main, and can also be started by hand
+# (GitHub -> Actions -> "Deploy to hosting" -> Run workflow).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time, so two uploads never overlap.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build the site into dist/
+        run: npm run build
+
+      # The marker file says which site and which version lives in the folder.
+      # scripts/ftp-target.mjs and the last step of this file both rely on it.
+      - name: Write the marker file
+        run: echo "seenergy $GITHUB_SHA" > dist/seenergy-site.txt
+
+      # Safety: other sites live on the same hosting. Only an empty folder or our own folder is accepted.
+      - name: Find the seenergy.com folder on the hosting
+        id: target
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
+        run: node scripts/ftp-target.mjs
+
+      # The hosting sometimes does not answer: the upload is tried three times, with pauses.
+      - name: Upload dist/ to the hosting over FTPS
+        id: upload1
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ steps.target.outputs.dir }}
+      - if: steps.upload1.outcome == 'failure'
+        run: sleep 60
+      - name: Upload, second try
+        id: upload2
+        if: steps.upload1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ steps.target.outputs.dir }}
+      - if: steps.upload2.outcome == 'failure'
+        run: sleep 180
+      - name: Upload, third try
+        if: steps.upload2.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ steps.target.outputs.dir }}
+
+      - name: Check that seenergy.com shows this version
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -sL -o live.txt -w '%{http_code}' -m 20 "https://seenergy.com/seenergy-site.txt?run=$GITHUB_RUN_ID-$i" || true)
+            if [ "$code" = "200" ] && grep -q "$GITHUB_SHA" live.txt; then
+              echo "::notice title=Live::https://seenergy.com shows this version"
+              exit 0
+            fi
+            echo "Try $i: HTTP $code"
+            sleep 10
+          done
+          echo "::error title=Not live::The files are uploaded, but seenergy.com does not show them. Most likely the Directory of the FTP account is not the site's Document Root."
+          exit 1
