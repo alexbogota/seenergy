@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CitySelect from '../../components/CitySelect.astro';
+import PageList from '../../components/PageList.astro';
+import { refById } from '../../lib/pages';
+const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const related = (await Promise.all(['sunroom/make-your-sun', 'sunroom/sunniest-week', 'sunroom/newspaper-printed-by-the-sun', 'plug-in-solar/where-to-put-panels'].map(refById))).filter(Boolean) as any[];
+---
+<Layout title="This day in sunlight: how bright was it since 1984?" description="Pick a city and a date and see how much sunlight that day brought in every year since 1984: the brightest, the darkest and the usual one." sky="golden" kind="WebApplication" crumbs={[{ name: 'Sunroom', href: '/sunroom/' }]}>
+  <div class="wrap">
+    <p class="crumb" style="margin:0"><a href="/sunroom/">Sunroom</a></p>
+    <header class="head"><h1>This day in sunlight</h1>
+      <p class="answer">Was your birthday always gray, or does it only feel that way? One bar for each year since 1984, as high as that day was bright.</p></header>
+    <div id="td" style="margin-top:clamp(1.6rem,4vw,2.6rem)">
+      <div class="pick3">
+        <CitySelect id="city" />
+        <div class="field"><label for="mo">Month</label><select id="mo">{M.map((m, i) => <option value={i + 1}>{m}</option>)}</select></div>
+        <div class="field"><label for="da">Day</label><select id="da">{Array.from({ length: 31 }, (_, i) => <option value={i + 1}>{i + 1}</option>)}</select></div>
+      </div>
+      <p class="big" id="out" role="status" style="margin-top:2rem"></p>
+      <p class="res" id="why"></p>
+      <div id="bars" style="margin-top:1.4rem;overflow-x:auto"></div>
+      <div id="sq" style="margin-top:2rem"></div>
+    </div>
+    <section class="measure" style="padding-block:clamp(2.5rem,6vw,4.5rem) 0">
+      <h2 style="margin-top:0">What you are looking at</h2>
+      <p>Each bar is the solar energy that reached one square meter of ground in that city on that date, in kilowatt-hours. It comes from NASA's POWER project, which works it out from weather satellites. The newest days arrive about a week late.</p>
+      <p>A single date says little about the climate. One cloud on the wrong morning makes a year look dark. For the pattern behind it, see <a href="/sunroom/sunniest-week/">the sunniest week</a> of your city.</p>
+    </section>
+    <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Plugged into this page</h2><PageList pages={related} /></section>
+  </div>
+</Layout>
+<style is:global>
+  .pick3 { display: flex; flex-wrap: wrap; gap: 1rem 1.3rem; }
+  #bars svg { display: block; min-width: 40rem; width: 100%; max-width: 62rem; height: auto; } #bars text { font-size: 11px; fill: var(--fg); font-stretch: 85%; }
+</style>
+<script>
+  import { dayIndex, type SunFile } from '../../lib/sun';
+  import { squares, fmtNum } from '../../lib/energy';
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const val = (s: string) => $<HTMLSelectElement>(s).value;
+  const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const cache: Record<string, SunFile> = {};
+  const t = new Date();
+  $<HTMLSelectElement>('#mo').value = String(t.getMonth() + 1); $<HTMLSelectElement>('#da').value = String(t.getDate());
+  async function draw() {
+    const id = val('#city'), city = $<HTMLSelectElement>('#city').selectedOptions[0].dataset.name!;
+    try { cache[id] ??= await (await fetch(`/data/sun/${id}.json`)).json(); } catch { $('#out').textContent = 'The sun data did not load.'; $('#why').textContent = 'Check your connection and choose the city again.'; return; }
+    const f = cache[id], mo = Number(val('#mo')), da = Number(val('#da'));
+    const all: { y: number; v: number }[] = [];
+    const end = new Date(Date.parse(f.start) + (f.v.length - 1) * 864e5).getUTCFullYear();
+    for (let y = 1984; y <= end; y++) { const d = new Date(Date.UTC(y, mo - 1, da)); if (d.getUTCMonth() !== mo - 1) continue; const v = f.v[dayIndex(f, d.toISOString().slice(0, 10))]; if (v !== undefined && v >= 0) all.push({ y, v: v / 10 }); }
+    if (!all.length) { $('#out').textContent = `There is no ${M[mo - 1]} ${da}`; $('#why').textContent = 'Choose another day.'; $('#bars').innerHTML = ''; $('#sq').innerHTML = ''; return; }
+    const s = [...all].sort((a, b) => a.v - b.v), lo = s[0], hi = s[s.length - 1], mid = s[Math.floor(s.length / 2)].v, last = all[all.length - 1];
+    $('#out').textContent = `${M[mo - 1]} ${da} in ${city}: brightest in ${hi.y}, darkest in ${lo.y}`;
+    const rank = s.length - s.findIndex((x) => x.y === last.y);
+    $('#why').textContent = `The best one brought ${hi.v.toFixed(1)} kilowatt-hours to each square meter, the worst ${lo.v.toFixed(1)}, the usual one ${mid.toFixed(1)}. The latest on record, ${last.y}, had ${last.v.toFixed(1)}: number ${rank} of ${s.length}.`;
+    const W = 24 + all.length * 20 + 62, H = 230, k = 185 / Math.max(1.5, hi.v), E = W - 58;
+    $('#bars').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${all.map((x) => `${x.y}: ${x.v.toFixed(1)}`).join(', ')}">${all.map((x, i) => { const h = Math.max(2, x.v * k), X = 14 + i * 20, on = x === hi || x === lo || x === last; return `<rect x="${X}" y="${200 - h}" width="15" height="${h}" fill="${on ? '#0f2a33' : '#fff'}" stroke="#0f2a33" stroke-width="1"/>${on || x.y % 10 === 0 || i === 0 ? `<text x="${X + 7.5}" y="216" text-anchor="middle" ${on ? 'font-weight="700"' : ''}>${x.y}</text>` : ''}`; }).join('')}<path d="M0 200.5H${E}" stroke="#0f2a33" stroke-width="1.5"/><path d="M0 ${200 - mid * k}H${E}" stroke="#7d2104" stroke-dasharray="5 4"/><text x="${E + 5}" y="${200 - mid * k + 4}" style="fill:#7d2104">usual, ${mid.toFixed(1)}</text></svg>`;
+    const wh = mid * 0.4 * 0.75 * 1000, q = squares(wh / 10, 20, 12, 2);
+    $('#sq').innerHTML = `<svg width="282" height="${q.height + 2}" viewBox="-1 -1 282 ${q.height + 2}" role="img" aria-label="${Math.round(wh / 10)} squares"><path class="make" d="${q.d}"/></svg><p class="small soft" style="margin:.7rem 0 0;max-width:36rem">What a 400-watt panel lying flat would make on the usual ${M[mo - 1]} ${da}: about ${fmtNum(Math.round(wh / 10))} squares of 10 watt-hours. A refrigerator uses 120 a day.</p>`;
+  }
+  $('#td').addEventListener('input', draw);
+  draw();
+</script>

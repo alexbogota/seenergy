@@ -1,0 +1,60 @@
+---
+title: How long will a power station run a CPAP?
+seo: "CPAP on a power station: hours with and without the humidifier"
+short: CPAP machine
+description: "A ResMed AirSense 11 uses about 56 W with its humidifier, about 18 W without. Hours on each battery size. Run time only, not medical advice."
+line: The humidifier uses most of the power. Hours for each battery size, with it and without it.
+order: 6
+answer: |
+  **With the humidifier on, a 1,000 Wh station runs a typical machine for about 13 hours. With it off, about 31.** Heating water and air takes two thirds of the power. This page is only about run time: ask the clinic or supplier that set up your machine whether and how you may change its settings.
+art: moon
+artNote: This moon is made of 45 squares, 450 Wh. That is one 8-hour night with the humidifier on.
+plateTitle: ResMed AirSense 11
+plate:
+  - ["Typical, humidifier and heated tube on", "56.1 W"]
+  - ["Peak", "73.2 W"]
+  - ["Humidifier off, as measured by a test site", "about 18 W"]
+  - ["One 8-hour night", "145 to 450 Wh"]
+plateNote: "Your pressure, mask leak and room temperature change these numbers."
+scale:
+  items:
+    - { name: A night with humidifier, wh: 449, kind: use, note: 56.1 W for 8 hours }
+    - { name: A night without, wh: 144, kind: use, note: 18 W for 8 hours }
+    - { name: A small power station, wh: 256, kind: store }
+    - { name: A 1 kWh power station, wh: 1024, kind: store }
+related: [backup-power/what-size, backup-power/apartment-kit, tools/battery-size]
+sources:
+  - { t: "CPAP wattage, with ResMed's guide values", u: "https://www.seamlesshome.com/blog/how-many-watts-does-a-cpap-use" }
+  - { t: "Measured draw without humidifier", u: "https://www.sleepbackuplab.com/blog/cpap-battery-power-outage-how-long", n: "A test site's measurement, not the maker's number" }
+gaps:
+  - "Other machines. The label on the power brick shows the maximum, not the average, so measure a night with a plug-in watt meter."
+  - "Anything medical. We are not clinicians."
+---
+
+## Hours on each battery size
+
+<RunTable loads={[{ name: 'Humidifier and heated tube on', watts: 56 }, { name: 'Humidifier off', watts: 18 }]} />
+
+These are cautious numbers. They include what is lost turning battery power into outlet power, and what the station uses for itself. Many websites leave that out and promise a third more.
+
+## Three ways to get more nights
+
+**Skip the outlet.** Most CPAP machines run on 24 volts inside. The maker's own DC converter plugs into the car socket of a power station and avoids the detour through the AC outlets, which is where much of the loss sits with a small load. Buy the converter made for your exact model.
+
+**Ask about the humidifier.** It is the largest consumer by far. Whether you can turn it down or off for a night in an outage is a question for the people who look after your therapy. Ask before storm season, not during it.
+
+**Rehearse one night.** Charge the station, run the machine from it, and read in the morning how much is left. That one test replaces every table here, including ours.
+
+## If you depend on the machine
+
+Tell your electric utility. Many keep a list of customers who use medical equipment at home and warn them before planned outages, though being on it does not guarantee power. Keep the clinic's number on paper, and have a second place to sleep that has power.
+
+<Gear
+  look={[
+    '<strong>About 300 Wh</strong> for one night with the humidifier off, <strong>about 650 Wh</strong> with it on. <strong>1,000 Wh</strong> gives one night with the humidifier and a margin, or three nights without it.',
+    '<strong>A quiet station.</strong> Fans start when the load is high or the room is warm. Put it on the floor, away from your head, never under bedding.',
+    '<strong>The DC converter from the machine’s maker.</strong>',
+    '<strong>UPS mode</strong>, if you want it to take over while you sleep.',
+  ]}
+  models={['small', 'mid']}
+/>

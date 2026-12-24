@@ -1,0 +1,41 @@
+---
+import Text from '../layouts/Text.astro';
+import { site } from '../lib/site';
+import { allRefs } from '../lib/pages';
+const n = (await allRefs()).length;
+---
+<Text title="For partners" description="For affiliate managers and makers: what See Energy covers, where products appear, how links are marked, and what we do not do." lead="You make batteries, panels or the things that go with them, and you want to know what kind of site this is before you say yes. Here is the short version, without a media kit.">
+  <h2>What this is</h2>
+  <p>An independent site in English about plug-in solar and backup power for renters and small homes, first of all in the United States and Great Britain. It started in December 2026 and has {n} articles and tools. It is new, so we do not show you traffic numbers yet. We would rather show you the pages.</p>
+  <h2>Where products appear</h2>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">Products</th><th scope="col">Pages to look at</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Portable power stations</th><td><a href="/backup-power/compare/">Eleven stations compared</a>, <a href="/backup-power/what-size/">What size do I need?</a>, <a href="/tools/battery-size/">the size calculator</a>, <a href="/backup-power/refrigerator/">Running a refrigerator</a></td></tr>
+      <tr><th scope="row">Folding panels</th><td><a href="/backup-power/charge-with-solar/">Charging from the sun</a>, <a href="/backup-power/solar-generator/">What a "solar generator" is</a>, <a href="/small-solar/panel-size/">The ruler test</a></td></tr>
+      <tr><th scope="row">Plug-in solar kits</th><td><a href="/plug-in-solar/kits/">Ten checks before you buy</a>, <a href="/plug-in-solar/ul-3700/">UL 3700</a>, <a href="/tools/plug-in-solar/">the city calculator</a></td></tr>
+      <tr><th scope="row">UPS, power banks, small batteries</th><td><a href="/backup-power/ups-or-power-station/">UPS or power station?</a>, <a href="/lights-out/wifi/">Wi-Fi in an outage</a>, <a href="/lights-out/home-server/">Home server</a></td></tr>
+      <tr><th scope="row">Things to keep alive</th><td><a href="/lights-out/aquarium/">Fish tank</a>, <a href="/lights-out/incubator/">Hatching eggs</a>, <a href="/lights-out/sump-pump/">Sump pump</a>, <a href="/lights-out/3d-printer/">3D printer</a></td></tr>
+      <tr><th scope="row">Outdoors</th><td><a href="/no-outlet/campsite/">Campsite</a>, <a href="/no-outlet/movie-night/">Backyard movie</a>, <a href="/no-outlet/chicken-coop/">Chicken coop</a>, <a href="/no-outlet/shed/">Shed</a></td></tr>
+      <tr><th scope="row">Craft supplies and patterns</th><td><a href="/sunroom/make-your-sun/">Make your sun</a>, <a href="/sunroom/a-ray-a-day/">A Ray a Day 2027</a>, <a href="/sunroom/cyanotype/">Sun prints</a></td></tr>
+    </tbody>
+  </table></div>
+  <h2>How a product is shown</h2>
+  <ul>
+    <li>In a table with the same columns for every maker, sorted by capacity.</li>
+    <li>With the maker's own numbers, the date we read them, and a link to the maker's page.</li>
+    <li>After approval in your program, with a marked link: "paid link" stands next to it, and the page says what that means above the table.</li>
+    <li>Links go through an address on our site that search engines are told not to follow, and lead straight to your page.</li>
+  </ul>
+  <h2>How readers get here</h2>
+  <p>From search, and from our own posts on Pinterest, Bluesky and Mastodon, which lead to our pages and not straight to a shop.</p>
+  <h2>What we do not do</h2>
+  <ul>
+    <li>No ads on your brand name, no coupon pages, no pop-ups, no paid clicks, no cookies set without a click.</li>
+    <li>No reviews of things we have not held in our hands, and no invented ratings.</li>
+    <li>No order that can be bought. If your model is heavier than the next one, the table will show it.</li>
+  </ul>
+  <h2>If a number is wrong</h2>
+  <p>Tell us which one and where the right one is published. We correct facts quickly, for partners and for everyone else.</p>
+  <p><a class="btn" href={`mailto:${site.email}?subject=Partnership`}>Write to {site.email}</a></p>
+</Text>

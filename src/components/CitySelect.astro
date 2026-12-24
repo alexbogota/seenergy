@@ -1,0 +1,7 @@
+---
+import { allCities, label } from '../lib/pv';
+interface Props { id: string; name?: string; start?: string }
+const { id, name = 'City', start = 'new-york' } = Astro.props;
+const groups = [['United States', allCities.filter((c) => c.country === 'US')], ['United Kingdom', allCities.filter((c) => c.country === 'UK')], ['Elsewhere', allCities.filter((c) => !['US', 'UK'].includes(c.country))]] as const;
+---
+<div class="field"><label for={id}>{name}</label><select id={id}>{groups.map(([g, l]) => <optgroup label={g}>{l.map((c) => <option value={c.id} selected={c.id === start} data-name={c.name}>{label(c)}</option>)}</optgroup>)}</select></div>

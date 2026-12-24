@@ -1,0 +1,93 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageList from '../../components/PageList.astro';
+import { refById } from '../../lib/pages';
+// Wh of one piece. src shows under the table.
+const items = [
+  { id: 'phone', one: 'phone charge', many: 'phone charges', wh: 15, g: 'At home', note: 'a battery of about 15 Wh' },
+  { id: 'bulb', one: 'hour of an LED bulb', many: 'hours of an LED bulb', wh: 9, g: 'At home', note: '9 W' },
+  { id: 'kettle', one: 'liter of boiled water', many: 'liters of boiled water', wh: 105, g: 'At home', note: '93 Wh by physics, a little more in a real kettle' },
+  { id: 'stream', one: 'hour of streaming', many: 'hours of streaming', wh: 77, g: 'At home', note: 'IEA estimate for 2019, with the TV' },
+  { id: 'fridge', one: 'fridge day', many: 'fridge days', wh: 1200, g: 'At home', note: 'an ordinary refrigerator' },
+  { id: 'heater', one: 'hour of a space heater', many: 'hours of a space heater', wh: 1500, g: 'At home', note: '1,500 W' },
+  { id: 'panel', one: 'sunny hour of a balcony panel', many: 'sunny hours of a balcony panel', wh: 300, g: 'At home', note: '400 W panel, three quarters of its label' },
+  { id: 'prompt', one: 'chatbot question', many: 'chatbot questions', wh: 0.24, g: 'What AI eats', note: 'median text prompt in Gemini, Google, 2025' },
+  { id: 'image', one: 'AI picture', many: 'AI pictures', wh: 0.63, g: 'What AI eats', note: 'Stable Diffusion 3 Medium, MIT Technology Review, 2025' },
+  { id: 'video', one: 'five-second AI video', many: 'five-second AI videos', wh: 944, g: 'What AI eats', note: 'CogVideoX, MIT Technology Review, 2025' },
+  { id: 'croissant', one: 'croissant', many: 'croissants', wh: 269, g: 'Food', note: '57 g, 231 kcal' },
+  { id: 'can', one: 'can of energy drink', many: 'cans of energy drink', wh: 135, g: 'Food', note: '250 ml, about 116 kcal' },
+  { id: 'bank', one: '10,000 mAh power bank', many: '10,000 mAh power banks', wh: 37, g: 'Batteries and fuel', note: 'at 3.7 V' },
+  { id: 'station', one: '1 kWh power station', many: '1 kWh power stations', wh: 1024, g: 'Batteries and fuel', note: 'the number on the box' },
+  { id: 'gas', one: 'gallon of gasoline', many: 'gallons of gasoline', wh: 33700, g: 'Batteries and fuel', note: 'EPA' },
+  { id: 'home', one: 'day of an American home', many: 'days of an American home', wh: 29560, g: 'Batteries and fuel', note: 'EIA, 2022' },
+];
+const units = [['Wh', 1], ['kWh', 1000], ['kilocalories (food calories)', 1.163], ['kilojoules', 1 / 3.6], ['BTU', 0.29307]] as const;
+const related = (await Promise.all(['backup-power/watts-and-watt-hours', 'tools/runtime', 'small-solar/power-savers', 'backup-power/power-station-or-generator'].map(refById))).filter(Boolean) as any[];
+const sources = [
+  { t: "Google Cloud, energy per Gemini text prompt, August 21, 2025", u: "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference/", q: "0.24" },
+  { t: "MIT Technology Review, We did the math on AI's energy footprint, May 20, 2025", u: "https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/", q: "3.4 million joules" },
+  { t: "International Energy Agency, the carbon footprint of streaming video", u: "https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines", q: "0.077" },
+  { t: "U.S. Energy Information Administration, home electricity use", u: "https://www.eia.gov/tools/faqs/faq.php?id=97&t=3", q: "10,791" },
+];
+---
+<Layout title="The weird energy converter: watt-hours into croissants" description="Turn watt-hours, kilowatt-hours or calories into phone charges, kettles, croissants, chatbot questions and gallons of gasoline. With sources for every number." sky="day" kind="WebApplication" crumbs={[{ name: 'Tools', href: '/tools/' }]}>
+  <div class="wrap">
+    <p class="crumb" style="margin:0"><a href="/tools/">Tools</a></p>
+    <header class="head"><h1>The weird energy converter</h1>
+      <p class="answer">How many croissants is a power station? How many chatbot questions fit into a kettle? Type an amount or pick a thing, and read it in everything else.</p></header>
+    <div id="cv" style="margin-top:clamp(1.6rem,4vw,2.6rem)">
+      <div class="line">
+        <label class="vh" for="n">Amount</label><input id="n" type="number" min="0" step="any" value="1" />
+        <label class="vh" for="u">Unit or thing</label>
+        <select id="u">
+          {['At home', 'What AI eats', 'Food', 'Batteries and fuel'].map((g) => <optgroup label={g}>{items.filter((i) => i.g === g).map((i) => <option value={i.wh} data-id={i.id} selected={i.id === 'station'}>{i.one}</option>)}</optgroup>)}
+          <optgroup label="Plain units">{units.map(([n, f]) => <option value={f}>{n}</option>)}</optgroup>
+        </select>
+        <span class="eq" id="eq" role="status"></span>
+      </div>
+      <div id="sq" style="margin-top:1.6rem"></div>
+      <div class="cols2" id="list"></div>
+      <p style="margin-top:1.8rem"><button class="btn" type="button" id="copy">Copy as text</button> <span class="hint" id="said" role="status"></span></p>
+    </div>
+    <section class="measure" style="padding-block:clamp(2.5rem,6vw,4.5rem) 0">
+      <h2 style="margin-top:0">Read this before you quote it</h2>
+      <p><strong>Food is not electricity.</strong> A croissant holds as much energy as 18 phone batteries, but your phone cannot eat it. The converter compares amounts, not what you can do with them.</p>
+      <p><strong>AI numbers are moving targets.</strong> The figure for a chatbot question is Google's own, for its Gemini app in May 2025, without the training of the model and without your phone. Long answers, other models and "thinking" modes can take many times more. The video figure is one model, measured once by a newspaper's researchers. Use them for the size of things, not for the second digit.</p>
+      <p><strong>Gasoline looks absurd because it is.</strong> A gallon holds more than an average American home buys in electricity in a day. An engine turns most of that into heat, which is one reason why electric cars get by on so much less.</p>
+      <h2>Sources</h2>
+      <ul class="src">{sources.map((s) => <li><a href={s.u} rel="noopener">{s.t}</a></li>)}</ul>
+      <p class="small soft">Croissant and energy drink: calories on ordinary packages. The rest is arithmetic: watts times hours, volts times amp-hours, 4,186 joules to warm a kilogram of water by one degree. Checked December 24, 2026.</p>
+    </section>
+    <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Plugged into this page</h2><PageList pages={related} /></section>
+  </div>
+  <script type="application/json" id="it" set:html={JSON.stringify(items)} />
+</Layout>
+<style is:global>
+  #cv .line { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
+  #cv .line input { width: 8rem; font-size: 1.4rem; font-weight: 640; } #cv .line select { font-size: 1.15rem; max-width: 100%; }
+  #cv .eq { font-size: 1.4rem; font-weight: 640; font-stretch: 112%; }
+  .cols2 { columns: 21rem auto; column-gap: 3rem; margin-top: 1.4rem; }
+  .cols2 div { break-inside: avoid; border-top: 1px solid var(--line); padding: 0.55rem 0; display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); gap: 0 1rem; align-items: baseline; }
+  .cols2 b { font-stretch: 108%; font-size: 1.2rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .cols2 small { display: block; color: var(--soft); }
+</style>
+<script>
+  import { squares } from '../../lib/energy';
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const items: any[] = JSON.parse($('#it').textContent!);
+  const f = (x: number) => (x >= 100 ? Math.round(x).toLocaleString('en-US') : x >= 10 ? x.toFixed(0) : x >= 1 ? String(Math.round(x * 10) / 10) : x >= 0.01 ? String(Number(x.toPrecision(2))) : x > 0 ? '<0.01' : '0');
+  let textOut = '';
+  function calc() {
+    const n = Math.max(0, Number($<HTMLInputElement>('#n').value) || 0), sel = $<HTMLSelectElement>('#u'), wh = n * Number(sel.value), id = sel.selectedOptions[0].dataset.id;
+    $('#eq').textContent = `= ${wh >= 10000 ? `${f(wh / 1000)} kWh` : `${f(wh)} Wh`}`;
+    const k = wh / 10, show = Math.min(k, 1200), s = squares(show, show > 400 ? 60 : 30, show > 400 ? 5 : 9, show > 400 ? 1 : 2), W = (show > 400 ? 60 * 6 : 30 * 11);
+    $('#sq').innerHTML = wh ? `<svg width="${W}" height="${s.height + 2}" viewBox="-1 -1 ${W + 1} ${s.height + 2}" role="img" aria-label="${f(k)} squares of 10 watt-hours"><path class="make" style="stroke-width:${show > 400 ? 0 : 0.8}" d="${s.d}"/></svg><p class="small soft" style="margin:.6rem 0 0">${f(k)} squares of 10 Wh${k > 1200 ? ', of which 1,200 are drawn' : ''}.</p>` : '';
+    const out = items.filter((i) => i.id !== id).map((i) => ({ i, c: wh / i.wh }));
+    $('#list').innerHTML = out.map(({ i, c }) => `<div><b>${f(c)}</b><span>${c > 0.95 && c < 1.05 ? i.one : i.many}<small>${i.note}</small></span></div>`).join('');
+    const pick = ['croissant', 'kettle', 'phone', 'prompt'].filter((x) => x !== id).slice(0, 3).map((x) => out.find((o) => o.i.id === x)!);
+    textOut = `${f(n)} ${n === 1 ? sel.selectedOptions[0].textContent : (items.find((i) => i.id === id)?.many ?? sel.selectedOptions[0].textContent)} = ${pick.map(({ i, c }) => `${f(c)} ${i.many}`).join(' = ')}. seenergy.com/tools/converter/`;
+  }
+  $('#cv').addEventListener('input', () => { calc(); $('#said').textContent = ''; });
+  $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(textOut); $('#said').textContent = `Copied: ${textOut}`; } catch { $('#said').textContent = textOut; } });
+  calc();
+</script>

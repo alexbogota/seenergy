@@ -1,0 +1,10 @@
+---
+interface Props { title: string; rows: [string, string][]; note?: string }
+const { title, rows, note } = Astro.props;
+---
+<section class="plate" aria-label={title}>
+  <span class="rv" aria-hidden="true"></span>
+  <h2>{title}</h2>
+  <dl>{rows.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  {note && <p>{note}</p>}
+</section>

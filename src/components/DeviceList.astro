@@ -1,0 +1,24 @@
+---
+import data from '../../data/devices.json';
+interface Props { legend: string }
+---
+<fieldset class="devs">
+  <legend class="label">{Astro.props.legend}</legend>
+  <ul>
+    {data.devices.map((d) => (
+      <li><label><input type="checkbox" data-id={d.id} data-peak={d.peak} checked={d.on} /> <span>{d.name}</span></label>
+        <span class="w"><input type="number" min="1" max="3000" value={d.w} aria-label={`Average watts of ${d.name}`} /> W</span></li>
+    ))}
+    <li><label><input type="checkbox" data-id="own" data-peak="0" /> <span>Something else</span></label>
+      <span class="w"><input type="number" min="1" max="3000" value="100" aria-label="Average watts of your own device" /> W</span></li>
+  </ul>
+</fieldset>
+<style is:global>
+  .devs { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .devs legend { padding: 0; margin-bottom: 0.5rem; }
+  .devs ul { list-style: none; padding: 0; margin: 0; }
+  .devs li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0 !important; padding: 0.28rem 0; border-top: 1px solid var(--line); }
+  .devs label { display: flex; align-items: center; gap: 0.65rem; font-weight: 450; cursor: pointer; flex: 1; min-height: 34px; line-height: 1.25; }
+  .devs .w { white-space: nowrap; color: var(--soft); }
+  .devs .w input { width: 4.9rem; min-height: 34px; padding: 0.2em 0.45em; text-align: right; }
+</style>

@@ -1,73 +1,144 @@
 ---
-// Placeholder until the real site is ready. Remove the noindex line below when the site opens.
-// The sun: 365 rays, one per day of 2027. Ray length = solar energy on a clear day in New York
-// (extraterrestrial radiation x 0.75, the FAO-56 clear-sky rule), so the picture is computed, not drawn.
-const LAT = 40.71;
-const energy = (n: number) => {
-  const { sin, cos, tan, acos, PI } = Math;
-  const g = ((2 * PI) / 365) * (n - 0.5);
-  const p = (LAT * PI) / 180;
-  const d = 0.006918 - 0.399912 * cos(g) + 0.070257 * sin(g) - 0.006758 * cos(2 * g) + 0.000907 * sin(2 * g) - 0.002697 * cos(3 * g) + 0.00148 * sin(3 * g);
-  const e = 1.00011 + 0.034221 * cos(g) + 0.00128 * sin(g) + 0.000719 * cos(2 * g) + 0.000077 * sin(2 * g);
-  const w = acos(-tan(p) * tan(d));
-  return ((0.75 * 24) / PI) * 1.361 * e * (cos(p) * cos(d) * sin(w) + w * sin(p) * sin(d));
-};
-const R0 = 118;
-const K = 40;
-const at = (a: number, r: number) => `${(500 + r * Math.cos(a)).toFixed(1)} ${(500 + r * Math.sin(a)).toFixed(1)}`;
-const rays = Array.from({ length: 365 }, (_, i) => {
-  const a = (2 * Math.PI * (i + 0.5)) / 365 - Math.PI / 2;
-  return `M${at(a, R0)}L${at(a, R0 + K * energy(i + 1))}`;
-}).join('');
-const title = 'See Energy';
-const description = 'Plug-in solar and backup power for renters and small homes. The site is being built.';
+import Layout from '../layouts/Layout.astro';
+import SunFigure from '../components/SunFigure.astro';
+import PageList from '../components/PageList.astro';
+import Art from '../components/Art.astro';
+import { pagesOf, refById } from '../lib/pages';
+import { pvCities, pv, label } from '../lib/pv';
+import { arts } from '../lib/art';
+const solar = (await pagesOf('plug-in-solar')).slice(0, 5);
+const backup = (await pagesOf('backup-power')).slice(0, 5);
+const nSolar = (await pagesOf('plug-in-solar')).length, nBackup = (await pagesOf('backup-power')).length;
+const groups = [['United States', pvCities.filter((c) => c.country === 'US')], ['United Kingdom', pvCities.filter((c) => c.country === 'UK')], ['Elsewhere', pvCities.filter((c) => !['US', 'UK'].includes(c.country))]] as const;
+const start = pvCities.find((c) => c.id === 'new-york') ?? pvCities[0];
+const cityData = Object.fromEntries(pvCities.map((c) => [c.id, { n: c.name, y: pv[c.id].upright }]));
+// things on one baseline, each made of exactly the energy it uses
+const parade = [
+  ['lights-out/wifi', 'wifi', 'Wi-Fi', 'one day'], ['lights-out/incubator', 'egg', 'Hatching eggs', 'one day'], ['lights-out/aquarium', 'fish', 'Fish tank', 'one night'],
+  ['lights-out/cpap', 'moon', 'CPAP', 'one night'], ['lights-out/work-day', 'laptop', 'Work from home', 'one day'], ['lights-out/3d-printer', 'printer', '3D print', '8 hours'],
+  ['backup-power/refrigerator', 'fridge', 'Refrigerator', 'one day'], ['backup-power/heating', 'flame', 'Space heater', 'one hour'],
+] as const;
+const walk = (await Promise.all(parade.map(async ([id, art, name, time]) => ({ r: await refById(id), art, name, time, n: arts[art].n })))).filter((x) => x.r);
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#0f2a33" />
-    <link rel="canonical" href="https://seenergy.com/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  </head>
-  <body>
-    <main>
-      <div class="text">
-        <h1>See Energy</h1>
-        <p class="lead">Plug-in solar and backup power for renters and small homes.</p>
-        <p class="soon">We're building the site. Come back soon.</p>
-      </div>
-      <figure>
-        <svg viewBox="139 262 762 708" role="img" aria-labelledby="sun-title">
-          <title id="sun-title">A sun made of 365 rays, longer in summer and shorter in winter</title>
-          <path d={rays} />
-          <circle cx="500" cy="500" r="104" />
-        </svg>
-        <figcaption>365 rays, one for each day of 2027. The longer the ray, the more sunlight New York can get on a clear day.</figcaption>
-      </figure>
-    </main>
-  </body>
-</html>
+<Layout home title="See Energy: plug-in solar and backup power, drawn to scale" description="Plug-in solar and backup power for renters and small homes. Laws read at the source, honest arithmetic, and every number drawn to the same scale." sky="day">
+  <section class="wrap hero">
+    <div>
+      <h1>See what a balcony of sun can run</h1>
+      <p class="answer">Plug-in solar and backup power for renters and small homes. Every number on this site is drawn to one scale, so you see the answer before you read it.</p>
+      <div class="field pick"><label for="city">Show me the sun over</label>
+        <select id="city">{groups.map(([g, l]) => l.length > 0 && <optgroup label={g}>{l.map((c) => <option value={c.id} selected={c.id === start?.id}>{label(c)}</option>)}</optgroup>)}</select></div>
+      <p class="hint" id="cap" style="max-width:26rem;margin-top:1rem">The last 365 days on record in {start?.name}. One ray for each day, as long as that day was bright.</p>
+    </div>
+    <div class="sunbox" id="sunbox"><SunFigure city={start?.id} name={start?.name} caption={false} size={640} fit /></div>
+  </section>
+  <section class="wrap covers">
+    <h2 id="covh">One panel on a railing in {start?.name}, one average day</h2>
+    <div class="row" id="cov" aria-live="polite"></div>
+    <p class="hint measure">One square is 10 watt-hours. The panel is a 400-watt one, upright, facing south, without shade. Yellow is what it covers, empty is what it does not.</p>
+  </section>
+  <section class="wrap" style="padding-block:clamp(3rem,7vw,5.5rem)">
+    <h2 style="margin:0">Panels work the day shift</h2>
+    <p class="measure">Ten American states and Great Britain have made rules that let you plug a small solar kit into an ordinary outlet. What the rules say, what a kit earns, and what your landlord can say about it.</p>
+    <PageList pages={solar} />
+    <p><a href="/plug-in-solar/">All {nSolar} pages on plug-in solar</a></p>
+  </section>
 
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #0f2a33; color: #f5efe2; font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; line-height: 1.5; }
-  main { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); max-width: 78rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem); }
-  h1 { margin: 0 0 1rem; font-size: clamp(3rem, 8vw, 6rem); line-height: 1; font-weight: 700; letter-spacing: -0.03em; }
-  .lead { margin: 0 0 1.25rem; font-size: clamp(1.25rem, 2.2vw, 1.65rem); line-height: 1.35; max-width: 24ch; }
-  .soon { margin: 0; color: #f6b73c; font-size: 1.1rem; }
-  figure { margin: 0; }
-  svg { display: block; width: 100%; height: auto; }
-  path { fill: none; stroke: #f6b73c; stroke-width: 1.7; }
-  circle { fill: #f6b73c; }
-  figcaption { margin: 0.25rem auto 0; max-width: 44ch; font-size: 0.95rem; color: #b9c9c9; text-align: center; }
-  @media (max-width: 760px) {
-    main { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 1rem; }
-    .lead { max-width: none; }
-  }
+  <section class="golden band">
+    <div class="wrap">
+      <div class="g2">
+        <div><h2 style="margin:0">Three cities, one year, the same scale</h2>
+          <p>Each ray is a real day of sunlight from satellite records. You can draw the sun of your own city, for any year since 1984 or from a birthday on. Free, for walls, hoops and windows.</p>
+          <p><a class="btn" href="/sunroom/make-your-sun/">Make your sun</a></p></div>
+        <div class="three">{[['phoenix', 'Phoenix'], ['new-york', 'New York'], ['seattle', 'Seattle']].map(([id, n]) => <div><SunFigure city={id} name={n} caption={false} cls="use" size={300} from="2025-01-01" /><span>{n}</span></div>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="night band">
+    <div class="wrap">
+      <h2 style="margin:0">Batteries work the night shift</h2>
+      <p class="measure">When the grid goes down, the panel goes with it. What keeps a home going is a battery, and the question is always the same: how much, for how long? Each picture is made of exactly the energy the thing uses.</p>
+      <ul class="walk">{walk.map((x) => <li><a href={x.r!.href}><Art id={x.art} label={`${x.name}, ${x.time}: ${x.n} squares, ${x.n * 10} watt-hours`} /><b>{x.name}</b><span>{x.time}, {(x.n * 10).toLocaleString('en-US')} Wh</span></a></li>)}
+        <li><a href="/backup-power/what-size/"><Art id="station" label="A 1 kWh power station: 102 squares" /><b>A 1 kWh battery</b><span>what fits in a closet</span></a></li></ul>
+      <PageList pages={backup} />
+      <p><a href="/backup-power/">All {nBackup} pages on backup power</a>, or start with a tool: <a href="/tools/runtime/">how long will it run?</a></p>
+
+      <div class="also">
+        <h2>Further from the outlet</h2>
+        <ul class="idx bare">
+          <li><a href="/lights-out/"><b>Lights out</b><span>Fish, eggs, servers, sump pumps: what to do first when the power fails, and what to plug in.</span></a></li>
+          <li><a href="/no-outlet/"><b>No outlet</b><span>Sheds, coops, craft booths, backyard movies and campsites, sized with real numbers.</span></a></li>
+          <li><a href="/small-solar/"><b>Small solar</b><span>Fountains, garden lights, phone chargers, and the plugs that promise to halve your bill.</span></a></li>
+          <li><a href="/sunroom/"><b>Sunroom</b><span>Patterns, prints and stories made from the same sunlight records.</span></a></li>
+        </ul>
+      </div>
+      <div class="how">
+        <div><h3>Laws at the source</h3><p>We read the law text or the official page, link to it and print the date. <a href="/plug-in-solar/laws-by-state/">See the ten states</a>.</p></div>
+        <div><h3>Sums you can check</h3><p>Every table and tool uses one public formula, with the losses counted in. <a href="/how-we-calculate/">How we calculate</a>.</p></div>
+        <div><h3>What we don’t know</h3><p>Each page ends with what we have not checked or tested. Nobody pays to be listed. <a href="/editorial-policy/">Our rules</a>.</p></div>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="cd" set:html={JSON.stringify(cityData)} />
+</Layout>
+<style is:global>
+  .hero { display: grid; gap: 1.5rem 3rem; align-items: center; padding-block: clamp(0.8rem, 2.5vw, 2rem) clamp(1rem, 3vw, 2rem); }
+  .hero .pick { margin-top: 1.8rem; max-width: 19rem; }
+  .hero .pick select { font-size: 1.1rem; }
+  .sunbox .scale { margin: 0 !important; } .sunbox path { fill: #ee9a12; } .sunbox svg { display: block; width: 100%; height: auto; max-width: 42rem; margin-inline: auto; }
+  @media (min-width: 60rem) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); } .hero h1 { font-size: clamp(3rem, 5.1vw, 4.9rem); } }
+  .covers h2 { margin-top: 0; }
+  .covers .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.8rem clamp(1.3rem, 3vw, 2.8rem); margin-top: 1.6rem; }
+  .covers .row > div { width: calc(142px * var(--k)); }
+  .covers .row svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .covers .row p { margin: 0.7rem 0 0; font-stretch: 90%; line-height: 1.28; font-size: 1rem; min-height: 5.2em; }
+  .covers .row b { display: block; } .covers .row span { color: var(--soft); display: block; }
+  .covers .no { fill: none; stroke: #0f2a33; stroke-opacity: 0.45; }
+  .band { padding-block: clamp(3rem, 7vw, 6rem); }
+  .g2 { display: grid; gap: 2rem 3.5rem; align-items: center; }
+  @media (min-width: 60rem) { .g2 { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); } }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; font-weight: 640; text-align: center; } .three .scale { margin: 0 !important; } .three svg { width: 100%; }
+  .walk { list-style: none; padding: 0; margin: 2.6rem 0 1.4rem; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2.2rem 2.4rem; }
+  .walk li { margin: 0; } .walk a { color: inherit; text-decoration: none; display: grid; justify-items: start; } .walk b { margin-top: 0.8rem; font-stretch: 104%; line-height: 1.2; } .walk span { color: var(--soft); font-stretch: 88%; } .walk a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+  .walk .artfig svg { --k: 0.86; }
+  .also { margin-top: clamp(3rem, 7vw, 5.5rem); }
+  .how { display: grid; gap: 1.6rem 3rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+  .how h3 { margin: 0; } .how p { margin-top: 0.5rem; }
 </style>
+<script>
+  import { slice, raysPath, isoAt, longDate, fitBox, GEO, type SunFile } from '../lib/sun';
+  import { squares, fmtHours } from '../lib/energy';
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const D: Record<string, { n: string; y: number }> = JSON.parse($('#cd').textContent!);
+  const city = $<HTMLSelectElement>('#city');
+  const things: [string, number, (h: number) => string][] = [
+    ['Refrigerator', 1200, (x) => (x >= 1 ? 'a whole day' : `${Math.floor(x * 24)} hours`)],
+    ['Wi-Fi router', 240, (x) => (x >= 2 ? `a day, and ${Math.floor((x - 1) * 24)} hours more` : 'a day')],
+    ['Laptop work day', 240, (x) => (x >= 1 ? `${Math.floor(x)} ${Math.floor(x) === 1 ? 'person' : 'people'}` : `${Math.floor(x * 8)} hours`)],
+    ['Space heater, one hour', 1500, (x) => `${Math.floor((x * 60) / 5) * 5} minutes`],
+  ];
+  function tower(wh: number, got: number, cls = 'make') {
+    const full = squares(wh / 10, 10, 12, 2), have = squares(Math.min(got, wh) / 10, 10, 12, 2), dy = full.height - have.height;
+    return `<svg viewBox="-1 -1 142 ${full.height + 2}" aria-hidden="true"><path class="no" d="${full.d}"/><g transform="translate(0 ${dy})"><path class="${cls}" d="${have.d}"/></g></svg>`;
+  }
+  function cover() {
+    const c = D[city.value]; if (!c) return;
+    const day = (c.y * 0.4 * 1000) / 365;
+    $('#covh').textContent = `One panel on a railing in ${c.n}, one average day`;
+    $('#cov').innerHTML = `<div>${tower(day, day)}<p><b>It makes ${Math.round(day / 10)} squares</b><span>${Math.round(day / 10) * 10} Wh</span></p></div>` + things.map(([n, wh, f]) => `<div>${tower(wh, day)}<p><b>${n}</b><span>${f(day / wh)}</span></p></div>`).join('');
+  }
+  const cache: Record<string, SunFile> = {};
+  async function sun() {
+    const id = city.value, c = D[id];
+    try {
+      const f = (cache[id] ??= await (await fetch(`/data/sun/${id}.json`)).json());
+      const i0 = f.v.length - 365, v = slice(f, i0, 365), p = document.querySelector<SVGPathElement>('#sunbox path')!;
+      p.setAttribute('d', raysPath(v, GEO)); p.ownerSVGElement!.setAttribute('viewBox', fitBox(v));
+      document.querySelector('#sunbox svg')!.setAttribute('aria-label', `A sun of 365 rays: sunlight in ${c.n}, ${longDate(isoAt(f, i0))} to ${longDate(isoAt(f, f.v.length - 1))}`);
+      $('#cap').textContent = `The last 365 days on record in ${c.n}, to ${longDate(isoAt(f, f.v.length - 1))}. One ray for each day, as long as that day was bright.`;
+    } catch { $('#cap').textContent = 'The sun data did not load. Check your connection and choose the city again.'; }
+  }
+  city.addEventListener('change', () => { cover(); sun(); });
+  cover();
+  if (city.value !== 'new-york') sun();
+</script>

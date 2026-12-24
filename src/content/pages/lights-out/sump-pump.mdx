@@ -1,0 +1,72 @@
+---
+title: "Sump pump in an outage: battery, generator or power station?"
+seo: "Sump pump backup: battery, generator or power station?"
+short: Sump pump
+description: "A 1/3 hp sump pump runs at about 800 W and starts at about 1,300 W. How many hours a power station keeps your basement dry, and when a battery backup pump is the better buy."
+line: The storm that cuts your power also fills the pit. What each kind of backup can carry.
+order: 5
+answer: |
+  **A power station can carry a sump pump for a few hours, if its outlet can handle the start.** A 1/3 horsepower pump runs at about 800 watts and needs about 1,300 for an instant when it starts. If the pump works one minute in five, a 2,000 Wh station lasts around 10 hours. For a pit that fills fast, a dedicated battery backup pump or a generator is the safer plan.
+art: bucket
+artNote: This bucket is made of 128 squares, 1.28 kWh. That is a sump pump for 8 hours, running one minute in five.
+plateTitle: Pump, 1/3 horsepower
+plate:
+  - ["Running", "about 800 W"]
+  - ["Starting", "about 1,300 W"]
+  - ["8 hours, on 20% of the time", "about 1.3 kWh"]
+  - ["24 hours, on 20% of the time", "about 3.8 kWh"]
+plateNote: "Running and starting watts from a generator sizing guide. The share of time is our example. Count yours on a rainy day."
+scale:
+  items:
+    - { name: 8 wet hours, wh: 1280, kind: use, note: pump on 20% of the time }
+    - { name: 8 very wet hours, wh: 3200, kind: use, note: on half the time }
+    - { name: A 1 kWh power station, wh: 1024, kind: store }
+    - { name: A 2 kWh power station, wh: 2048, kind: store }
+  caption: "How often the pump runs decides everything."
+related: [backup-power/power-station-or-generator, backup-power/compare, backup-power/what-size]
+sources:
+  - { t: "Sump pump running and starting watts", u: "https://www.seamlesshome.com/blog/how-many-watts-does-a-sump-pump-use", n: "A guide that repeats Honda's generator sizing numbers" }
+  - { t: "Consumer Product Safety Commission, generators and carbon monoxide", u: "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Generators-and-Engine-Driven-Tools" }
+gaps:
+  - "The starting watts of your pump. Pumps differ a lot, and only the label, the manual or a clamp meter knows."
+  - "How fast your pit fills in the worst storm you have had. That number is worth more than anything on this page."
+---
+
+<div class="warn">
+
+**Water and electricity.** Do not step into a flooded basement while the power may be on. If water has reached outlets or the electrical panel, stay out and call the utility or an electrician.
+
+</div>
+
+## Count first, buy second
+
+On the next heavy rain, sit by the pit with a watch for ten minutes. Note how long the pump runs and how long it rests. A pump that runs 30 seconds every 5 minutes is on 10% of the time. One that hardly stops is a different problem, and a portable battery is not the answer.
+
+<RunTable
+  caption="How long a full power station lasts"
+  sizes={[1024, 2048, 4096]}
+  loads={[{ name: 'On 10% of the time', watts: 80 }, { name: 'On 20% of the time', watts: 160 }, { name: 'On half the time', watts: 400 }]}
+/>
+
+## Four ways to stay dry
+
+| | Good at | Weak at |
+|---|---|---|
+| **Battery backup pump**, a second pump with its own battery | Starts by itself, also when the main pump breaks | Needs a second pump and pipework; the battery ages |
+| **Power station** | Also runs the fridge and phones; safe indoors | Limited hours; someone may have to move the plug |
+| **Generator** | Runs as long as there is fuel | Outdoors only, never in a garage or basement; you must be home |
+| **Water-powered pump** | Needs no electricity at all | Needs town water pressure, uses a lot of drinking water, not allowed everywhere |
+
+If your basement is finished or you travel, the battery backup pump is the one that works without you.
+
+<Gear
+  title="If you choose a power station"
+  look={[
+    '<strong>Outlet power of 1,500 W or more</strong>, with a surge rating above the starting watts of your pump.',
+    '<strong>2,000 Wh or more.</strong> Some models take extra batteries, which suits a pump well.',
+    '<strong>UPS mode</strong>, so it switches over at 3 a.m.',
+    '<strong>A test with real water.</strong> Pour buckets into the pit with the station unplugged from the wall and watch it start the pump three times.',
+    '<strong>A high, dry shelf</strong> for the station and the cord.',
+  ]}
+  models={['large']}
+/>

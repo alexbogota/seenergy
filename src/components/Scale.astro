@@ -1,0 +1,10 @@
+---
+import Squares from './Squares.astro';
+interface Item { name: string; wh: number; kind: 'make' | 'store' | 'use'; note?: string }
+interface Props { items: Item[]; caption?: string }
+const { items, caption } = Astro.props;
+---
+<figure class="scale">
+  <div class="row">{items.map((i) => <Squares {...i} cols={i.wh > 3500 ? 20 : 10} />)}</div>
+  <figcaption><svg class="key" width="12" height="12" aria-hidden="true"><rect class="make" x=".5" y=".5" width="11" height="11" /></svg>One square is 10 watt-hours: a 10-watt bulb for one hour. {caption}</figcaption>
+</figure>

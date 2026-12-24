@@ -1,0 +1,22 @@
+---
+import Text from '../layouts/Text.astro';
+import { site } from '../lib/site';
+import { anyLive } from '../lib/partners';
+---
+<Text title="Affiliate disclosure" description="How See Energy earns or will earn money from links, how such links are marked, and why they do not change what we write." stamp>
+  {anyLive()
+    ? <p><strong>Some links on this site are paid links.</strong> If you buy something after clicking one, the shop or an affiliate network pays us a commission. The price is the same for you.</p>
+    : <p><strong>Today no link on this site earns us money.</strong> We plan to join affiliate programs. Then some links to shops will pay us a commission if you buy after clicking. The price will be the same for you, and this page will say that it has started.</p>}
+  <h2>How you recognize a paid link</h2>
+  <p>The words "paid link" stand right next to it, and a sentence above the table or list says that we may earn a commission. Links without those words earn us nothing.</p>
+  <h2>What a commission does not do</h2>
+  <ul>
+    <li>It does not decide what we write about or which product comes first. Tables are sorted by facts.</li>
+    <li>It does not change a number, a warning or an opinion.</li>
+    <li>It does not mean that we have tested a product. If we have, the page says so and shows what we measured.</li>
+  </ul>
+  <h2>Cookies</h2>
+  <p>When you click a paid link, the shop or network may store a cookie to remember that you came from us. That happens on their side and by their rules. What we do ourselves is described in the <a href="/privacy/">privacy policy</a>.</p>
+  <h2>Questions</h2>
+  <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+</Text>

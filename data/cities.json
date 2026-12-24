@@ -1,5 +1,5 @@
 {
-  "note": "Cities for the sun data (NASA POWER) and the balcony panel yields (PVGIS). Add a line, push, and the workflow \"Sun data\" fetches it.",
+  "note": "Cities for the sun data (NASA POWER) and the panel output worked out from it. Add a line, push, and the workflow \"Sun data\" fetches it.",
   "cities": [
     {"id": "new-york", "name": "New York", "region": "NY", "country": "US", "lat": 40.713, "lon": -74.006},
     {"id": "los-angeles", "name": "Los Angeles", "region": "CA", "country": "US", "lat": 34.052, "lon": -118.244},

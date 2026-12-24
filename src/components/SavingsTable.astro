@@ -1,0 +1,17 @@
+---
+// What a kit earns a year in several cities: output x self-use x EIA state price.
+import { allCities, pv, price, label, prices } from '../lib/pv';
+interface Props { watts?: number; mount?: 'upright' | 'tilted'; use?: number; cities?: string[] }
+const { watts = 800, mount = 'upright', use = 0.8, cities = ['phoenix', 'los-angeles', 'denver', 'salt-lake-city', 'new-york', 'newark', 'boston', 'portland-me', 'richmond', 'seattle'] } = Astro.props;
+const rows = cities.map((id) => allCities.find((c) => c.id === id)!).filter((c) => pv[c.id]).map((c) => {
+  const kwh = (pv[c.id][mount] * watts) / 1000;
+  const p = price(c)!;
+  return { c, kwh, p, usd: (kwh * use * p) / 100 };
+}).sort((a, b) => b.usd - a.usd);
+---
+<div class="tbl"><table>
+  <caption>{watts} W of panels, {mount === 'upright' ? 'hung upright on a railing, facing south' : 'tilted at 30 degrees, facing south'}, no shade</caption>
+  <thead><tr><th scope="col">City</th><th scope="col" class="n">Makes a year</th><th scope="col" class="n">State price</th><th scope="col" class="n">Worth a year</th></tr></thead>
+  <tbody>{rows.map((r) => <tr><th scope="row">{label(r.c)}</th><td class="n">{Math.round(r.kwh)} kWh</td><td class="n">{r.p.toFixed(1)} ¢</td><td class="n">${Math.round(r.usd)}</td></tr>)}</tbody>
+</table></div>
+<p class="small soft">Worth = output × {Math.round(use * 100)}% used at home × the state’s average residential price in {prices.month} (<a href={prices.source} rel="noopener">EIA</a>). Output is <a href="/how-we-calculate/#solar">our own sum from NASA’s daily sunlight records</a>. Your rate and your shade will differ.</p>

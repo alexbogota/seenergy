@@ -1,0 +1,32 @@
+---
+// The average U.S. home's day of electricity as a house of 2,956 squares. The lit windows are what a balcony kit makes on an average day.
+import { pv } from '../lib/pv';
+interface Props { city?: string; name?: string; watts?: number }
+const { city = 'new-york', name = 'New York', watts = 800 } = Astro.props;
+const lit = pv[city] ? Math.round((pv[city].upright * watts) / 365 / 10) : 0; // squares a day
+const P = 6, S = 5, W = 60;
+const cells: [number, number][] = [];
+for (let r = 0; r < 5; r++) for (let c = 0; c < 2; c++) cells.push([44 + c, r + 3]); // chimney: 10
+const top = 1;
+for (let r = 0; r < 15; r++) { const w = 2 + 4 * r; for (let c = 0; c < w; c++) cells.push([(W - w) / 2 + c, top + r]); } // roof: 450
+for (let r = 0; r < 48; r++) for (let c = 0; c < 52; c++) cells.push([4 + c, top + 15 + r]); // walls: 2,496
+const seen = new Map<string, boolean>();
+const uniq = cells.filter(([x, y]) => { const k = `${x},${y}`; if (seen.has(k)) return false; seen.set(k, true); return true; });
+const total = 2956;
+for (let i = 0; uniq.length < total; i++) uniq.push([44 + (i % 2), 2 - Math.floor(i / 2)]); // chimney squares hidden by the roof go on top
+// windows of 7 by 7, lit until the squares are used up
+const wins = [[10, 24], [26, 24], [42, 24], [10, 38], [26, 38], [42, 38], [10, 52], [42, 52]];
+const on = new Set<string>();
+let left = lit;
+for (const [wx, wy] of wins) for (let r = 0; r < 7 && left > 0; r++) for (let c = 0; c < 7 && left > 0; c++) { on.add(`${wx + c},${wy + 6 - r}`); left--; }
+const path = (list: [number, number][]) => list.map(([x, y]) => `M${x * P} ${(y + 3) * P}h${S}v${S}h-${S}z`).join('');
+const dark = uniq.filter(([x, y]) => !on.has(`${x},${y}`));
+const bright = uniq.filter(([x, y]) => on.has(`${x},${y}`));
+const h = (top + 15 + 48 + 3) * P;
+---
+<figure class="scale" style="margin-top:1.8rem">
+  <svg viewBox={`0 0 ${W * P} ${h}`} width={W * P} height={h} role="img" aria-label={`A house of ${total} squares, the electricity an average American home uses in a day. ${bright.length} squares are lit: what an ${watts}-watt balcony kit makes on an average day in ${name}.`}>
+    <path class="use" d={path(dark)} /><path class="make" style="stroke:none" d={path(bright)} />
+  </svg>
+  <figcaption>The whole house is 2,956 squares, 29.6 kWh: what an average American home buys in a day. The {bright.length} lit squares are what an {watts}-watt kit on a south-facing railing in {name} makes on an average day, {Math.round((bright.length / total) * 100)}%. Same squares as everywhere, drawn smaller so the house fits.</figcaption>
+</figure>

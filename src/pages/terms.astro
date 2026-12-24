@@ -1,0 +1,22 @@
+---
+import Text from '../layouts/Text.astro';
+import { site } from '../lib/site';
+---
+<Text title="Terms of use" description="The terms for using See Energy: general information only, electrical safety, accuracy, use of our drawings, links and liability." stamp>
+  <h2>Information, not advice</h2>
+  <p>Everything here is general information. It is not electrical, legal, financial or medical advice and does not replace a licensed electrician, a lawyer or a clinician. Laws and utility rules change. Check the linked source before you act on it.</p>
+  <h2>Electricity can kill</h2>
+  <p>Follow the manuals of your devices and the rules where you live. Do not open batteries or inverters, do not connect a generator or battery to house wiring through an outlet, and do not run anything that burns fuel indoors. You use solar equipment and batteries at your own risk.</p>
+  <h2>Accuracy</h2>
+  <p>We work carefully and show our sums, but we cannot promise that every number is right or still current. Results of the calculators are estimates and not a promise of savings or run time.</p>
+  <h2>What you may use</h2>
+  <p>You may quote short passages and show single tables or drawings with a link to the page. Drawings you make with <a href="/sunroom/make-your-sun/">Make your sun</a> are yours to print, stitch, give away and use for handmade things you sell. Please do not copy whole pages or the site as a whole. Data from others, such as NASA and the EIA, stays under their terms.</p>
+  <h2>Links</h2>
+  <p>We link to sites we do not control and are not responsible for what they show or sell. Some links may be paid links. They are marked, see the <a href="/disclosure/">affiliate disclosure</a>.</p>
+  <h2>Names</h2>
+  <p>Product and company names belong to their owners. We use them to say what we are talking about. It does not mean that they endorse us.</p>
+  <h2>Liability</h2>
+  <p>As far as the law allows, we are not liable for losses that come from using this site. Nothing here limits rights that cannot be limited by law.</p>
+  <h2>Changes and questions</h2>
+  <p>We may change these terms and will change the date above when we do. Questions: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</Text>

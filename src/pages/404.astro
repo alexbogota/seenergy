@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Art from '../components/Art.astro';
+---
+<Layout title="Page not found" description="This page does not exist or has moved. Start again from the home page, the tools or the list of all pages." sky="night" noindex>
+  <div class="wrap" style="padding-block:clamp(2rem,6vw,5rem) clamp(4rem,9vw,8rem)">
+    <Art id="darkbulb" label="A bulb without a single lit square" />
+    <h1 style="margin-top:2rem">No power on this page</h1>
+    <p class="answer">The address is wrong, or the page has moved. Try the <a href="/">home page</a>, the <a href="/tools/">tools</a> or the <a href="/all-pages/">list of all pages</a>.</p>
+  </div>
+</Layout>

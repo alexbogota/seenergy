@@ -1,0 +1,68 @@
+---
+title: How long will a power station run a refrigerator?
+seo: "How long will a power station run a refrigerator? Hours by size"
+short: Running a refrigerator
+description: "About 14 hours on a 1,000 Wh power station, 29 on a 2,000 Wh one. How to find your own fridge's number on its yellow label, and how to stretch the hours."
+line: About 14 hours per kilowatt-hour. How to find your own number and how to stretch it.
+order: 6
+answer: |
+  **About 14 hours on a 1,000 Wh station and 29 hours on a 2,000 Wh one**, for a refrigerator that uses 1.2 kWh a day. Your own number is on the yellow EnergyGuide label: divide the yearly kilowatt-hours by 365. And remember that a closed fridge keeps food safe for 4 hours with no power at all.
+art: fridge
+artNote: This refrigerator is made of 120 squares, 1.2 kWh. That is what it uses in one day.
+plateTitle: An ordinary refrigerator
+plate:
+  - ["In a day", "1.2 kWh"]
+  - ["On average", "50 W"]
+  - ["While the compressor runs", "100 to 200 W"]
+  - ["For an instant at the start", "several times more"]
+  - ["Outlet power to look for", "1,000 W"]
+plateNote: "Typical values for a full-size fridge a few years old. Check your label."
+scale:
+  items:
+    - { name: Fridge for a day, wh: 1200, kind: use }
+    - { name: Fridge for a night, wh: 600, kind: use, note: 12 hours }
+    - { name: Small, wh: 256, kind: store }
+    - { name: Middle, wh: 1024, kind: store }
+    - { name: Large, wh: 2048, kind: store }
+related: [lights-out/food, backup-power/what-size, backup-power/compare]
+sources:
+  - { t: "FTC, how to use the EnergyGuide label", u: "https://consumer.ftc.gov/articles/how-use-energyguide-label-shop-home-appliances", q: "EnergyGuide" }
+  - { t: "FoodSafety.gov, Food Safety During Power Outage", u: "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage", q: "up to 4 hours" }
+gaps:
+  - "The starting surge of your fridge. Test the pair once, on a normal day, before you need it."
+---
+
+## Hours by size
+
+<RunTable loads={[{ name: 'Efficient fridge, 350 kWh a year', watts: 40 }, { name: 'Ordinary fridge, 440 kWh a year', watts: 50 }, { name: 'Large side-by-side, 700 kWh a year', watts: 80 }, { name: 'Fridge and a chest freezer', watts: 85 }]} />
+
+## Find your number
+
+**On the label.** The yellow EnergyGuide sticker, or the model number in a web search, gives kilowatt-hours per year. Divide by 365 for a day, or by 8.76 for average watts. 440 kWh a year is 1.2 kWh a day, or 50 watts.
+
+**With a meter.** Put a plug-in watt meter between the fridge and the wall for two days. It adds everything up, including the defrost heater and the kids who stand in front of the open door.
+
+## Will it start?
+
+A compressor is a motor, and a motor asks for a gulp of power when it starts. That lasts a fraction of a second and can be several times the running watts. A station that is too small clicks off, and the fridge stays silent.
+
+A rating of 600 W with a surge above 1,000 W starts many refrigerators. 1,000 W and up starts nearly all. The label cannot tell you for sure, so try it now: unplug the fridge, plug it into the station, and wait until the compressor has started twice.
+
+## Make it last three times as long
+
+You do not have to run the fridge all the time. It is an insulated box, and FoodSafety.gov gives it 4 hours without power as long as the door stays closed. So:
+
+- **Run it one hour in three.** The compressor will work harder in that hour, but overall you use much less.
+- **Keep a thermometer inside** and let it decide. Below 40 °F (4 °C) is the goal.
+- **Do not open it for a snack.** Move what you will want tonight into a cooler with ice.
+- **Fill empty shelves with water bottles** while the power is on. They hold the cold.
+
+<Gear
+  look={[
+    '<strong>1,000 Wh or more</strong>, and 1,000 W or more at the outlet.',
+    '<strong>UPS mode</strong>, if you travel and want the fridge to look after itself for half a day.',
+    '<strong>Fast recharging</strong>, so an hour of grid power between two outages is enough.',
+    '<strong>A short, thick extension cord</strong> that can take 15 amps, not the thin one from the drawer.',
+  ]}
+  models={['mid', 'large']}
+/>

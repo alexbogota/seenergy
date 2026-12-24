@@ -1,0 +1,67 @@
+---
+title: UPS or power station for a computer?
+seo: "UPS vs power station: which one for a computer or NAS?"
+short: UPS or power station?
+description: "A UPS covers the first minutes, a power station the next hours. What 10 and 20 milliseconds of switching time mean, and how to test your own setup."
+line: One saves your work, the other saves your evening. What the switching time means.
+order: 8
+answer: |
+  **A UPS is for the first minutes, a power station for the next hours.** If all you need is to save your work and shut down, buy a small UPS. If you want to keep going, a power station with a UPS mode does both jobs for most computers, though not for every one, so test yours.
+art: plug
+artNote: This plug is made of 24 squares, 240 Wh. A typical home UPS holds less than half of that.
+plateTitle: Switching time, makers' numbers
+plate:
+  - ["Anker SOLIX C1000 Gen 2", "10 ms"]
+  - ["EcoFlow DELTA 3", "under 10 ms"]
+  - ["EcoFlow DELTA 3 Max", "10 ms"]
+  - ["EcoFlow RIVER 3", "under 20 ms"]
+plateNote: "ms = thousandths of a second. Read on the makers' pages on December 24, 2026."
+related: [lights-out/home-server, lights-out/work-day, backup-power/compare]
+sources:
+  - { t: "Anker SOLIX C1000 Gen 2", u: "https://www.ankersolix.com/products/c1000-gen2" }
+  - { t: "EcoFlow DELTA 3", u: "https://us.ecoflow.com/products/delta-3-portable-power-station", q: "ms UPS" }
+  - { t: "EcoFlow RIVER 3", u: "https://us.ecoflow.com/products/river-3-portable-power-station" }
+gaps:
+  - "Switching times of the other models we list. Their pages did not show one when we looked."
+  - "Your power supply. The only proof is a test."
+---
+
+## What each one is
+
+**A UPS** (uninterruptible power supply) is a small battery with a computer's manners. It switches in a few milliseconds, tells the computer what is going on over a USB cable, and lasts from a few minutes to half an hour. Most home models use lead batteries that need replacing every few years.
+
+**A power station** is a large battery with outlets. In UPS mode it passes wall power through and takes over when the wall goes dead. It holds ten times more or better, but it does not talk to your computer: when it runs empty, it simply stops.
+
+## Do 20 milliseconds matter?
+
+Every computer power supply holds a small reserve that carries it over a gap. Many ride through 10 to 20 milliseconds, some do not, and an older or heavily loaded one is less likely to. Anything with its own battery, like a laptop, never notices.
+
+| Device | Will it care? |
+|---|---|
+| Laptop, phone, handheld console | No, it has a battery |
+| Router, lamp, fan, fridge | No, at worst a blink |
+| Desktop PC, NAS, game console | Usually fine at 10 ms, test at 20 |
+| Machine in the middle of a write or a long job | Use a real UPS in front |
+
+## Test it in five minutes
+
+1. Save everything and make a backup.
+2. Plug the computer into the station, and the station into the wall, in UPS mode.
+3. Start something that loads the machine, such as a video.
+4. Pull the station's plug from the wall. Do it five times, a minute apart.
+5. If the computer restarts even once, put a small UPS between the two, or keep the station for the other devices.
+
+## Two traps
+
+**Power limits.** In UPS mode some stations pass through less power than they can deliver from the battery. Read the manual if you run a gaming PC.
+
+**A chain in the wrong order.** Wall, then station, then UPS, then computer works in most cases. Two cheap devices in a row may argue about the shape of the power, and the UPS then stays on battery. If it beeps all day, change the order or drop one.
+
+<Gear
+  look={[
+    '<strong>For a desktop you only want to shut down: a UPS</strong> with a USB port and about 600 VA.',
+    '<strong>For hours: a power station</strong> with a switching time of 10 ms or less on its data sheet.',
+    '<strong>For a server that must do both: one of each.</strong>',
+  ]}
+  models={['mid']}
+/>

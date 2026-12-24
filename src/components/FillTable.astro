@@ -1,0 +1,19 @@
+---
+// Days a folding panel needs to fill a power station, by city, in December and June. Output from data/pv.json, tilted panel.
+import { allCities, pv, label } from '../lib/pv';
+interface Props { panel?: number; wh?: number; cities?: string[] }
+const { panel = 200, wh = 1024, cities = ['phoenix', 'los-angeles', 'miami', 'denver', 'houston', 'new-york', 'chicago', 'portland-me', 'seattle', 'london'] } = Astro.props;
+const south = (c: any) => c.lat < 0;
+const rows = cities.map((id) => allCities.find((c) => c.id === id)!).filter((c) => pv[c.id]).map((c) => {
+  const day = (m: number, n: number) => (pv[c.id].tiltedMonths[m] * 1000 * panel) / 1000 / n; // Wh a day
+  const w = south(c) ? day(5, 30) : day(11, 31), s = south(c) ? day(11, 31) : day(5, 30);
+  return { c, w, s, dw: wh / (w * 0.9), ds: wh / (s * 0.9) };
+}).sort((a, b) => a.dw - b.dw);
+const f = (d: number) => (d < 9.5 ? `${(Math.ceil(d * 2) / 2).toString()} days` : `${Math.ceil(d)} days`).replace(/^1 days/, '1 day');
+---
+<div class="tbl"><table class="stack" style="--c:2">
+  <caption>A {panel} W panel filling a {wh.toLocaleString('en-US')} Wh station</caption>
+  <thead><tr><th scope="col">City</th><th scope="col" class="n">In December</th><th scope="col" class="n">In June</th></tr></thead>
+  <tbody>{rows.map((r) => <tr><th scope="row">{label(r.c)}</th><td class="n">{f(r.dw)}</td><td class="n">{f(r.ds)}</td></tr>)}</tbody>
+</table></div>
+<p class="small soft">Average weather, panel tilted 30 degrees and facing south, no shade, 10% lost while charging. Output is <a href="/how-we-calculate/#solar">our own sum from NASA’s daily sunlight records</a>. Rounded up to half days.</p>

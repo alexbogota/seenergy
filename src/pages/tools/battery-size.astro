@@ -1,0 +1,74 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DeviceList from '../../components/DeviceList.astro';
+import PageList from '../../components/PageList.astro';
+import stations from '../../../data/stations.json';
+import { liveLink } from '../../lib/partners';
+import { refById } from '../../lib/pages';
+const list = stations.stations.map((s) => { const live = liveLink(s.id); return { n: `${s.brand} ${s.name}`, wh: s.wh, w: s.watts, u: live?.href ?? s.url, p: !!live }; });
+const related = (await Promise.all(['backup-power/what-size', 'backup-power/compare', 'tools/runtime', 'backup-power/apartment-kit'].map(refById))).filter(Boolean) as any[];
+---
+<Layout title="What size battery do I need? Power station size calculator" description="Tick what has to stay on and for how many hours. The calculator gives the watt-hours and watts to look for, and the models that reach them." sky="night" kind="WebApplication" crumbs={[{ name: 'Tools', href: '/tools/' }]}>
+  <div class="wrap">
+    <p class="crumb" style="margin:0"><a href="/tools/">Tools</a></p>
+    <header class="head"><h1>What size battery do I need?</h1>
+      <p class="answer">Start from the hours, not from the box. Tick what has to stay on, say for how long, and read the two numbers to look for in the shop.</p></header>
+    <div class="tool" id="bs">
+      <div class="form">
+        <div class="field"><label for="hrs">For how many hours?</label><input id="hrs" type="number" min="1" max="240" value="12" /><p class="hint" style="margin:0">A night is 8 to 12 hours. A day and a night, 24.</p></div>
+        <DeviceList legend="What has to stay on" />
+      </div>
+      <div class="stay">
+        <p class="big" id="out" role="status"></p>
+        <p class="res" id="why"></p>
+        <svg class="bld" id="bld" role="img" aria-label="The energy you need, one square for 10 watt-hours"></svg>
+        <div id="fit" style="margin-top:1.4rem"></div>
+        <p class="small soft formula" id="sum"></p>
+      </div>
+    </div>
+    <section class="measure" style="padding-block:clamp(2.5rem,6vw,4.5rem) 0">
+      <h2 style="margin-top:0">Two numbers, not one</h2>
+      <p><strong>Watt-hours</strong> decide how long it lasts. <strong>Watts</strong> decide whether it starts at all. A refrigerator that averages 50 watts asks for several hundred in the moment its compressor starts, so the second number is often the one that rules out the small stations.</p>
+      <p>The result includes 15% lost on the way to the outlet and 10 watts for the station itself. It does not include a reserve. If the outage would hurt, add a quarter.</p>
+    </section>
+    <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Plugged into this page</h2><PageList pages={related} /></section>
+  </div>
+  <script type="application/json" id="st" set:html={JSON.stringify(list)} />
+</Layout>
+<script>
+  import { needWh, squares, fmtNum, fmtHours, USABLE, OVERHEAD } from '../../lib/energy';
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const st: { n: string; wh: number; w: number; u: string; p: boolean }[] = JSON.parse($('#st').textContent!);
+  const lis = [...document.querySelectorAll<HTMLLIElement>('#bs .devs li')];
+  function calc() {
+    const h = Math.min(240, Math.max(1, Number($<HTMLInputElement>('#hrs').value) || 1));
+    const on = lis.map((li) => ({ c: li.querySelector<HTMLInputElement>('[type=checkbox]')!, w: Number(li.querySelector<HTMLInputElement>('[type=number]')!.value) || 0, n: li.querySelector('label span')!.textContent! })).filter((x) => x.c.checked);
+    const load = on.reduce((s, x) => s + x.w, 0);
+    if (!load) { $('#out').textContent = 'Tick something to keep on'; for (const id of ['#why', '#sum', '#bld', '#fit']) $(id).innerHTML = ''; return; }
+    const need = needWh(load, h), round = Math.ceil(need / 50) * 50;
+    const extra = on.map((x) => ({ n: x.n, d: Math.max(0, Number(x.c.dataset.peak) - x.w) })).sort((a, b) => b.d - a.d)[0];
+    const peak = Math.ceil((load + extra.d) / 100) * 100;
+    $('#out').textContent = `${fmtNum(round)} Wh and ${fmtNum(peak)} W`;
+    $('#why').textContent = `That keeps ${on.length === 1 ? on[0].n.toLowerCase() : `these ${on.length} things`} on for ${fmtNum(h)} hours. The watts cover ${extra.d ? `the moment when the ${extra.n.toLowerCase()} asks for the most` : 'everything running at once'}.`;
+    $('#sum').textContent = `(${fmtNum(load)} W + 10 W) × ${fmtNum(h)} h ÷ 0.85 = ${fmtNum(Math.round(need))} Wh`;
+    const show = Math.min(need, 12000), s = squares(show / 10, show > 3500 ? 30 : 20, 11, 2), svg = $<SVGSVGElement>('#bld'), W = (show > 3500 ? 30 : 20) * 13;
+    svg.setAttribute('viewBox', `-1 -1 ${W + 2} ${s.height + 2}`); svg.setAttribute('width', String(W + 2)); svg.setAttribute('height', String(s.height + 2));
+    svg.innerHTML = `<path class="use" d="${s.d}"/>`;
+    const ok = st.filter((x) => x.wh >= need * 0.98 && x.w >= peak);
+    const box = $('#fit');
+    box.replaceChildren();
+    const p = document.createElement('p'); p.style.margin = '0';
+    if (ok.length) {
+      const least = Math.min(...ok.map((x) => x.wh));
+      const near = ok.filter((x) => x.wh <= least * 1.1);
+      p.append(near.length > 1 ? 'The smallest models on our list that reach both numbers: ' : 'The smallest model on our list that reaches both numbers: ');
+      near.forEach((x, i) => { const a = document.createElement('a'); a.href = x.u; a.rel = x.p ? 'sponsored nofollow' : 'nofollow noopener'; a.textContent = x.n; p.append(i ? ', ' : '', a, x.p ? ' (paid link)' : ''); });
+      p.append('.');
+    } else p.textContent = need > 2100 ? 'No single station on our list holds that much. Look for a model that takes extra batteries, drop the hungriest item, or plan a way to recharge.' : 'No station on our list reaches both numbers. Drop the item with the hardest start, or look at larger models.';
+    const close = st.filter((x) => x.wh < need * 0.98 && x.wh >= need * 0.8 && x.w >= peak);
+    if (close.length) p.append(` The ${fmtNum(Math.max(...close.map((x) => x.wh)))} Wh class comes close: about ${fmtHours((Math.max(...close.map((x) => x.wh)) * USABLE) / (load + OVERHEAD))} instead of ${fmtNum(h)}.`);
+    box.append(p);
+  }
+  document.querySelector('#bs')!.addEventListener('input', calc);
+  calc();
+</script>

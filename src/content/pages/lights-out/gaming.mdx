@@ -1,0 +1,58 @@
+---
+title: Game night in a blackout
+seo: "Gaming in a power outage: battery hours for Steam Deck and consoles"
+short: Gaming
+description: "How many times a small power station refills a Steam Deck, what a console and TV really draw, and why the router decides whether you can play online."
+line: A handheld sips, a console and TV gulp. How many hours each battery size buys.
+order: 9
+answer: |
+  **Play on a handheld and one small power station covers a weekend.** A Steam Deck OLED holds 50 watt-hours, so a 256 Wh station refills it about four times. A console on a big TV can use 200 watts or more and empties the same station in an hour.
+art: dpad
+artNote: Five squares, 50 Wh. That is the whole battery of a Steam Deck OLED.
+plateTitle: Refills from 256 Wh
+plate:
+  - ["Steam Deck LCD, 40 Wh", "about 5"]
+  - ["Steam Deck OLED, 50 Wh", "about 4"]
+  - ["Phone, 15 Wh", "about 14"]
+  - ["Console and TV at 200 W", "about 1 hour"]
+plateNote: "Refills count 85% of the station's label, charging by USB. Console and TV are a round example."
+scale:
+  items:
+    - { name: Steam Deck OLED battery, wh: 50, kind: store }
+    - { name: An evening on a console, wh: 600, kind: use, note: "200 W, console and TV, 3 hours" }
+    - { name: Projector and speaker, wh: 330, kind: use, note: 110 W for 3 hours }
+    - { name: A small power station, wh: 256, kind: store }
+    - { name: A 1 kWh power station, wh: 1024, kind: store }
+related: [lights-out/wifi, no-outlet/movie-night, lights-out/work-day]
+sources:
+  - { t: "Steam Deck, tech specs", u: "https://www.steamdeck.com/en/tech" }
+gaps:
+  - "What your console draws in your game. It swings a lot from title to title. A plug-in watt meter shows it live."
+---
+
+## What each battery buys you
+
+<RunTable loads={[{ name: 'Handheld, playing while charging', watts: 15, dc: true }, { name: 'Small console on a monitor', watts: 60 }, { name: 'Big console and TV', watts: 200 }, { name: 'Gaming PC and monitor', watts: 400 }]} />
+
+Three habits stretch a battery further than a bigger battery does. Cap the frame rate, lower the screen brightness, and play something from ten years ago.
+
+## Online or offline?
+
+Online games need the router and the provider's line, not only your screen. A router takes [10 to 20 watts](/lights-out/wifi/). Before a storm, check that your games start in offline mode: some want to phone home once, and that is an annoying thing to learn in the dark.
+
+## The save file
+
+A handheld that runs flat suspends and forgives you. A console or PC that loses power in the middle of saving may not. If you play on the grid during a storm, put the machine behind a UPS, or play the handheld.
+
+## Zero watts
+
+A deck of cards and a lantern: 5 watts for the whole table. [A power-outage kit for an apartment](/backup-power/apartment-kit/) should have both.
+
+<Gear
+  look={[
+    '<strong>For a handheld: a power bank</strong> with a USB-C port of 45 W, or a small station that will also do phones and light.',
+    '<strong>For a console: 1,000 Wh or more</strong>, and look at the outlet power, not only at the storage.',
+    '<strong>A USB-C cable rated for the power</strong> you want to push through it.',
+  ]}
+  models={['small', 'mid']}
+/>

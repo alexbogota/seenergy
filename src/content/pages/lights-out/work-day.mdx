@@ -1,0 +1,58 @@
+---
+title: A work day on battery
+seo: "Working from home in a power outage: how much battery a day takes"
+short: Working from home
+description: "Laptop, monitor, router and phone take about 500 Wh for an eight-hour day. What fits on a small battery, what to switch off first, and what a desktop PC needs."
+line: Laptop, monitor and router for eight hours take about half a kilowatt-hour. A desktop PC takes three times that.
+order: 8
+answer: |
+  **A laptop day needs about half a kilowatt-hour, a desktop day about one and a half.** Laptop, one monitor, router and phone together draw around 65 watts. A 1,000 Wh power station covers that for roughly 11 hours. Work without the monitor and it covers two working days.
+art: laptop
+artNote: This laptop is made of 52 squares, 520 Wh. That is one eight-hour day with a monitor and Wi-Fi.
+plateTitle: Desk, eight hours
+plate:
+  - ["Laptop, working", "30 W"]
+  - ["24-inch monitor", "25 W"]
+  - ["Router", "10 W"]
+  - ["Together", "65 W"]
+  - ["Eight hours", "520 Wh"]
+plateNote: "Typical values, rounded. Bright screens and video calls take more."
+scale:
+  items:
+    - { name: Laptop alone, wh: 240, kind: use, note: 30 W for 8 hours }
+    - { name: Laptop desk, wh: 520, kind: use, note: 65 W for 8 hours }
+    - { name: Desktop PC desk, wh: 1440, kind: use, note: 180 W for 8 hours }
+    - { name: A 1 kWh power station, wh: 1024, kind: store }
+related: [lights-out/wifi, backup-power/ups-or-power-station, tools/runtime]
+gaps:
+  - "Your own desk. Watts differ a lot between machines. A plug-in meter tells you in a minute."
+---
+
+## Start with what you already own
+
+A charged laptop is already a battery of 50 to 70 Wh, good for a few hours. Add a power bank with a 60-watt USB-C port and many laptops get through a whole day without any station at all. That is the cheapest answer for one person with one laptop.
+
+A power station starts to make sense when you add a monitor, a router, a second person, or a job that cannot stop.
+
+<RunTable loads={[{ name: 'Laptop and router', watts: 40 }, { name: 'Laptop, monitor, router', watts: 65 }, { name: 'Two laptops, two monitors, router', watts: 120 }, { name: 'Desktop PC, monitor, router', watts: 180 }]} />
+
+## Make the battery last
+
+1. **Drop the monitor first.** It is often the second-largest load on the desk.
+2. **Dim the screen** to what the room needs. In an outage the room is darker anyway.
+3. **Turn off the camera** when you do not need it. Video keeps the processor and the radio busy.
+4. **Charge the laptop by USB-C**, straight from the station, with the wall outlets of the station switched off. You skip two conversions.
+5. **Fill everything in the morning** if the power flickers: laptop, phone, headphones, power bank.
+
+## Desktop computers
+
+A desktop has no battery, so the moment of the outage matters as much as the hours after it. Put it behind a UPS, or in the UPS mode of a power station, and save your work before you go on. [UPS or power station](/backup-power/ups-or-power-station/) explains the difference.
+
+<Gear
+  look={[
+    '<strong>One laptop: a power bank</strong> with a USB-C port of 60 W or more, and at least 20,000 mAh.',
+    '<strong>A desk: a power station of about 1,000 Wh</strong> with a USB-C port of 100 W, so the laptop does not need its brick.',
+    '<strong>A quiet fan.</strong> It will sit next to you in a silent house.',
+  ]}
+  models={['mid']}
+/>

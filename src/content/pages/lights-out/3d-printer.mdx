@@ -1,0 +1,62 @@
+---
+title: Can a power station finish a 3D print?
+seo: "3D printer on a power station: how many hours of printing you get"
+short: 3D printer
+description: "An 8-hour PLA print uses about 760 Wh on a Bambu Lab A1. Which power station finishes it, why the first ten minutes matter most, and when to let the print fail."
+line: An 8-hour PLA print takes about 760 Wh. Small stations will not finish it, a 1 kWh one just might.
+order: 3
+answer: |
+  **A 1,000 Wh station prints PLA for about 8 hours, a 2,000 Wh one for about 16.** That is for a printer that averages 95 watts, the number Bambu Lab gives for its A1. The catch is the warm-up: heating the bed pulls several times the average, and a small station can trip on it.
+art: printer
+artNote: This printer is made of 76 squares, 760 Wh. That is one 8-hour PLA print.
+plateTitle: Bambu Lab A1
+plate:
+  - ["Average on PLA", "95 W"]
+  - ["Idle", "5 W"]
+  - ["8-hour print", "about 760 Wh"]
+  - ["24-hour print", "about 2.3 kWh"]
+plateNote: "Averages from the Bambu Lab wiki. ABS and other hot materials take more."
+scale:
+  items:
+    - { name: A 3-hour print, wh: 285, kind: use, note: 95 W average }
+    - { name: An 8-hour print, wh: 760, kind: use, note: 95 W average }
+    - { name: A small power station, wh: 256, kind: store }
+    - { name: A 1 kWh power station, wh: 1024, kind: store }
+  caption: "The station also spends some energy on itself, so leave a margin above the print."
+related: [lights-out/home-server, backup-power/ups-or-power-station, tools/runtime]
+sources:
+  - { t: "Bambu Lab wiki, A1 FAQ", u: "https://wiki.bambulab.com/en/a1/manual/faq" }
+gaps:
+  - "The peak draw of your printer while it heats. It is on the label or in the manual, and it decides whether a small station trips."
+  - "How well each printer resumes after a power loss. Try it once on a small print."
+---
+
+## How many hours you get
+
+<RunTable loads={[{ name: 'PLA, printing', watts: 95 }, { name: 'A bigger or hotter printer', watts: 150 }, { name: 'Waiting, screen on', watts: 5 }]} />
+
+The first line is the one to use for an ordinary bed-slinger with PLA. If you print in an enclosure at high temperature, measure your own: a plug-in watt meter that adds up kilowatt-hours over one print gives you a better number than any website.
+
+## The first ten minutes decide
+
+A printer does not draw its average. While the bed and nozzle heat up it takes as much as its heaters allow, often several hundred watts, and then settles. Compare the maximum on the printer's label with the outlet power of the station, in watts. If the station is smaller, start the print on the wall and let the station take over in UPS mode.
+
+## Save the print or let it go?
+
+A failed 3-hour print costs you a few cents of plastic. A battery that covers it costs hundreds of dollars. It makes sense if you sell prints, run long jobs overnight, or want the battery for the fridge anyway.
+
+There are cheaper ways to lose less:
+
+- **Turn on power-loss recovery** if your printer has it, and test it. The part cools and may pop off the bed, so it works best on short interruptions.
+- **Split tall jobs** into parts you can glue.
+- **Look at the forecast** before you start a 20-hour print in storm season.
+
+<Gear
+  look={[
+    '<strong>Outlet power above your printer’s maximum</strong>, not its average. 600 W and up is comfortable for most desktop machines.',
+    '<strong>About 1,000 Wh</strong> for one working day of PLA, 2,000 Wh to run through the night.',
+    '<strong>UPS mode with a short switching time.</strong> Makers quote 10 to 20 milliseconds. Test it with a print you do not care about.',
+    '<strong>A place away from the printer’s heat</strong>, with air around it.',
+  ]}
+  models={['mid', 'large']}
+/>

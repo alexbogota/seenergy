@@ -1,0 +1,45 @@
+---
+import laws from '../../data/laws.json';
+import { niceDate } from '../lib/site';
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+const today = new Date().toISOString().slice(0, 10); // the site is built at least once a week, so "From" turns into "Since" by itself
+const states = [...laws.states].sort((a, b) => a.from.localeCompare(b.from));
+---
+{!full ? (
+  <div class="tbl"><table class="stack laws" style="--c:3">
+    <thead><tr><th scope="col">State</th><th scope="col">In force</th><th scope="col">Limit</th><th scope="col">Can a landlord say no?</th></tr></thead>
+    <tbody>{states.map((s) => (
+      <tr>
+        <th scope="row"><a href={`#${s.abbr.toLowerCase()}`}>{s.state}</a></th>
+        <td>{s.from <= today ? 'Since ' : 'From '}{niceDate(s.from)}{(s as any).fromReported && '*'}</td>
+        <td>{(s as any).watts2 ? <>{s.watts} W<br /><span class="soft small">{(s as any).watts2.toLocaleString('en-US')} with an electrician</span></> : `${s.watts.toLocaleString('en-US')} W`}</td>
+        <td>{{ VA: 'Not if they own more than four units', NJ: 'Not if you pay the electric bill', CO: 'Not unreasonably, from 2027', VT: 'Only reasonable limits, within 10 days' }[s.abbr] ?? 'The law is silent, so ask'}</td>
+      </tr>))}</tbody>
+  </table></div>
+) : (
+  <Fragment>{[...laws.states].sort((a, b) => a.state.localeCompare(b.state)).map((s) => (
+    <section class="state" id={s.abbr.toLowerCase()}>
+      <h3>{s.state}</h3>
+      <dl>
+        <div><dt>Law</dt><dd><a href={s.url} rel="noopener">{s.law}</a>{s.code && `, ${s.code}`}</dd></div>
+        <div><dt>In force</dt><dd>{s.from <= today ? 'since ' : 'from '}{niceDate(s.from)}{(s as any).fromReported && '* (date from news reports, not from the law text)'}</dd></div>
+        <div><dt>Limit</dt><dd>{(s as any).watts2 ? `${s.watts} W for anyone, up to ${(s as any).watts2.toLocaleString('en-US')} W with an electrician, per ${s.per}` : `${s.watts.toLocaleString('en-US')} W per ${s.per}`}</dd></div>
+        <div><dt>Your utility</dt><dd>{s.utility}</dd></div>
+        <div><dt>Who to tell</dt><dd>{s.notice}</dd></div>
+        <div><dt>Renters and associations</dt><dd>{s.rent}</dd></div>
+        <div><dt>Also</dt><dd>{s.extra}</dd></div>
+      </dl>
+    </section>))}</Fragment>
+)}
+<style>
+  .laws td:nth-child(2), .laws td:nth-child(3) { white-space: nowrap; }
+  @media (max-width: 36rem) { .laws td { white-space: normal !important; } }
+  .state { border-top: 1px solid var(--line); padding-top: 1.1rem; margin-top: 1.8rem; scroll-margin-top: 1rem; }
+  .state h3 { margin: 0; font-size: 1.35rem; }
+  .state dl { margin: 0.6rem 0 0; }
+  .state dl > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0 1.2rem; padding: 0.28rem 0; }
+  .state dt { color: var(--soft); font-stretch: 88%; }
+  .state dd { margin: 0; }
+  @media (max-width: 30rem) { .state dl > div { grid-template-columns: 1fr; padding: 0.4rem 0; } }
+</style>

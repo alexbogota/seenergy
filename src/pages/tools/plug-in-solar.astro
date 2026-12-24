@@ -1,0 +1,87 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageList from '../../components/PageList.astro';
+import { pvCities, pv, label, price, prices } from '../../lib/pv';
+import { refById } from '../../lib/pages';
+const groups = [['United States', pvCities.filter((c) => c.country === 'US')], ['United Kingdom', pvCities.filter((c) => c.country === 'UK')], ['Elsewhere', pvCities.filter((c) => !['US', 'UK'].includes(c.country))]] as const;
+const data = Object.fromEntries(pvCities.map((c) => { const p = pv[c.id] as any; return [c.id, { n: c.name, s: c.region, k: c.country, p: price(c), south: c.lat < 0, y: [[p.upright, p.uprightEast, p.uprightWest], [p.tilted, p.tiltedEast, p.tiltedWest]], m: [p.uprightMonths, p.tiltedMonths], yr: p.years }]; }));
+const related = (await Promise.all(['plug-in-solar/savings', 'plug-in-solar/laws-by-state', 'plug-in-solar/where-to-put-panels', 'plug-in-solar/kits'].map(refById))).filter(Boolean) as any[];
+---
+<Layout title="Balcony solar calculator: what would a panel earn in my city?" description="Plug-in solar output and yearly savings for 56 cities. Choose the panel, the railing or a tilt, the direction and the shade, and see the formula behind the number." sky="day" kind="WebApplication" crumbs={[{ name: 'Tools', href: '/tools/' }]}>
+  <div class="wrap">
+    <p class="crumb" style="margin:0"><a href="/tools/">Tools</a></p>
+    <header class="head"><h1>What would a panel earn in my city?</h1>
+      <p class="answer">Choose your city and how the panel hangs. You get the energy of an average day in squares, the worth of a year, and the formula with your numbers in it.</p></header>
+    <div class="tool" id="ps">
+      <div class="form">
+        <div class="field"><label for="city">City</label><select id="city">{groups.map(([g, l]) => l.length > 0 && <optgroup label={g}>{l.map((c) => <option value={c.id} selected={c.id === 'new-york'}>{label(c)}</option>)}</optgroup>)}</select></div>
+        <div class="field"><label for="watts">Panels: <output id="wattsl">800 W</output></label><input id="watts" type="range" min="200" max="1900" step="100" value="800" /></div>
+        <div class="field"><label for="mount">How they stand</label><select id="mount"><option value="0">Upright on a railing or wall</option><option value="1">Tilted at 30 degrees</option></select></div>
+        <div class="field"><label for="dir">Facing</label><select id="dir"><option value="0">South</option><option value="1">East</option><option value="2">West</option></select></div>
+        <div class="field"><label for="shade">Shade</label><select id="shade"><option value="1">None worth mentioning</option><option value="0.8">Some, for an hour or two</option><option value="0.5">A lot, half the day</option></select></div>
+        <div class="field"><label for="use">Used at home: <output id="usel">80%</output></label><input id="use" type="range" min="30" max="100" step="5" value="80" /><p class="hint" style="margin:0">The rest flows to the grid, usually for nothing.</p></div>
+        <div class="field"><label for="rate">Your price for one kWh</label><div style="display:flex;gap:.6rem;align-items:center"><input id="rate" type="number" min="1" max="200" step="0.1" style="width:7rem" /><span id="unit"></span></div><p class="hint" id="ratenote" style="margin:0"></p></div>
+        <div class="field"><label for="cost">Price of the kit</label><div style="display:flex;gap:.6rem;align-items:center"><span id="cur"></span><input id="cost" type="number" min="0" max="20000" step="50" value="1500" style="width:8rem" /></div></div>
+      </div>
+      <div class="stay">
+        <p class="big" id="out" role="status"></p>
+        <p class="res" id="why"></p>
+        <div id="day" style="margin-top:1.6rem"></div>
+        <h2 style="font-size:1.2rem;margin-top:2rem">An average day in each month</h2>
+        <div class="months" id="months" role="img"></div>
+        <p class="small soft formula" id="sum" style="margin-top:1.6rem"></p>
+        <p class="small soft" id="src"></p>
+      </div>
+    </div>
+    <section class="measure" style="padding-block:clamp(2.5rem,6vw,4.5rem) 0">
+      <h2 style="margin-top:0">Where the numbers come from</h2>
+      <p>The output is worked out from NASA's records of daily sunlight since 1984, turned onto the panel and cut by 22 percent for heat, cables and inverter. <a href="/how-we-calculate/#solar">The method is here</a>, with a comparison to the official PVWatts calculator. Open sky and average weather are assumed. The American price is the state's residential average for {prices.month} from the <a href={prices.source} rel="noopener">Energy Information Administration</a>. Type in your own from the bill. It is often quite different.</p>
+      <p>The percentage used at home is a guess, and the most important one. A small kit in a home with a fridge, a router and somebody working at a desk uses nearly everything. A large kit in an empty apartment uses a third.</p>
+      <p>The calculator does not know your trees, your neighbor's tower or your balcony roof. Look at the sun on the spot in winter before you trust any number.</p>
+    </section>
+    <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Plugged into this page</h2><PageList pages={related} /></section>
+  </div>
+  <script type="application/json" id="pvd" set:html={JSON.stringify(data)} />
+</Layout>
+<style is:global>
+  .months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; align-items: end; max-width: 40rem; margin-top: 0.9rem; font-stretch: 80%; font-size: 0.9rem; }
+  .months div { display: grid; justify-items: center; gap: 0.35rem; }
+  .months svg { width: 100%; height: auto; }
+</style>
+<script>
+  import { squares, fmtNum } from '../../lib/energy';
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const D: Record<string, any> = JSON.parse($('#pvd').textContent!);
+  const v = (id: string) => $<HTMLInputElement>(id).value;
+  const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], N = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const cur: Record<string, [string, string, number]> = { US: ['$', '¢', 0], UK: ['£', 'p', 25], Ireland: ['€', 'cent', 35], Germany: ['€', 'cent', 35], Canada: ['C$', '¢', 16], Australia: ['A$', '¢', 33] };
+  let own = false;
+  const rate = $<HTMLInputElement>('#rate');
+  function setRate() {
+    const c = D[v('#city')], k = cur[c.k];
+    if (!own) rate.value = String(c.p ?? k[2]);
+    $('#unit').textContent = `${k[1]} per kWh`; $('#cur').textContent = k[0];
+    $('#ratenote').textContent = own ? 'Your own price.' : c.p ? 'State average. Your bill knows better.' : 'Only an example. Type in the price from your bill.';
+    const s = c.south; $('#dir option[value="0"]').textContent = s ? 'North (toward the sun)' : 'South';
+  }
+  function calc() {
+    const c = D[v('#city')], k = cur[c.k], w = Number(v('#watts')), mt = Number(v('#mount')), dir = Number(v('#dir')), sh = Number(v('#shade')), use = Number(v('#use')) / 100, r = Number(rate.value) || 0, cost = Number(v('#cost')) || 0;
+    const per = c.y[mt][dir] ?? c.y[mt][0], kwh = (per * w * sh) / 1000, day = (kwh * 1000) / 365, worth = (kwh * use * r) / 100;
+    $('#wattsl').textContent = `${fmtNum(w)} W`; $('#usel').textContent = `${Math.round(use * 100)}%`;
+    $('#out').textContent = `About ${k[0]}${fmtNum(Math.round(worth))} a year`;
+    const years = worth > 0 ? cost / worth : Infinity;
+    $('#why').textContent = `${fmtNum(Math.round(kwh))} kWh a year in ${c.n}, ${fmtNum(Math.round(day / 10) * 10)} Wh on an average day. ${cost ? (years < 40 ? `A kit for ${k[0]}${fmtNum(cost)} pays for itself in about ${years < 10 ? Math.ceil(years * 2) / 2 : Math.ceil(years)} years.` : 'At this price the kit does not pay for itself.') : ''}`;
+    const s = squares(day / 10, 20, 12, 2);
+    $('#day').innerHTML = `<svg width="${20 * 14}" height="${s.height + 2}" viewBox="-1 -1 ${20 * 14} ${s.height + 2}" role="img" aria-label="An average day: ${Math.round(day / 10)} squares of 10 watt-hours"><path class="make" d="${s.d}"/></svg><p class="small soft" style="margin:.7rem 0 0">An average day: ${fmtNum(Math.round(day / 10))} squares of 10 Wh. ${day >= 1200 ? `A refrigerator uses 120, so this is ${(day / 1200).toFixed(1)} of them.` : `A refrigerator uses 120 in a day.`}</p>`;
+    const mon = (c.m[mt] as number[]).map((x, i) => ((x * w * sh * 1000) / 1000 / N[i]) * (per / c.y[mt][0]));
+    const top = Math.max(...mon);
+    $('#months').innerHTML = mon.map((x, i) => { const q = squares(x / 10, 5, 7, 1.4); return `<div><svg viewBox="0 0 41 ${Math.max(8, q.height)}" aria-hidden="true"><path d="${q.d}" fill="#e8900c"/></svg><span>${M[i]}</span></div>`; }).join('');
+    $('#months').setAttribute('aria-label', `Watt-hours on an average day: ${mon.map((x, i) => `${M[i]} ${Math.round(x)}`).join(', ')}`);
+    $('#sum').textContent = `${fmtNum(per)} kWh per kW × ${(w / 1000).toFixed(1)} kW${sh < 1 ? ` × ${sh} for shade` : ''} = ${fmtNum(Math.round(kwh))} kWh. × ${Math.round(use * 100)}% × ${r} ${k[1]} = ${k[0]}${worth.toFixed(0)}`;
+    $('#src').textContent = `Average of the years ${c.yr}.${dir ? ' Months for east and west are scaled from the yearly total.' : ''} Best month: ${M[mon.indexOf(top)]}.`;
+  }
+  $('#city').addEventListener('change', () => { own = false; setRate(); calc(); });
+  rate.addEventListener('input', () => { own = true; setRate(); calc(); });
+  $('#ps').addEventListener('input', calc);
+  setRate(); calc();
+</script>

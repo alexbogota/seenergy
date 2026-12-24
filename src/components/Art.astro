@@ -1,0 +1,17 @@
+---
+import { artPaths } from '../lib/art';
+interface Props { id: string; note?: string; small?: boolean; label?: string }
+const { id, note, small = false, label } = Astro.props;
+const a = artPaths(id, small ? 5 : 12, small ? 1 : 2);
+const pad = 1;
+---
+{small ? (
+  <svg class="art mini" width={a.width + 2} height={a.height + 2} viewBox={`-1 -1 ${a.width + 2} ${a.height + 2}`} aria-hidden="true"><path class="use" d={a.plain} />{a.sun && <path class="make" d={a.sun} />}{a.empty && <path class="off" d={a.empty} />}</svg>
+) : (
+  <figure class="artfig">
+    <svg class="art" style={`--w:${a.width + 2 * pad}`} viewBox={`${-pad} ${-pad} ${a.width + 2 * pad} ${a.height + 2 * pad}`} width={a.width + 2 * pad} height={a.height + 2 * pad} role="img" aria-label={label ?? `A drawing made of ${a.n} squares, ${a.wh} watt-hours`}>
+      <path class="use" d={a.plain} />{a.sun && <path class="make" d={a.sun} />}{a.empty && <path class="off" d={a.empty} />}
+    </svg>
+    {note && <figcaption>{note}</figcaption>}
+  </figure>
+)}

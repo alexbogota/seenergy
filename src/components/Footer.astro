@@ -1,0 +1,43 @@
+---
+import Mark from './Mark.astro';
+import { site, sections } from '../lib/site';
+import { anyLive } from '../lib/partners';
+import { pagesOf } from '../lib/pages';
+const cols = [
+  { h: 'Plug-in solar', id: 'plug-in-solar' },
+  { h: 'Backup power', id: 'backup-power' },
+  { h: 'Lights out', id: 'lights-out' },
+  { h: 'No outlet', id: 'no-outlet' },
+  { h: 'Small solar', id: 'small-solar' },
+  { h: 'Sunroom', id: 'sunroom' },
+  { h: 'Tools', id: 'tools' },
+];
+const data = await Promise.all(cols.map(async (c) => ({ ...c, pages: (await pagesOf(c.id)).slice(0, 7), total: (await pagesOf(c.id)).length })));
+const about = [['/about/', 'About'], ['/how-we-calculate/', 'How we calculate'], ['/editorial-policy/', 'Editorial policy'], ['/partners/', 'For partners'], ['/disclosure/', 'Affiliate disclosure'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms'], ['/contact/', 'Contact'], ['/all-pages/', 'All pages']];
+---
+<footer class="night" style="--bg:#0a1f27">
+  <div class="wrap foot">
+    <Mark />
+    <div class="g">
+      {data.map((c) => (
+        <nav aria-label={c.h}>
+          <h2><a href={`/${c.id}/`}>{c.h}</a></h2>
+          <ul>
+            {c.pages.map((p) => <li><a href={p.href}>{p.name}</a></li>)}
+            {c.total > c.pages.length && <li><a href={`/${c.id}/`}><u>All {c.total} pages</u></a></li>}
+          </ul>
+        </nav>
+      ))}
+      <nav aria-label="About the site">
+        <h2>The site</h2>
+        <ul>{about.map(([href, name]) => <li><a href={href}>{name}</a></li>)}</ul>
+      </nav>
+    </div>
+    <p class="fine">
+      {anyLive()
+        ? <>Some links to shops are paid links: if you buy, we may earn a commission at no extra cost to you. They are always marked. </>
+        : <>Links to makers’ pages are plain links today. If a link ever earns us a commission, it will be marked right where it stands. </>}
+      Read the <a href="/disclosure/">affiliate disclosure</a>. General information, not electrical, legal or medical advice. © 2026 {site.name}.
+    </p>
+  </div>
+</footer>

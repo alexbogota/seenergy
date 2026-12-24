@@ -1,0 +1,65 @@
+// Opens every source the site cites and looks for the fact we took from it.
+// In a page: sources: - { t: "Name", u: "https://...", q: "words or number that must be on that page" }
+// Also reads data/laws.json, data/stations.json and data/prices.json (fields url and q).
+// Runs on GitHub (workflow "Check sources"), weekly and by hand. It never fails the site: it only reports.
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+const jobs = new Map(); // url -> { where:Set, q:Set }
+const add = (url, where, q) => { const j = jobs.get(url) ?? { where: new Set(), q: new Set() }; j.where.add(where); if (q) j.q.add(q); jobs.set(url, j); };
+(function walk(d) {
+  for (const f of readdirSync(d)) {
+    const p = join(d, f);
+    if (statSync(p).isDirectory()) { walk(p); continue; }
+    if (!p.endsWith('.mdx') && !p.endsWith('.astro')) continue;
+    const s = readFileSync(p, 'utf8');
+    const where = p.replace(/^src\/(content\/)?pages\//, '').replace(/\.(mdx|astro)$/, '');
+    for (const m of s.matchAll(/\{ t: "(?:[^"\\]|\\.)*", u: "([^"]+)"(.*?)\}/g)) add(m[1], where, m[2].match(/q: "([^"]+)"/)?.[1]);
+    for (const m of s.matchAll(/(?:href=|\]\()"?(https?:\/\/[^"\s)]+)/g)) add(m[1], where);
+  }
+})('src');
+for (const [f, key] of [['data/laws.json', 'states'], ['data/stations.json', 'stations'], ['data/extra-sources.json', 'sources']]) {
+  if (existsSync(f)) for (const x of JSON.parse(readFileSync(f, 'utf8'))[key]) add(x.url, f, x.q);
+}
+const only = process.argv[2]; // part of an address, to test a few
+const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&#8217;|&rsquo;/g, '’').replace(/\s+/g, ' ');
+const norm = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
+const rows = [];
+const list = [...jobs].filter(([u]) => !only || u.includes(only));
+const one = async ([url, j]) => {
+  const r = { url, where: [...j.where].join(', '), status: '', title: '', found: [] };
+  try {
+    const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(45000), headers: { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36', accept: 'text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8', 'accept-language': 'en-US,en;q=0.9' } });
+    r.status = String(res.status);
+    const buf = Buffer.from(await res.arrayBuffer());
+    let t = '';
+    if (buf.subarray(0, 5).toString() === '%PDF-') {
+      const f = `/tmp/src-${Math.random().toString(36).slice(2)}.pdf`;
+      writeFileSync(f, buf);
+      try { t = execFileSync('pdftotext', ['-q', f, '-'], { maxBuffer: 1 << 28 }).toString(); r.title = '(PDF)'; } catch { r.title = '(PDF, not readable)'; }
+      t = t.replace(/\s+/g, ' ');
+    } else {
+      const h = buf.toString('utf8');
+      r.title = text(h.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim().slice(0, 90);
+      t = text(h);
+    }
+    const low = norm(t);
+    for (const q of j.q) {
+      const i = low.indexOf(norm(q));
+      r.found.push(i < 0 ? `NOT FOUND "${q}"` : `ok "${q}": …${t.slice(Math.max(0, i - 70), i + q.length + 90).trim()}…`);
+    }
+  } catch (e) { r.status = `ERROR ${e.cause?.code ?? e.name}`; }
+  rows.push(r);
+};
+const queue = [...list];
+await Promise.all(Array.from({ length: 8 }, async () => { while (queue.length) await one(queue.shift()); }));
+rows.sort((a, b) => a.where.localeCompare(b.where));
+let bad = 0;
+for (const r of rows) {
+  const problem = r.status !== '200' || r.found.some((x) => x.startsWith('NOT'));
+  if (problem) { bad++; console.log(`::warning title=Source::${r.status} ${r.url} (${r.where}) ${r.found.filter((x) => x.startsWith('NOT')).join('; ')}`); }
+  console.log(`${r.status}\t${r.url}\t${r.title}\t${r.where}`);
+  for (const f of r.found) console.log(`\t${f}`);
+}
+console.log(`${rows.length} sources, ${bad} to look at (some sites refuse robots with 403: open those by hand)`);

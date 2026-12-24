@@ -1,0 +1,40 @@
+---
+// All power stations we list, sortable, with weight per kilowatt-hour worked out here.
+import data from '../../data/stations.json';
+import { liveLink } from '../lib/partners';
+import { hours, fmtHours } from '../lib/energy';
+const rows = data.stations.map((s) => ({ ...s, lb: s.kg ? s.kg * 2.20462 : null, per: s.kg ? (s.kg * 2.20462) / (s.wh / 1000) : null, live: liveLink(s.id), fridge: hours(s.wh, 55) }));
+---
+<div class="tbl"><table class="sortable">
+  <thead><tr>
+    <th scope="col">Power station</th>
+    <th scope="col" class="n"><button type="button" data-k="wh">Stores</button></th>
+    <th scope="col" class="n"><button type="button" data-k="w">Outlet power</button></th>
+    <th scope="col" class="n"><button type="button" data-k="lb">Weight</button></th>
+    <th scope="col" class="n"><button type="button" data-k="per">Pounds per kWh</button></th>
+    <th scope="col" class="n">A fridge for</th>
+  </tr></thead>
+  <tbody>{rows.map((r) => (
+    <tr data-wh={r.wh} data-w={r.watts} data-lb={r.lb ?? 999} data-per={r.per ?? 999}>
+      <th scope="row">{r.live ? <><a href={r.live.href} rel="sponsored nofollow">{r.brand} {r.name}</a> <span class="tag">(paid link)</span></> : <a href={r.url} rel="nofollow noopener">{r.brand} {r.name}</a>}{(r as any).remark && <><br /><span class="soft small">{(r as any).remark}</span></>}</th>
+      <td class="n">{r.wh.toLocaleString('en-US')} Wh</td><td class="n">{r.watts.toLocaleString('en-US')} W</td>
+      <td class="n">{r.lb ? `${r.lb.toFixed(1)} lb` : 'see maker'}</td><td class="n">{r.per ? r.per.toFixed(0) : ''}</td><td class="n">{fmtHours(r.fridge)}</td>
+    </tr>))}</tbody>
+</table></div>
+<script>
+  document.querySelectorAll<HTMLTableElement>('table.sortable').forEach((t) => {
+    t.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.k!;
+      const up = b.closest('th')!.getAttribute('aria-sort') !== 'ascending';
+      t.querySelectorAll('th').forEach((h) => h.removeAttribute('aria-sort'));
+      b.closest('th')!.setAttribute('aria-sort', up ? 'ascending' : 'descending');
+      const body = t.tBodies[0];
+      [...body.rows].sort((x, y) => (Number(x.dataset[k]) - Number(y.dataset[k])) * (up ? 1 : -1)).forEach((r) => body.append(r));
+    }));
+  });
+</script>
+<style>
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0.2em 0; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 0.25em; font-stretch: inherit; font-weight: inherit; }
+  th[aria-sort='ascending'] button::after { content: ' ▲'; font-size: 0.7em; }
+  th[aria-sort='descending'] button::after { content: ' ▼'; font-size: 0.7em; }
+</style>

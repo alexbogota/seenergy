@@ -1,0 +1,6 @@
+---
+// The name, charging up: every letter is a little wider than the one before.
+const letters = 'See Energy'.split('');
+const n = letters.length - 1;
+---
+<a class="mark" href="/" aria-label="See Energy, home">{letters.map((c, i) => c === ' ' ? <span class="sp" aria-hidden="true"></span> : <span aria-hidden="true" style={`--w:${Math.round(62 + (i / n) * 63)}%`}>{c}</span>)}</a>

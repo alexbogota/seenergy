@@ -1,0 +1,61 @@
+---
+title: Keep a home server alive in an outage
+seo: "Home server and NAS in a power outage: UPS or power station?"
+short: Home server and NAS
+description: "A two-bay NAS uses about 15 W, a router about 10 W. How long a UPS or a power station keeps them running, and why a clean shutdown matters more than hours."
+line: The first job is a clean shutdown, not a long run. Then see how far 25 watts can go.
+order: 4
+answer: |
+  **Protect the data first, the uptime second.** A small UPS gives you the minutes a server needs to shut down cleanly. If you want hours, a two-bay NAS and a router together use about 25 watts, and a 1,000 Wh power station carries that for roughly a day.
+art: server
+artNote: This rack is made of 35 squares, 350 Wh. That is a two-bay NAS for one day.
+plateTitle: Small home rack
+plate:
+  - ["Synology DS224+, disks busy", "14.69 W"]
+  - ["The same, disks asleep", "4.41 W"]
+  - ["Router and modem", "about 10 W"]
+  - ["NAS for 24 hours", "about 350 Wh"]
+plateNote: "NAS numbers are Synology's. The router is a typical value, see the label on its power brick."
+scale:
+  items:
+    - { name: NAS for a day, wh: 353, kind: use, note: 14.69 W }
+    - { name: Router for a day, wh: 240, kind: use, note: 10 W }
+    - { name: Old desktop as a server, wh: 1440, kind: use, note: 60 W for a day }
+    - { name: A 1 kWh power station, wh: 1024, kind: store }
+  caption: "The best upgrade for outages is often the idle draw of the server."
+related: [lights-out/wifi, backup-power/ups-or-power-station, lights-out/work-day]
+sources:
+  - { t: "Synology product comparison, power consumption", u: "https://www.synology.com/en-us/products/compare/DS124/DS223/DS223j/DS224+" }
+gaps:
+  - "The 60 W for an old desktop is our round example, not a measurement."
+  - "Whether your NAS talks to your UPS. Look for your model in the NAS maker's compatibility list before you buy."
+---
+
+## Two different jobs
+
+**A clean shutdown** protects files. Disks that lose power while writing can leave a damaged file system. A UPS with a USB cable tells the server that it is on battery, and the server closes its files and turns itself off. That takes a few minutes of battery, and almost any small UPS has them.
+
+**Staying up** is about convenience: cameras that keep recording, a smart home that keeps working, files you can still reach. That takes watt-hours, and here a power station is the cheaper kind of battery.
+
+You can use both. The UPS sits next to the server and handles the gap. The power station feeds the UPS when the outage turns out to be long.
+
+## How long it runs
+
+<RunTable loads={[{ name: 'NAS and router', watts: 25 }, { name: 'NAS, router and a small PC', watts: 45 }, { name: 'Old desktop and router', watts: 70 }]} />
+
+## Before the next storm
+
+- **Pull the plug on purpose.** Do it on a quiet evening, with a backup made, and watch what happens. Most surprises are found this way.
+- **Let the disks sleep.** In the Synology example above, sleeping disks cut the draw by two thirds.
+- **Set the server to start again** when power returns, with a delay, so that a flickering grid does not start and stop it ten times.
+- **Keep the internet box on the same battery**, or the server will be up and nobody will reach it.
+
+<Gear
+  look={[
+    '<strong>For the shutdown: a UPS with a USB port</strong> that your NAS supports.',
+    '<strong>For the hours: a power station of 1,000 Wh or more</strong>, with low self-use, since your load is small and constant.',
+    '<strong>Switching time</strong>, if you plan to skip the UPS. 10 milliseconds is good, 20 is usually fine, and a test beats both numbers.',
+    '<strong>A watt meter</strong>, to replace our guesses with your rack.',
+  ]}
+  models={['mid']}
+/>

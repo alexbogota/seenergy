@@ -1,0 +1,58 @@
+---
+title: How long does the sun take to fill a power station?
+seo: "How long to charge a power station with a solar panel? By city"
+short: Charging from the sun
+description: "One day in a Phoenix June, six days in a Seattle December. A table for ten cities, the formula, and five mistakes that cost you half the sun."
+line: One day in June, a week in a northern December. A table by city and the mistakes that halve the sun.
+order: 7
+answer: |
+  **In June, a 200-watt panel fills a 1,000 Wh station in one to two days almost anywhere. In December, it depends on where you live, and it can take more than a week.** Panels rarely give what the label says. On a clear day, pointed at the sun, count on three quarters.
+art: panel
+artNote: This panel is made of 40 squares, 400 Wh. That is one hour of a 400-watt panel in full laboratory sun.
+plateTitle: Rule of thumb
+plate:
+  - ["Real output in clear sun", "75% of the label"]
+  - ["Behind thin cloud", "10 to 40%"]
+  - ["One cell in shade", "can cost half"]
+  - ["Lost while charging", "about 10%"]
+plateNote: "Round values for planning. The table works with 43 years of daily sunlight, not with these."
+related: [backup-power/solar-generator, tools/plug-in-solar, small-solar/panel-size]
+sources:
+  - { t: "NASA POWER, daily solar energy at the ground", u: "https://power.larc.nasa.gov/" }
+gaps:
+  - "A folding panel on a balcony. The table assumes open sky and a panel that faces south all day. A balcony sees half the sky or less."
+---
+
+## Days to fill it, by city
+
+<FillTable />
+
+Twice the panel halves the days, half the battery does too. A 256 Wh station needs a quarter of the time in the table.
+
+## The formula
+
+**watt-hours of the battery ÷ (panel watts × 0.75) = hours of strong sun**
+
+For 1,024 Wh and a 200 W panel that is just under 7 hours. The catch is in "strong". A winter day in the north may be eight hours long and hold only one or two hours' worth of strong sun.
+
+## Five mistakes that cost you half
+
+1. **Laying the panel flat.** In winter the sun is low. Tilt the panel until its shadow is as wide as it can get, and turn it two or three times a day.
+2. **A little shade.** The shadow of a railing across one row of cells can take away far more than its share.
+3. **The wrong plug.** Check that the panel's voltage is inside the range printed next to the station's solar input. Below it, nothing happens. Above it, you may damage the input.
+4. **Leaving the station in the sun.** Panels like light, batteries hate heat. Put the station in the shade of the panel.
+5. **Running things while charging** and wondering why it never fills. Charge first, or subtract the load.
+
+## Through a window?
+
+Expect little. Glass takes its share, the angle takes more, and modern windows are coated to keep heat out, which also keeps out part of the light a panel uses. Try it with your own panel before you plan on it: put it outside, read the watts, put it inside, read again.
+
+<Gear
+  look={[
+    '<strong>200 W of panel for every 1,000 Wh</strong> of battery, 400 W if you live in the north.',
+    '<strong>A panel with a kickstand</strong> that holds 45 degrees and more.',
+    '<strong>A display on the station that shows input watts.</strong> Aim the panel by the number, not by eye.',
+    '<strong>A cable of 15 feet or more</strong>, so the panel can be in the sun and the station in the shade.',
+  ]}
+  models={['small', 'mid']}
+/>

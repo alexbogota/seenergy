@@ -1,0 +1,14 @@
+{
+  "note": "Average residential electricity price, cents per kWh. Source: U.S. Energy Information Administration, Electric Power Monthly, table 5.6.A (2026 values are preliminary).",
+  "source": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+  "month": "October 2026",
+  "checked": "2026-12-24",
+  "US": 18.64,
+  "states": {
+    "AL": 16.80, "AK": 28.54, "AZ": 15.46, "AR": 13.84, "CA": 32.78, "CO": 17.04, "CT": 25.26, "DE": 19.90, "DC": 26.66, "FL": 15.38,
+    "GA": 15.11, "HI": 49.68, "ID": 13.25, "IL": 19.95, "IN": 18.14, "IA": 14.45, "KS": 15.45, "KY": 14.17, "LA": 13.50, "ME": 30.44,
+    "MD": 22.20, "MA": 30.94, "MI": 22.84, "MN": 15.80, "MS": 15.34, "MO": 13.46, "MT": 15.12, "NE": 13.73, "NV": 13.77, "NH": 29.24,
+    "NJ": 23.36, "NM": 16.15, "NY": 28.59, "NC": 16.77, "ND": 13.42, "OH": 19.77, "OK": 14.66, "OR": 16.37, "PA": 22.14, "RI": 34.22,
+    "SC": 16.95, "SD": 15.75, "TN": 13.21, "TX": 16.17, "UT": 12.78, "VT": 25.77, "VA": 17.89, "WA": 15.04, "WV": 16.76, "WI": 18.94, "WY": 15.75
+  }
+}

@@ -1,0 +1,84 @@
+---
+title: What size power station do you need?
+seo: "What size power station do you need? Watt-hours for a real outage"
+short: What size do I need?
+description: "Three sizes cover most apartments: 250, 1,000 and 2,000 watt-hours. What each one keeps running overnight, and the two numbers on the box that matter."
+line: Three sizes cover most homes. What each one keeps alive through a night, and what it never will.
+order: 1
+answer: |
+  **Phones, light and Wi-Fi: 250 watt-hours. Add a fridge for a night: 1,000. Add a second night, or a pump: 2,000.** Those three sizes cover most apartments and small homes. Anything that makes heat, from a kettle to a space heater, breaks the plan at every size.
+art: station
+artNote: This power station is made of 102 squares, 1,020 Wh. It is a 1 kWh model, drawn at its own size.
+plateTitle: The two numbers on the box
+plate:
+  - ["Watt-hours (Wh)", "how long"]
+  - ["Watts (W)", "how much at once"]
+  - ["What reaches the outlet", "about 85%"]
+  - ["What the station uses itself", "about 10 W"]
+plateNote: "The last two are the assumptions behind all our tables."
+scale:
+  items:
+    - { name: "Phones, light, Wi-Fi", wh: 185, kind: use, note: one evening }
+    - { name: Fridge for a night, wh: 600, kind: use, note: 12 hours at 50 W }
+    - { name: Space heater, wh: 1500, kind: use, note: one hour }
+    - { name: Small, wh: 256, kind: store }
+    - { name: Middle, wh: 1024, kind: store }
+    - { name: Large, wh: 2048, kind: store }
+related: [tools/battery-size, backup-power/compare, backup-power/refrigerator]
+gaps:
+  - "Your devices. The numbers here are typical values. A plug-in watt meter costs little and beats every table."
+---
+
+## Work it out in one minute
+
+1. Write down what has to stay on, and its **average** watts.
+2. Add them up, and add 10 for the station itself.
+3. Multiply by the hours you want to cover.
+4. Divide by 0.85, because some energy is lost on the way to the outlet.
+
+Example: fridge 50 W, router 10 W, one lamp 9 W. That is 69, plus 10 makes 79. Over 11 hours: 869 Wh. Divided by 0.85: about 1,020 Wh. A 1 kWh station, with nothing left over.
+
+The [battery size tool](/tools/battery-size/) does the same sum with your list.
+
+## What each size does
+
+<RunTable loads={[
+  { name: 'Router', watts: 10 },
+  { name: 'Router, lamp, two phones charging', watts: 25 },
+  { name: 'Refrigerator', watts: 50 },
+  { name: 'Refrigerator, router, lamp', watts: 70 },
+  { name: 'Box fan', watts: 50 },
+  { name: 'Space heater', watts: 1500 },
+]} />
+
+### Small, 250 to 300 Wh
+
+About the size of a lunch box, 8 to 10 pounds. It keeps a household talking and reading: phones, a router, a lamp, a laptop, a CPAP with the humidifier off. It will not run a refrigerator for more than about three hours.
+
+### Middle, around 1,000 Wh
+
+About 25 pounds, a heavy grocery bag. This is the first size that takes a refrigerator through a night. For most apartments it is the sensible one: big enough to matter, light enough to carry down the stairs.
+
+### Large, around 2,000 Wh
+
+40 to 55 pounds. A fridge for more than a day, or a fridge and a sump pump through a storm. You will not want to move it often, so decide where it lives.
+
+## Then check the watts
+
+The second number, in watts, says what the station can push out at one moment. A 300 W station cannot start a refrigerator, however full it is, because compressors ask for several times their normal power for an instant. Look for **600 W at the very least for a fridge, 1,000 W to be comfortable**, and more for pumps and tools.
+
+## Leave these off the list
+
+A kettle, a hair dryer, a toaster and a space heater each use 1,000 to 1,500 watts. A few minutes of kettle are fine on a large station. An evening of heating is not: [see why](/backup-power/heating/).
+
+<Gear
+  title="What to look for, whatever the size"
+  look={[
+    '<strong>LiFePO4 (LFP) cells.</strong> They last for thousands of charges. If the box does not name the cells, look on the maker’s page.',
+    '<strong>UPS mode</strong>, if something should switch over by itself.',
+    '<strong>A solar input</strong> that fits panels you can buy anywhere, with its voltage range printed on the unit.',
+    '<strong>A weight you can lift.</strong> Try it with a suitcase on the bathroom scale.',
+    '<strong>A display that shows watts and hours left.</strong> In an outage that is your fuel gauge.',
+  ]}
+  models={['small', 'mid', 'large']}
+/>

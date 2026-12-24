@@ -1,0 +1,31 @@
+---
+// The brightest and the darkest week of the year in every city, averaged over all years on record. Worked out at build time.
+import { existsSync, readFileSync } from 'node:fs';
+import { allCities, label } from '../lib/pv';
+import { shortDate, type SunFile } from '../lib/sun';
+const rows = allCities.map((c) => {
+  const p = `public/data/sun/${c.id}.json`;
+  if (!existsSync(p)) return null;
+  const f: SunFile = JSON.parse(readFileSync(p, 'utf8'));
+  const sum = Array(365).fill(0), n = Array(365).fill(0);
+  const t0 = Date.parse(f.start);
+  f.v.forEach((v, i) => {
+    if (v < 0) return;
+    const d = new Date(t0 + i * 86400000);
+    if (d.getUTCMonth() === 1 && d.getUTCDate() === 29) return;
+    const k = Math.round((Date.UTC(2023, d.getUTCMonth(), d.getUTCDate()) - Date.UTC(2023, 0, 1)) / 86400000);
+    sum[k] += v / 10; n[k]++;
+  });
+  const avg = sum.map((s, i) => s / (n[i] || 1));
+  const wk = avg.map((_, i) => { let s = 0; for (let k = -3; k <= 3; k++) s += avg[(i + k + 365) % 365]; return s / 7; });
+  let hi = 0, lo = 0;
+  wk.forEach((v, i) => { if (v > wk[hi]) hi = i; if (v < wk[lo]) lo = i; });
+  const day = (i: number) => shortDate(new Date(Date.UTC(2023, 0, 1) + i * 86400000).toISOString().slice(0, 10));
+  return { c, hi: day(hi), hiV: wk[hi], hiI: hi, lo: day(lo), loV: wk[lo], year: avg.reduce((a, b) => a + b, 0) / 365 };
+}).filter((r) => r !== null).sort((a, b) => b.year - a.year);
+---
+<div class="tbl"><table class="stack" style="--c:3">
+  <thead><tr><th scope="col">City</th><th scope="col" class="n">Brightest week around</th><th scope="col" class="n">Darkest week around</th><th scope="col" class="n">Average day of the year</th></tr></thead>
+  <tbody>{rows.map((r) => <tr><th scope="row">{label(r.c)}</th><td class="n">{r.hi}<br /><span class="soft small">{r.hiV.toFixed(1)}</span></td><td class="n">{r.lo}<br /><span class="soft small">{r.loV.toFixed(1)}</span></td><td class="n">{r.year.toFixed(1)}</td></tr>)}</tbody>
+</table></div>
+<p class="small soft">Numbers are kilowatt-hours of sunlight per square meter and day. Sorted from the sunniest city to the grayest. {rows.length} cities, 1984 to today.</p>

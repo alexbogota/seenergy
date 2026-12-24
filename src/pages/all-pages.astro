@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { sections } from '../lib/site';
+import { pagesOf } from '../lib/pages';
+const data = await Promise.all(sections.map(async (s) => ({ s, pages: await pagesOf(s.id) })));
+const site = [['/about/', 'About'], ['/how-we-calculate/', 'How we calculate'], ['/editorial-policy/', 'Editorial policy'], ['/partners/', 'For partners'], ['/disclosure/', 'Affiliate disclosure'], ['/privacy/', 'Privacy policy'], ['/terms/', 'Terms of use'], ['/contact/', 'Contact']];
+---
+<Layout title="All pages" description="Every article, tool and drawing on See Energy in one list: plug-in solar, backup power, outages, off-grid spots, small solar and the sunroom." sky="day">
+  <div class="wrap" style="padding-bottom:clamp(3rem,7vw,6rem)">
+    <header class="head" style="padding-top:clamp(1.5rem,4vw,3.4rem)"><h1>All pages</h1></header>
+    {data.map(({ s, pages }) => <section><h2><a href={`/${s.id}/`} style="color:inherit">{s.name}</a></h2><ul class="all">{pages.map((p) => <li><a href={p.href}>{p.name}</a></li>)}</ul></section>)}
+    <section><h2>The site</h2><ul class="all">{site.map(([h, n]) => <li><a href={h}>{n}</a></li>)}</ul></section>
+  </div>
+</Layout>
+<style>
+  section h2 { margin-top: 1.8em; }
+  .all { columns: 17rem auto; column-gap: 2.5rem; list-style: none; padding: 0; margin-top: 1rem; }
+  .all li { margin: 0; padding: 0.22rem 0; break-inside: avoid; }
+</style>

@@ -1,0 +1,14 @@
+---
+import Mark from './Mark.astro';
+import { sections } from '../lib/site';
+const here = Astro.url.pathname;
+const links = [...sections.filter((s) => s.menu).map((s) => ({ href: `/${s.id}/`, name: s.name })), { href: '/about/', name: 'About' }];
+---
+<header class="wrap top">
+  <Mark />
+  <nav aria-label="Main">
+    <ul class="menu">
+      {links.map((l) => <li><a href={l.href} aria-current={here === l.href ? 'page' : here.startsWith(l.href) ? 'true' : undefined}>{l.name}</a></li>)}
+    </ul>
+  </nav>
+</header>

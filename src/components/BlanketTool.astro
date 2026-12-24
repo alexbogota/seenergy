@@ -1,0 +1,53 @@
+---
+import { allCities, label } from '../lib/pv';
+const year = new Date().getUTCFullYear();
+const groups = [['United States', allCities.filter((c) => c.country === 'US')], ['United Kingdom', allCities.filter((c) => c.country === 'UK')], ['Elsewhere', allCities.filter((c) => !['US', 'UK'].includes(c.country))]] as const;
+---
+<div class="panelbox blanket" id="blanket">
+  <div class="pick">
+    <div class="field"><label for="b-city">City</label><select id="b-city">{groups.map(([g, l]) => <optgroup label={g}>{l.map((c) => <option value={c.id} selected={c.id === 'new-york'}>{label(c)}</option>)}</optgroup>)}</select></div>
+    <div class="field"><label for="b-year">Year</label><select id="b-year">{Array.from({ length: year - 1984 + 1 }, (_, i) => year - i).map((y) => <option value={y} selected={y === year - 1}>{y}</option>)}</select></div>
+  </div>
+  <div class="out">
+    <svg id="b-svg" viewBox="0 0 260 364" width="260" height="364" role="img" aria-label="The blanket, 52 rows"></svg>
+    <ol class="keyl" id="b-key"></ol>
+  </div>
+  <details><summary>All 52 rows as a table</summary><div class="tbl"><table><thead><tr><th scope="col">Row</th><th scope="col">Week from</th><th scope="col" class="n">Sunlight a day</th><th scope="col" class="n">Color</th></tr></thead><tbody id="b-rows"></tbody></table></div></details>
+  <p class="hint" id="b-note" role="status"></p>
+</div>
+<script>
+  import { slice, isoAt, dayIndex, shortDate, mean, type SunFile } from '../lib/sun';
+  const cols = ['#12303b', '#1f5b66', '#4b8f86', '#a9bf8a', '#ecd98a', '#f6b73c', '#ee8a2c', '#fff6d8'];
+  const cuts = [1, 2, 3, 4, 5, 6, 7];
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const step = (v: number) => { let i = 0; while (i < cuts.length && v >= cuts[i]) i++; return i; };
+  const cache: Record<string, SunFile> = {};
+  async function draw() {
+    const id = $<HTMLSelectElement>('#b-city').value, y = Number($<HTMLSelectElement>('#b-year').value);
+    const f = (cache[id] ??= await (await fetch(`/data/sun/${id}.json`)).json());
+    const i0 = dayIndex(f, `${y}-01-01`);
+    let svg = '', rows = '', missing = 0; const count = Array(8).fill(0);
+    for (let w = 0; w < 52; w++) {
+      const v = slice(f, i0 + w * 7, 7).filter((x) => x !== null);
+      const iso = isoAt(f, i0 + w * 7);
+      if (v.length < 4) { missing++; svg += `<rect x="0" y="${w * 7}" width="260" height="6" fill="none" stroke="#0f2a33" stroke-opacity=".35" stroke-width=".7"/>`; rows += `<tr><th scope="row">${w + 1}</th><td>${shortDate(iso)}</td><td class="n">no data yet</td><td class="n"></td></tr>`; continue; }
+      const m = mean(v), s = step(m); count[s]++;
+      svg += `<rect x="0" y="${w * 7}" width="260" height="7.3" fill="${cols[s]}"/>`;
+      rows += `<tr><th scope="row">${w + 1}</th><td>${shortDate(iso)}</td><td class="n">${m.toFixed(1)}</td><td class="n">${s + 1}</td></tr>`;
+    }
+    $('#b-svg').innerHTML = svg; $('#b-rows').innerHTML = rows;
+    $('#b-key').innerHTML = cols.map((c, i) => `<li><i style="background:${c}"></i><span>${i === 0 ? 'under 1' : i === 7 ? '7 and over' : `${i} to ${i + 1}`} kWh/m²</span><b>${count[i]} ${count[i] === 1 ? 'row' : 'rows'}</b></li>`).join('');
+    $('#b-note').textContent = missing ? `${missing} weeks of ${y} are not on record yet.` : '';
+  }
+  document.querySelectorAll('#b-city, #b-year').forEach((e) => e.addEventListener('change', draw));
+  draw();
+</script>
+<style is:global>
+  .blanket .pick { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; }
+  .blanket .out { display: flex; flex-wrap: wrap; gap: 1.4rem 2rem; margin-top: 1.4rem; align-items: flex-start; }
+  .blanket svg { display: block; }
+  .keyl { list-style: none; padding: 0; margin: 0; font-stretch: 90%; }
+  .keyl li { display: grid; grid-template-columns: 1.6rem 8.2rem auto; align-items: center; gap: 0.6rem; margin: 0 0 0.55rem; }
+  .keyl i { width: 1.6rem; height: 1.6rem; border: 1px solid #0f2a33; display: block; }
+  .blanket details { margin-top: 1.4rem; } .blanket summary { cursor: pointer; font-weight: 620; }
+</style>

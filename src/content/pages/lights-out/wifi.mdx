@@ -1,0 +1,60 @@
+---
+title: Keep the internet on when the power is off
+seo: "Wi-Fi in a power outage: how to keep your router running"
+short: Wi-Fi and internet
+description: "A router and modem use only 10 to 20 watts. How long a power station, a power bank or a mini UPS keeps them on, and why your provider's side matters too."
+line: A router needs about as much power as one LED bulb. What keeps it on for a day or two.
+order: 7
+answer: |
+  **A router and modem need so little power that a small power station runs them for most of a day.** Often the line itself keeps working when your block is dark. Not always: if the provider's cabinet has no power, no battery at home will help, so keep a phone with a data plan as plan B.
+art: wifi
+artNote: This signal is made of 24 squares, 240 Wh. That is a 10-watt router for one full day.
+plateTitle: Router and modem
+plate:
+  - ["Router alone", "5 to 12 W"]
+  - ["Router and modem", "10 to 20 W"]
+  - ["For 24 hours at 10 W", "240 Wh"]
+  - ["Usual power brick", "12 V DC"]
+plateNote: "Typical values. Yours: volts times amps on the power brick gives the maximum, and the real use is usually about half."
+scale:
+  items:
+    - { name: Router for a day, wh: 240, kind: use, note: 10 W }
+    - { name: Router and modem for a day, wh: 480, kind: use, note: 20 W }
+    - { name: "A 20,000 mAh power bank", wh: 74, kind: store }
+    - { name: A small power station, wh: 256, kind: store }
+related: [lights-out/work-day, lights-out/home-server, backup-power/apartment-kit]
+gaps:
+  - "Whether your provider's equipment stays on in an outage, and for how long. Ask them, or test it: next time the lights go out, plug in the router and look."
+---
+
+## Find out what you have
+
+There may be more than one box between the street and your laptop. A cable or DSL connection has a modem, sometimes built into the router. A fiber connection has a small converter box where the fiber enters, often in a closet, and it needs power too. Follow the cable and count the plugs. Every box on that path has to be on the battery.
+
+## How long it runs
+
+<RunTable loads={[{ name: 'Router', watts: 10 }, { name: 'Router and modem', watts: 20 }, { name: 'Router, modem and a laptop', watts: 50 }]} />
+
+## Three kinds of battery
+
+**A mini UPS for routers** is a flat battery with a 12-volt cord that sits between the brick and the router. It holds one device for a few hours and switches over without a blink. Check the voltage and the plug size: a 12-volt router on a 19-volt cord is a dead router.
+
+**A power bank with a 12-volt cable** works for one small router. USB-C power banks can deliver 12 volts through a trigger cable. A 20,000 mAh bank holds 74 Wh, so expect about 6 hours at 10 watts.
+
+**A power station** takes the whole shelf, bricks and all, and charges your phones as well.
+
+## When the line itself is dead
+
+- Use your phone as a hotspot. Cell towers have batteries too, but they also run out, and everyone else is on them.
+- Download maps, a movie and your documents before the storm, not after.
+- Turn off video in calls. The network is crowded and so is your battery.
+
+<Gear
+  look={[
+    '<strong>For one router: a mini UPS</strong> with the same voltage as your router’s brick, usually 12 V.',
+    '<strong>For the whole shelf: a power station of 250 Wh or more.</strong>',
+    '<strong>Low self-use</strong> matters more than size here, because the load is tiny.',
+    '<strong>A label on each power brick.</strong> In the dark they all look the same.',
+  ]}
+  models={['small']}
+/>

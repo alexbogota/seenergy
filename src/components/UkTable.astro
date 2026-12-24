@@ -1,0 +1,12 @@
+---
+import { allCities, pv } from '../lib/pv';
+interface Props { watts?: number; pence?: number; use?: number }
+const { watts = 800, pence = 25, use = 0.7 } = Astro.props;
+const rows = allCities.filter((c) => c.country === 'UK' && pv[c.id]).map((c) => ({ c, u: (pv[c.id].upright * watts) / 1000, t: (pv[c.id].tilted * watts) / 1000 })).sort((a, b) => b.u - a.u);
+---
+<div class="tbl"><table class="stack" style="--c:3">
+  <caption>{watts} W of panels facing south, no shade</caption>
+  <thead><tr><th scope="col">City</th><th scope="col" class="n">On a railing</th><th scope="col" class="n">Tilted 30°</th><th scope="col" class="n">Worth, on a railing</th></tr></thead>
+  <tbody>{rows.map((r) => <tr><th scope="row">{r.c.name}</th><td class="n">{Math.round(r.u)} kWh</td><td class="n">{Math.round(r.t)} kWh</td><td class="n">£{Math.round((r.u * use * pence) / 100)} a year</td></tr>)}</tbody>
+</table></div>
+<p class="small soft">Worth = output × {Math.round(use * 100)}% used at home × {pence}p per kWh. The {pence}p is an example: put in the unit rate from your own bill. Output is <a href="/how-we-calculate/#solar">our own sum from NASA’s daily sunlight records</a>.</p>

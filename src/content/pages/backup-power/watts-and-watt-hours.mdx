@@ -1,0 +1,59 @@
+---
+title: Watts and watt-hours, drawn to scale
+seo: "Watts vs watt-hours explained, with everything drawn to scale"
+short: Watts and watt-hours
+description: "Watts are how fast, watt-hours are how much. Phones, laptops, kettles and fridges drawn in the same squares, plus how to turn mAh into watt-hours."
+line: How fast against how much. A phone, a kettle and a fridge drawn in the same squares.
+order: 9
+answer: |
+  **Watts are how fast, watt-hours are how much.** A watt is like the speed on a dashboard, a watt-hour like the distance. A 10-watt bulb that burns for one hour uses 10 watt-hours, and on this site that is one square. Every picture here is built from those squares.
+art: bulb
+artNote: This bulb is made of 10 squares, 100 Wh. That is a 10-watt LED burning for 10 hours.
+plateTitle: Four sums worth knowing
+plate:
+  - ["Energy", "watts × hours"]
+  - ["Hours", "watt-hours ÷ watts"]
+  - ["From a battery in mAh", "mAh × volts ÷ 1,000"]
+  - ["From a yearly label", "kWh ÷ 8.76 = watts"]
+scale:
+  items:
+    - { name: Phone charge, wh: 15, kind: use }
+    - { name: Laptop charge, wh: 60, kind: use }
+    - { name: Boiling a liter of water, wh: 105, kind: use }
+    - { name: Router for a day, wh: 240, kind: use }
+    - { name: Fridge for a day, wh: 1200, kind: use }
+    - { name: Space heater for an hour, wh: 1500, kind: use }
+related: [tools/converter, backup-power/what-size, small-solar/panel-size]
+sources:
+  - { t: "FAA PackSafe, batteries carried by airline passengers", u: "https://www.faa.gov/hazmat/packsafe/resources/airline-passengers-batteries", q: "100 Wh" }
+  - { t: "U.S. Energy Information Administration, how much electricity a home uses", u: "https://www.eia.gov/tools/faqs/faq.php?id=97&t=3", q: "10,791" }
+---
+
+## The mistake that sells batteries
+
+A box says 2,000 W in large print and 256 Wh in small print. The first number says it can start a microwave. The second says it can run it for about ten minutes. Shops print the bigger number bigger. Read the other one.
+
+## From watts to time
+
+Take the average watts of the thing and divide them into the watt-hours of the battery. 1,000 Wh and a 50 W fridge: 20 hours in theory. In practice some energy is lost as heat, and the station uses a little itself, so [our tables](/how-we-calculate/#runtime) say about 14.
+
+## From mAh to watt-hours
+
+Phones and power banks are sold in milliamp-hours, which mean nothing without the voltage. Inside a power bank the cells work at about 3.7 volts:
+
+| On the box | In watt-hours | In squares |
+|---|---|---|
+| 5,000 mAh | 18.5 Wh | about 2 |
+| 10,000 mAh | 37 Wh | about 4 |
+| 20,000 mAh | 74 Wh | about 7 |
+| 27,000 mAh | 100 Wh | 10 |
+
+The last line is not an accident. In the United States the FAA lets passengers carry spare lithium batteries of up to 100 Wh in the cabin, and many power banks are built to stop just there. Airlines have their own rules on top, so check yours.
+
+## A whole home
+
+The average American home buys 10,791 kWh a year, says the Energy Information Administration for 2022. That is 29.6 kWh a day: 2,956 squares. Look at the space heater above, multiply it by twenty, and you have an average day. It explains why a battery that fits under a desk cannot run a house, and why it can run the part of the house you care about tonight.
+
+## Why we draw everything
+
+Numbers in watt-hours all look alike. 105 and 1,050 differ by one character. As squares, one is a strip and the other is a wall. If a page on this site shows two things in squares, you can compare them with your eyes, on any page, because the square never changes: 10 watt-hours.

@@ -1,0 +1,96 @@
+{
+  "note": "State laws on plug-in solar. Every entry was read in the law text or on an official page on the date in 'checked'. 'gaps' says what we could not confirm there.",
+  "checked": "2026-12-24",
+  "states": [
+    {
+      "abbr": "UT", "state": "Utah", "law": "H.B. 340 (2025)", "code": "Utah Code 54-15-601",
+      "url": "https://le.utah.gov/xcode/Title54/Chapter15/C54-15-P6_2025050720250507.pdf",
+      "from": "2025-05-07", "watts": 1200, "per": "device",
+      "utility": "May not require its approval before you install or use the device.",
+      "notice": "None in the law text we read.",
+      "rent": "Nothing about landlords or associations. A bill for the 2027 session, H.B. 29, would change these rules from May 2027. It is not law.",
+      "extra": "The device must be unable to feed the building during a power cut."
+    },
+    {
+      "abbr": "ME", "state": "Maine", "law": "LD 1730, Public Law ch. 644 (2026)", "code": "",
+      "url": "https://legislature.maine.gov/bills/getPDF.asp?paper=SP0676&item=5&snum=132",
+      "from": "2026-07-29", "fromReported": true, "watts": 420, "watts2": 1200, "per": "address",
+      "utility": "No approval, fee or study.",
+      "notice": "Up to 420 W: none. Above that: tell the utility within 30 days.",
+      "rent": "Nothing that stops a landlord from saying no. You must restore the building when you remove the kit.",
+      "extra": "Anyone may plug in up to 420 W. From there to 1,200 W you need a licensed electrician and a dedicated circuit with a single outlet."
+    },
+    {
+      "abbr": "MD", "state": "Maryland", "law": "Utility RELIEF Act, HB 1532, Ch. 353 (2026)", "code": "",
+      "url": "https://opc.maryland.gov/Portals/0/Utility%20RELIEF%20Act%20FAQs.pdf",
+      "from": "2026-07-01", "watts": 1200, "per": "meter",
+      "utility": "No interconnection agreement and no fee. It may require an automatic locking disconnect switch, which you would pay for.",
+      "notice": "Tell the utility before you install, with proof of the safety features and the maximum output.",
+      "rent": "Not covered on the official page we read.",
+      "extra": "One device per meter. Under 391 W the certification rule does not apply."
+    },
+    {
+      "abbr": "VT", "state": "Vermont", "law": "S.202, Act 149 (2026)", "code": "30 V.S.A. § 256",
+      "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT149/ACT149%20As%20Enacted.pdf",
+      "from": "2026-07-01", "watts": 1200, "per": "meter",
+      "utility": "No approval, no fee, no extra equipment.",
+      "notice": "Tenants give the landlord 10 days' notice.",
+      "rent": "The landlord has 10 days to set reasonable restrictions; with no answer you may go ahead. Deed restrictions and covenants cannot ban a device.",
+      "extra": "You need a smart meter. Not allowed together with net metering. Exported power earns nothing."
+    },
+    {
+      "abbr": "CO", "state": "Colorado", "law": "HB26-1007 (2026)", "code": "C.R.S. 40-2-140",
+      "url": "https://leg.colorado.gov/bills/hb26-1007",
+      "from": "2026-08-12", "watts": 1920, "per": "address",
+      "utility": "No approval, no fee, no extra equipment.",
+      "notice": "The utility may ask to be told the device is there and its size.",
+      "rent": "From January 1, 2027 nobody may unreasonably prohibit a device, and covenants that do are void. Owners may set reasonable restrictions.",
+      "extra": "One device per outlet. From January 1, 2027 only listed devices may be sold above 391 W."
+    },
+    {
+      "abbr": "CT", "state": "Connecticut", "law": "HB 5340 (2026)", "code": "",
+      "url": "https://www.cga.ct.gov/2026/ba/pdf/2026HB-05340-R01-BA.pdf",
+      "from": "2026-10-01", "watts": 1200, "per": "meter",
+      "utility": "No approval, no fee, no extra controls.",
+      "notice": "None in the official analysis we read.",
+      "rent": "Not covered in the official analysis we read.",
+      "extra": "One exempt device per meter. The device must carry a warning: without a net-metering meter you can be charged for power you send out."
+    },
+    {
+      "abbr": "VA", "state": "Virginia", "law": "HB 395, Ch. 1052 (2026)", "code": "Va. Code § 56-596.7, § 55.1-1212.1",
+      "url": "https://lis.virginia.gov/bill-details/20261/HB395/text/CHAP1052",
+      "from": "2027-01-01", "watts": 1200, "per": "dwelling unit",
+      "utility": "No approval, no fee, no extra equipment.",
+      "notice": "Send the state form to your electric company before you install. It has 15 days to reply; no reply counts as done. Tenants also give the landlord 7 days.",
+      "rent": "A landlord with more than four rental units cannot ban a device on the outside of your own unit, but can set reasonable limits on size and place. HOA and condo rules still apply.",
+      "extra": "Not for tenants whose building splits one electric bill between units."
+    },
+    {
+      "abbr": "NH", "state": "New Hampshire", "law": "SB 540, Ch. 262 (2026)", "code": "RSA 362-A",
+      "url": "https://gc.nh.gov/rsa/html/XXXIV/362-A/362-A-mrg.htm",
+      "from": "2027-01-01", "watts": 1200, "per": "metered customer",
+      "utility": "No approval, no interconnection review, no extra equipment, no fee.",
+      "notice": "The utility may set up a way for you to tell it.",
+      "rent": "Nothing about landlords in the official summary we read.",
+      "extra": "One system per customer, certified to national safety standards and installed to the state building code."
+    },
+    {
+      "abbr": "CA", "state": "California", "law": "SB 868, Ch. 985 (2026)", "code": "Pub. Util. Code §§ 8530–8532",
+      "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB868",
+      "from": "2027-01-01", "watts": 1200, "per": "dwelling",
+      "utility": "No approval, no fee, no extra equipment.",
+      "notice": "The utility may ask for a short online notice: address, make, model and size.",
+      "rent": "Nothing about landlords in the law text.",
+      "extra": "Certified as a plug-in system by UL or an equivalent lab. Part of the law runs out on January 1, 2030."
+    },
+    {
+      "abbr": "NJ", "state": "New Jersey", "law": "Garden State Balcony Solar Act, S2368/A4836 (2026)", "code": "",
+      "url": "https://pub.njleg.state.nj.us/Bills/2026/S2500/2368_R3.HTM",
+      "from": "2027-03-01", "watts": 1200, "per": "address or dwelling unit",
+      "utility": "No agreement, no approval, no fee.",
+      "notice": "Tenants give the landlord written notice at least 14 days before, with proof of certification and the location.",
+      "rent": "If you pay your own electric bill, the landlord cannot ban a device on your balcony or patio, but can set reasonable limits. HOA and condo bans are void.",
+      "extra": "Towns may not ban devices or ask for permits."
+    }
+  ]
+}

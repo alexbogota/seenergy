@@ -1,0 +1,23 @@
+---
+// A letter to copy: the text in the slot, with a button.
+interface Props { label: string; id: string }
+const { label, id } = Astro.props;
+---
+<div class="letter panelbox">
+  <p class="label" style="margin:0" id={`${id}-t`}>{label}</p>
+  <div class="paper" id={id}><slot /></div>
+  <p style="margin:1rem 0 0"><button class="btn" type="button" data-copy={id}>Copy the letter</button> <span class="hint" role="status" aria-live="polite"></span></p>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const box = document.getElementById(b.dataset.copy!)!;
+    const say = b.parentElement!.querySelector('[role=status]')!;
+    try { await navigator.clipboard.writeText(box.innerText); say.textContent = 'Copied.'; }
+    catch { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection()!; s.removeAllRanges(); s.addRange(r); say.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy.'; }
+  }));
+</script>
+<style>
+  .letter { margin-top: 1.8rem; }
+  .paper { margin-top: 0.8rem; }
+  .paper :global(p:first-child) { margin-top: 0; }
+</style>

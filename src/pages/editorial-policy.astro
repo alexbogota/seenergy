@@ -1,0 +1,28 @@
+---
+import Text from '../layouts/Text.astro';
+import { site } from '../lib/site';
+---
+<Text title="Editorial policy" description="How See Energy chooses sources, uses AI, handles safety, corrects mistakes, and keeps recommendations apart from commissions." stamp>
+  <h2>Sources and numbers</h2>
+  <ul>
+    <li>Laws, limits and dates come from the text of the law or an official page. If we only have a news report, the page says so.</li>
+    <li>Every other number has a named source or a sum that is shown. <a href="/how-we-calculate/">The formulas</a> are public.</li>
+    <li>Estimates are called estimates. We do not promise savings.</li>
+    <li>What we have not checked is listed at the end of the page.</li>
+  </ul>
+  <h2>Products</h2>
+  <ul>
+    <li>We list products by facts, such as capacity or weight, and say that the numbers are the maker's.</li>
+    <li>We do not write "we tested" unless we did, and then we show the readings.</li>
+    <li>We do not print prices or star ratings that we cannot keep up to date.</li>
+    <li>If a product is wrong for most readers, we say that too.</li>
+  </ul>
+  <h2>Use of AI</h2>
+  <p>An AI assistant helps us find sources, calculate, write drafts and program the tools. It is not a source. A number that only a model remembers does not go on the site: it needs a page, a law or a sum behind it. A person decides what the site covers and what is published. We do not use AI pictures of products, places or people. The drawings are made by a program from the numbers they show.</p>
+  <h2>Safety</h2>
+  <p>We do not explain how to open devices, how to feed a house through an outlet, or how to get around a safety switch. For health questions, such as sleeping with a CPAP in an outage, we calculate hours and send you to the people who treat you. When a page touches carbon monoxide, water or fire, the warning comes first.</p>
+  <h2>Money</h2>
+  <p>We choose what to write about and what to list first, and add links afterward. A commission does not change an order, a number or an opinion. Nobody can pay to be listed, to be praised or to be left out. Links that can earn us money are marked where they stand. See the <a href="/disclosure/">affiliate disclosure</a>.</p>
+  <h2>Corrections</h2>
+  <p>Write to <a href={`mailto:${site.email}`}>{site.email}</a>. If you are right, we fix the page, and if the mistake mattered, we say on the page what changed and when.</p>
+</Text>

@@ -1,0 +1,29 @@
+---
+// What to look for, plus real models with the makers' numbers. Links are plain until a partner is approved in data/partners.json.
+import data from '../../data/stations.json';
+import { liveLink } from '../lib/partners';
+import { niceDate } from '../lib/site';
+interface Props { title?: string; look: string[]; models?: ('small' | 'mid' | 'large')[]; note?: string }
+const { title = 'What to look for', look, models = [], note } = Astro.props;
+const rows = data.stations.filter((s) => (models as string[]).includes(s.class)).map((s) => ({ ...s, live: liveLink(s.id) }));
+const paid = rows.some((r) => r.live);
+const lb = (kg: number) => `${(kg * 2.20462).toFixed(1)} lb`;
+---
+<section class="gear">
+  <h2>{title}</h2>
+  <ul>{look.map((l) => <li set:html={l} />)}</ul>
+  {rows.length > 0 && <>
+    <h3>Models in that size</h3>
+    {paid && <p class="tag">Paid links are marked. If you buy through one, we may earn a commission at no extra cost to you.</p>}
+    <div class="tbl"><table class="stack" style="--c:3">
+      <thead><tr><th scope="col">Power station</th><th scope="col" class="n">Stores</th><th scope="col" class="n">Outlet power</th><th scope="col" class="n">Weight</th></tr></thead>
+      <tbody>{rows.map((r) => (
+        <tr>
+          <th scope="row">{r.live ? <><a href={r.live.href} rel="sponsored nofollow">{r.brand} {r.name}</a> <span class="tag">(paid link)</span></> : <a href={r.url} rel="nofollow noopener">{r.brand} {r.name}</a>}</th>
+          <td class="n">{r.wh.toLocaleString('en-US')} Wh</td><td class="n">{r.watts.toLocaleString('en-US')} W</td><td class="n">{r.kg ? lb(r.kg) : 'see maker'}</td>
+        </tr>))}</tbody>
+    </table></div>
+    <p class="small soft">Sorted by capacity, not by preference. Numbers are the makers’ own, read on {niceDate(data.checked)}. We have not tested these units. {note}</p>
+  </>}
+  {rows.length === 0 && note && <p class="small soft">{note}</p>}
+</section>

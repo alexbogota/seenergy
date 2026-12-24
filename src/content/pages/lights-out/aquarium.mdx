@@ -1,0 +1,70 @@
+---
+title: The power is out and you have a fish tank
+seo: "Aquarium power outage: what to do first, and what to plug in"
+short: Fish tank
+description: "What to do for a fish tank in a power outage: move the water first, wrap the tank second, and only then think about a battery. With watt-hours for a night and a day."
+line: Move the water first, wrap the glass second. The heater can wait longer than you think.
+order: 1
+answer: |
+  **Get the water moving first.** An air pump on D batteries does it for a day or more. The heater matters less than people fear: a 40-gallon tank cools by about half a degree Fahrenheit an hour in a normal room, less if you wrap it in a blanket.
+art: fish
+artNote: This fish is made of 40 squares. So is one night of a tank heater, 400 Wh.
+plateTitle: Fish tank, 40 gallons
+plate:
+  - ["Heater, on the label", "150 W"]
+  - ["Heater, averaged over a day", "about 50 W"]
+  - ["Air pump", "3 to 5 W"]
+  - ["Battery air pump", "2 D cells"]
+  - ["Heat in each °C of water", "176 Wh"]
+plateNote: "The daily average is our estimate for a tank a few degrees warmer than the room. A plug-in watt meter will give you yours."
+scale:
+  caption: "The heater is the hungry part. The pump that keeps fish breathing barely shows."
+  items:
+    - { name: Air pump for a day, wh: 96, kind: use, note: 4 W }
+    - { name: Heater for 8 hours, wh: 400, kind: use, note: 50 W on average }
+    - { name: Heater for a day, wh: 1200, kind: use, note: 50 W on average }
+    - { name: A small power station, wh: 256, kind: store }
+    - { name: A 1 kWh power station, wh: 1024, kind: store }
+related: [backup-power/what-size, lights-out/incubator, tools/runtime]
+sources:
+  - { t: "Eheim thermocontrol 150 W heater", u: "https://www.aquaristiconline.com.au/collections/eheim/products/eheimjagerheater150w", n: "A store page with the maker's rating: 150 W for tanks up to about 300 liters" }
+  - { t: "University of Florida IFAS, Dissolved Oxygen for Fish Production", u: "https://edis.ifas.ufl.edu/publication/FA002" }
+gaps:
+  - "Run time of any one battery air pump. Sellers of the Penn-Plax Silent Air B11 say up to 48 hours on two D cells, the maker has said 72 hours or more. We have not timed it."
+  - "How each species copes with a cold night. Ask an aquatic vet or a local club about delicate fish."
+---
+
+## The first hour
+
+1. **Do not feed.** Food left in still water rots and uses up oxygen.
+2. **Move the water.** Start a battery air pump, or scoop water with a clean jug and pour it back from a hand's height, a few minutes every half hour. Fish breathe oxygen that enters at the surface, and a still surface lets in little.
+3. **Wrap the tank.** Blankets or towels around the sides, and a lid that still lets air in.
+4. **Unplug the heater.** If the water level drops and the power comes back while the glass is dry, a heater can crack.
+5. **Keep the filter sponge wet.** The bacteria that clean your water live in it and need oxygen too. If the outage runs past a few hours, lift the sponge into the tank near the bubbles.
+
+## Why the heater can wait
+
+Water is a very good store of heat. Warming one liter by 1 °C takes 1.16 Wh, so the 150 liters in a 40-gallon tank hold about 176 Wh for every degree. That is most of a small power station in each degree.
+
+If your heater averages 50 W over a day, the tank is losing 50 W to the room. Switch the heater off and the water cools by 50 ÷ 176, about 0.3 °C (0.5 °F) an hour at first, and more slowly after that. Four hours without a heater cost you roughly 1 °C. A blanket slows it further and costs nothing.
+
+A small tank is a different animal. Ten gallons hold a quarter of the heat and cool about twice as fast, so wrap those first.
+
+## How long a power station lasts
+
+<RunTable loads={[{ name: 'Air pump only', watts: 4 }, { name: 'Air pump and filter', watts: 15 }, { name: 'Heater, pump and filter', watts: 65 }]} />
+
+Look at the first line. The air pump needs so little that the station spends more on its own electronics than on the pump. For long outages a battery air pump, or a pump with a USB plug, is the better tool: the USB side of a power station can run with the wall outlets switched off.
+
+One more number to check: a 150 W heater draws its full 150 W whenever it is on, so a station with a 300 W outlet handles one easily. The heaters, pumps and lights of a reef tank may not fit.
+
+<Gear
+  title="What to buy, in order"
+  look={[
+    '<strong>A battery air pump</strong>, one per tank, with spare D cells taped to it. This is the piece that saves fish. Some models plug into the wall and start by themselves when the power fails.',
+    '<strong>A blanket or foam board</strong> cut to the size of the tank and stored behind it.',
+    '<strong>A power station of about 1,000 Wh</strong> if you live where outages last all night and the room gets cold. Smaller ones run pumps, not heaters.',
+    '<strong>A thermometer</strong> you can read by flashlight.',
+  ]}
+  models={['mid']}
+/>

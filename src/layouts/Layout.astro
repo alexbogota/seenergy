@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, type Sky } from '../lib/site';
+import { existsSync } from 'node:fs';
+
+interface Props {
+  title: string; description: string; sky?: Sky; home?: boolean; noindex?: boolean;
+  crumbs?: { name: string; href: string }[]; kind?: 'Article' | 'WebPage' | 'CollectionPage' | 'WebApplication'; updated?: string;
+}
+const { title, description, sky = 'day', home = false, noindex = false, crumbs = [], kind = 'WebPage', updated = site.checked } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = home ? title : `${title} | ${site.name}`;
+const slug = Astro.url.pathname.replace(/^\/|\/$/g, '').replaceAll('/', '--') || 'home';
+const og = existsSync(`public/og/${slug}.png`) ? `/og/${slug}.png` : '/og/home.png';
+const ogUrl = new URL(og, Astro.site).href;
+const closed = noindex || !site.open;
+const org = { '@type': 'Organization', name: site.name, url: site.url, email: site.email, logo: `${site.url}/icon-512.png` };
+const ld: object[] = home
+  ? [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url, description, publisher: org }]
+  : [{
+      '@context': 'https://schema.org', '@type': kind, ...(kind === 'Article' ? { headline: title } : { name: title }), description, url: canonical,
+      image: ogUrl, dateModified: updated, inLanguage: 'en', author: org, publisher: org,
+      ...(kind === 'Article' ? { datePublished: '2026-12-24' } : {}),
+      ...(kind === 'WebApplication' ? { applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } } : {}),
+    }];
+if (crumbs.length) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [...crumbs, { name: title, href: Astro.url.pathname }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, Astro.site).href })) });
+const bar = { day: '#dceff6', golden: '#ffc940', night: '#0f2a33' }[sky];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {closed && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={kind === 'Article' ? 'article' : 'website'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${title}. ${site.name}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content={bar} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body class={sky}>
+    <a class="skip" href="#main">Skip to the content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>

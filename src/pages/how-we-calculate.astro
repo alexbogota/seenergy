@@ -1,0 +1,43 @@
+---
+import Text from '../layouts/Text.astro';
+import { prices } from '../lib/pv';
+---
+<Text title="How we calculate" description="The formulas behind every table and tool on See Energy: battery runtime, balcony solar output, savings and the suns, with the assumptions and their weak spots." lead="Every table and every tool on this site uses the formulas on this page. If you find a mistake here, you have found it everywhere, so please tell us.">
+  <h2 id="scale">The scale</h2>
+  <p>One square is 10 watt-hours. On article pages all squares have the same size, so you can compare any two pictures. Two places make an exception and say so: the house in <a href="/plug-in-solar/plug-in-portable-or-rooftop/">Plug-in, portable or rooftop</a>, and the largest results in the tools. The small drawings follow the same rule. A drawing with 40 squares stands for 400 watt-hours.</p>
+
+  <h2 id="runtime">How long a battery lasts</h2>
+  <p><strong>hours = capacity × 0.85 ÷ (load + 10 W)</strong></p>
+  <ul>
+    <li><strong>Capacity</strong> is the number on the box, in watt-hours.</li>
+    <li><strong>0.85:</strong> we assume that 85% of it reaches the outlet. The rest becomes heat, or stays in the cells to protect them. Good stations do a little better with a medium load, most do worse with a very large one.</li>
+    <li><strong>Load</strong> is the average of everything you plug in, in watts. A refrigerator is counted with its pauses.</li>
+    <li><strong>10 W</strong> is what the station uses for itself while its AC outlets are on. Anker gives 9 W for one model, and most makers give nothing. For a refrigerator it hardly matters. For a router it cuts the hours in half.</li>
+  </ul>
+  <p>On USB and 12-volt ports we leave the 10 W out. We round down, because a battery page should not promise more than the sum.</p>
+  <p>Weak spots: old batteries, cold batteries, and your own appliances. A plug-in watt meter improves the result more than any better formula.</p>
+
+  <h2 id="solar">What a panel makes</h2>
+  <p>We start from the sunlight that reached the ground in each of our 56 cities on every day since 1984, from NASA's POWER project. Then a program does four things for each day:</p>
+  <ol>
+    <li>It splits the light into a direct part, which casts shadows, and a diffuse part, which comes from the whole sky. The clearer the day, the smaller the diffuse part.</li>
+    <li>It spreads the day over half-hour steps, following the height of the sun.</li>
+    <li>It turns the light onto the panel: upright at 90 degrees or tilted at 30, facing south, east or west (north instead of south in Australia), with 20% of the light reflected from the ground.</li>
+    <li>It takes 78% of what lands on the panel. The rest is lost to heat, cables, the inverter, dirt and uneven cells.</li>
+  </ol>
+  <p>The methods are the ones in the textbook by Duffie and Beckman, <em>Solar Engineering of Thermal Processes</em>. As a test we asked <a href="https://pvwatts.nlr.gov/" rel="noopener">PVWatts</a>, the calculator of the U.S. National Laboratory of the Rockies, about New York and Phoenix, tilted and upright. Our four results were between 5% lower and 4% higher.</p>
+  <p>All of that assumes open sky. A balcony has a ceiling, side walls and neighbors, and its real output is lower, sometimes by half. The tools have a shade setting for that.</p>
+
+  <h2 id="savings">What it is worth</h2>
+  <p><strong>worth = output × share used at home × price per kWh</strong></p>
+  <p>The share used at home is our assumption, 80% unless the page says otherwise, and you can change it in <a href="/tools/plug-in-solar/">the tool</a>. American prices are state averages for homes, {prices.month}, from <a href={prices.source} rel="noopener">table 5.6.A of the Electric Power Monthly</a>. We count nothing for power that flows to the grid, because the laws we read do not pay for it. We do not add price increases, tax credits or the pleasure of watching the app.</p>
+
+  <h2 id="sun">The suns</h2>
+  <p>Daily solar energy at the ground since January 1, 1984, from NASA's POWER project (parameter ALLSKY_SFC_SW_DWN), in kilowatt-hours per square meter and day. It is worked out from satellite pictures and weather models for an area of many square miles, not measured in your street. New days arrive about a week late and are corrected later. We fetch them every Monday. NASA does not endorse this site.</p>
+
+  <h2 id="devices">Typical devices</h2>
+  <p>Where a maker publishes the average use of a device, we take it and name the source on the page. Everything else marked "typical" is a round value from labels, meant for a first estimate. The label on your own device is always better, and a meter is better than the label.</p>
+
+  <h2 id="checks">Checks</h2>
+  <p>The drawings are counted by a program each time the site is built, and the site does not go online if a drawing has a wrong number of squares. A second program opens the pages we cite every week and looks for the facts we took from them.</p>
+</Text>

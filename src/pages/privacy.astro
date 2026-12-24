@@ -1,0 +1,22 @@
+---
+import Text from '../layouts/Text.astro';
+import { site } from '../lib/site';
+---
+<Text title="Privacy policy" description="See Energy has no accounts, no analytics and no advertising scripts. What our host records, what stays in your browser, and what happens when you leave." stamp>
+  <p>We collect as little as we can. There are no accounts, no comments, no newsletter, no analytics and no advertising scripts on this site, and we set no cookies.</p>
+  <h2>What is recorded</h2>
+  <ul>
+    <li><strong>Server logs.</strong> Our web host keeps technical records of requests, such as IP address, time, page and browser type, to run the site and protect it. We do not use them to identify you.</li>
+    <li><strong>Email.</strong> If you write to {site.email}, we keep your message and address to answer you, and delete them when they are no longer needed.</li>
+  </ul>
+  <h2>What stays with you</h2>
+  <p>The calculators and drawing tools work inside your browser. What you type there, including a birthday, a name under a picture or the price on your bill, is not sent to us and is gone when you close the page. When you choose a city, your browser loads the sun data file of that city from our site.</p>
+  <h2>Links to other sites</h2>
+  <p>We link to laws, agencies, makers and shops. When you follow a link, their rules apply. If a link is marked as a paid link, the shop or an affiliate network may set a cookie and tell us that a sale took place, but not who you are. See the <a href="/disclosure/">affiliate disclosure</a>.</p>
+  <h2>Your rights</h2>
+  <p>Depending on where you live, you can ask what we hold about you, and have it corrected or deleted. For us that can only be an email you sent. Write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <h2>Children</h2>
+  <p>The site is for a general audience and not directed at children under 13. We do not knowingly collect anything from them.</p>
+  <h2>Changes</h2>
+  <p>If we ever add statistics or a newsletter, this page will say so first, and the date at the top will change.</p>
+</Text>

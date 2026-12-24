@@ -1,0 +1,17 @@
+---
+import Text from '../layouts/Text.astro';
+import { site } from '../lib/site';
+---
+<Text title="Contact" description="Write to See Energy about a wrong number, a changed law, a city to add or a partnership." lead="One address for everything, read by a person.">
+  <p style="font-size:1.35rem"><a href={`mailto:${site.email}`}><strong>{site.email}</strong></a></p>
+  <h2>Good reasons to write</h2>
+  <ul>
+    <li><strong>Something is wrong.</strong> Name the page and the number, and if you can, where the right one is published.</li>
+    <li><strong>A law changed</strong> in your state, or your utility does something the law does not mention.</li>
+    <li><strong>You measured something.</strong> A refrigerator, a printer, a pump: tell us the device, the hours and the kilowatt-hours.</li>
+    <li><strong>Your city is missing</strong> from the sun tools.</li>
+    <li><strong>You represent a maker or a program.</strong> Please read <a href="/partners/">the page for partners</a> first. It answers most questions.</li>
+  </ul>
+  <h2>What we cannot do</h2>
+  <p>We cannot tell you whether your wiring is safe, whether your lease allows a panel, or whether you can sleep without your CPAP. Ask an electrician, a tenants' group or your clinic. We cannot promise an answer to every letter, but we read them all.</p>
+</Text>

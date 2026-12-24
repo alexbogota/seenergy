@@ -1,14 +1,14 @@
 name: Sun data
 
-# Fetches daily solar energy (NASA POWER) and panel output (PVGIS) for the cities in data/cities.json,
-# saves them in the repository and publishes the site again. Every Monday, by hand, and when the list of cities changes.
+# Fetches daily solar energy (NASA POWER) for the cities in data/cities.json, works out what a panel makes there,
+# saves both in the repository and publishes the site again. Every Monday, by hand, and when the list of cities changes.
 on:
   schedule:
     - cron: '20 7 * * 1'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['data/cities.json', 'scripts/fetch-sun.mjs', '.github/workflows/sun-data.yml']
+    paths: ['data/cities.json', 'scripts/fetch-sun.mjs', 'scripts/calc-panels.mjs', '.github/workflows/sun-data.yml']
 
 concurrency:
   group: sun-data
@@ -23,11 +23,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
       - run: node scripts/fetch-sun.mjs
+      - run: node scripts/calc-panels.mjs
       - name: Save the data and publish the site
         env:
           GH_TOKEN: ${{ github.token }}

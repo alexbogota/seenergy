@@ -1,0 +1,17 @@
+---
+// One amount of energy, drawn to the site scale: one square = 10 Wh.
+import { squares, SQUARE, fmtWh } from '../lib/energy';
+interface Props { wh: number; kind?: 'make' | 'store' | 'use'; cols?: number; name?: string; note?: string; size?: number }
+const { wh, kind = 'use', cols = 10, name, note, size = 12 } = Astro.props;
+const s = squares(wh / SQUARE, cols, size, 2);
+const pad = kind === 'store' ? 7 : 1;
+const w = cols * (size + 2) - 2;
+const label = `${name ? `${name}: ` : ''}${fmtWh(wh)}, ${Math.round(wh / SQUARE * 10) / 10} squares`;
+---
+<div class="sq" style={`--box:${w + 2 * pad}`}>
+  <svg style={`--w:${w + 2 * pad}`} width={w + 2 * pad} height={s.height + 2 * pad + (kind === 'store' ? 5 : 0)} viewBox={`${-pad} ${-pad - (kind === 'store' ? 5 : 0)} ${w + 2 * pad} ${s.height + 2 * pad + (kind === 'store' ? 5 : 0)}`} role="img" aria-label={label}>
+    {kind === 'store' && <><rect class="case" x={-pad + 1} y={-pad + 1} width={w + 2 * pad - 2} height={s.height + 2 * pad - 2} rx="4" /><path class="case" d={`M${w * 0.32} ${-pad + 1}v-5h${w * 0.36}v5`} /></>}
+    <path class={kind} d={s.d} />
+  </svg>
+  {name && <p class="lab" style="margin:0"><b>{name}</b><span>{fmtWh(wh)}</span>{note && <span>{note}</span>}</p>}
+</div>

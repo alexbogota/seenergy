@@ -1,0 +1,8 @@
+---
+import type { PageRef } from '../lib/pages';
+import Art from './Art.astro';
+interface Props { pages: PageRef[] }
+const { pages } = Astro.props;
+const bare = !pages.some((p) => p.art);
+---
+<ul class:list={['idx', { bare }]}>{pages.map((p) => <li><a href={p.href}>{!bare && (p.art ? <Art id={p.art} small /> : <i></i>)}<b>{p.name}</b><span>{p.line}</span></a></li>)}</ul>

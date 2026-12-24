@@ -1,0 +1,63 @@
+---
+title: "Staying cool in an outage: fan or air conditioner?"
+seo: "Can a power station run an air conditioner or a fan? The hours"
+short: Fan or air conditioner
+description: "A 40 W fan runs all night on a small battery, a window air conditioner empties a 1,000 Wh station in about two hours. How to read the AC label and plan a hot night."
+line: A fan runs for nights, a window unit for about two hours. How to plan a hot one.
+order: 11
+answer: |
+  **A fan, almost always. A 40-watt box fan runs for 17 hours on a 1,000 Wh station. A small window air conditioner empties the same station in about two hours.** If you must have cold air, cool one small room for an hour before bed and let the fan do the rest.
+art: fan
+artNote: This fan is made of 32 squares, 320 Wh. That is a 40-watt fan for one 8-hour night.
+plateTitle: Small window unit
+plate:
+  - ["Cooling, on the label", "5,000 BTU/h"]
+  - ["Efficiency (CEER)", "11"]
+  - ["Watts while cooling", "5,000 ÷ 11 = 455 W"]
+  - ["Box fan", "40 to 60 W"]
+plateNote: "BTU per hour divided by the efficiency number gives watts. Both are on the yellow label."
+scale:
+  items:
+    - { name: Fan for a night, wh: 320, kind: use, note: 40 W for 8 hours }
+    - { name: Window unit for a night, wh: 2550, kind: use, note: "455 W, on 70% of the time" }
+    - { name: A 1 kWh power station, wh: 1024, kind: store }
+    - { name: A 2 kWh power station, wh: 2048, kind: store }
+related: [backup-power/heating, backup-power/what-size, tools/runtime]
+sources:
+  - { t: "CDC, heat and your health", u: "https://www.cdc.gov/heat-health/index.html" }
+gaps:
+  - "The starting surge of your air conditioner. Older units with a simple compressor can need several times their running watts for a moment. Inverter models start gently."
+---
+
+<div class="warn">
+
+**Heat can kill, and a fan has limits.** When the air is hotter than your skin, around 95 °F (35 °C), a fan mostly moves hot air. Drink water, wet your skin, and go somewhere with power: a library, a mall, a cooling center. Check on older neighbors. Confusion, fainting or very hot skin is an emergency: call 911.
+
+</div>
+
+## Hours by size
+
+<RunTable loads={[{ name: 'Small USB fan', watts: 5, dc: true }, { name: 'Box fan', watts: 40 }, { name: 'Fan, router and phones', watts: 60 }, { name: 'Window unit, on 70% of the time', watts: 320 }, { name: 'Window unit, running nonstop', watts: 455 }]} />
+
+## Get more from a fan
+
+- **At night, pull cool air in.** Put the fan in a window on the shady side, blowing in, and open another window on the far side.
+- **By day, shut the house.** Close windows and curtains on the sunny side before the sun gets there.
+- **Wet cloth, moving air.** A damp T-shirt in front of a fan cools you more than any setting on the dial. It works best in dry air.
+- **Sleep low.** The floor is cooler than the top bunk.
+
+## If you want the air conditioner
+
+1. Read the label: BTU per hour divided by CEER is watts.
+2. The station's outlet power has to be well above that, because the compressor needs a push to start. 1,000 W or more for a small unit.
+3. Cool the smallest bedroom, door closed, for an hour. Then switch to the fan.
+4. Plan the refill. A window unit uses in a night what a 400 W panel makes in one or two good summer days.
+
+<Gear
+  look={[
+    '<strong>For fans: any station from 250 Wh</strong>, or a rechargeable fan with its own battery.',
+    '<strong>For a window unit: 2,000 Wh and more</strong>, 1,500 W at the outlet, and a unit with an inverter compressor.',
+    '<strong>A CEER of 12 or higher</strong> on the air conditioner. It saves on every bill, outage or not.',
+  ]}
+  models={['small', 'large']}
+/>

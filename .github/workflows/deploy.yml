@@ -19,8 +19,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -99,3 +99,20 @@ jobs:
           done
           echo "::error title=Not live::The files are uploaded, but seenergy.com does not show them. Most likely the Directory of the FTP account is not the site's Document Root."
           exit 1
+
+      # The site is online. Look at the certificate and the redirects, and say so if something needs attention.
+      - name: Check https, redirects and a few pages
+        run: |
+          end=$(echo | openssl s_client -servername seenergy.com -connect seenergy.com:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          days=$(( ($(date -d "$end" +%s) - $(date +%s)) / 86400 ))
+          echo "Certificate valid until $end ($days days)"
+          if [ "$days" -lt 14 ]; then echo "::warning title=Certificate::The https certificate of seenergy.com runs out in $days days. Look at SSL in the hosting panel."; fi
+          bad=0
+          for u in http://seenergy.com/ http://www.seenergy.com/ https://www.seenergy.com/about/; do
+            r=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -m 20 "$u"); echo "$u -> $r"
+          done
+          for u in / /plug-in-solar/laws-by-state/ /backup-power/compare/ /tools/runtime/ /sunroom/make-your-sun/ /data/sun/new-york.json /sitemap-index.xml /og/home.png; do
+            c=$(curl -sL -o /dev/null -w '%{http_code}' -m 20 "https://seenergy.com$u"); echo "$c $u"; [ "$c" = "200" ] || bad=1
+          done
+          c=$(curl -s -o /dev/null -w '%{http_code}' -m 20 "https://seenergy.com/no-such-page/"); echo "$c for a page that does not exist"; [ "$c" = "404" ] || bad=1
+          if [ "$bad" = 1 ]; then echo "::warning title=Pages::Some addresses did not answer as expected, see the log."; fi
