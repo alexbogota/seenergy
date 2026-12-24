@@ -1,0 +1,6 @@
+{
+"note": "Output in kWh of 1 kW of panels, 14% system loss, no shade. upright = 90 degrees, tilted = 30 degrees, facing the equator; East and West = facing that way. Source: PVGIS 5.3, European Commission.",
+"cities": {
+
+}
+}
