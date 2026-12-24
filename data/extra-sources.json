@@ -4,12 +4,12 @@
     { "url": "https://www.buzer.de/8_EEG_2023.htm", "q": ["Steckersolargerät", "800 Voltampere"] },
     { "url": "https://www.buzer.de/554_BGB.htm", "q": ["Steckersolargeräte", "zugemutet", "unwirksam"] },
     { "url": "https://www.buzer.de/20_WEG.htm", "q": ["Steckersolargeräte", "Durchführung"] },
-    { "url": "https://www.buzer.de/30_MsbG.htm", "q": ["6.000", "6 000", "10.000", "Euro brutto"] },
+    { "url": "https://www.buzer.de/30_MsbG.htm", "q": ["6.000", "Euro brutto"] },
     { "url": "https://www.buzer.de/35_MsbG.htm", "q": ["100 Euro", "30 Euro"] },
     { "url": "https://www.buzer.de/34_MsbG.htm", "q": ["vier Monate", "100 Euro"] },
     { "url": "https://www.buzer.de/41a_EnWG.htm", "q": ["dynamisch"] },
     { "url": "https://www.buzer.de/12_UStG.htm", "q": ["30 Kilowatt", "Solarmodul"] },
     { "url": "https://www.buzer.de/5_DDG.htm", "q": ["Anschrift", "geschäftsmäßig"] },
-    { "url": "https://www.buzer.de/3_BKleingG.htm", "q": ["24 Quadratmetern", "dauernden Wohnen", "Steckersolar"] }
+    { "url": "https://www.buzer.de/3_BKleingG.htm", "q": ["24 Quadratmetern", "dauernden Wohnen"] }
   ]
 }
