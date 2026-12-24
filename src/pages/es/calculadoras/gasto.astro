@@ -34,7 +34,7 @@ const related = (await Promise.all(['calculadoras/ahorro', 'solar-de-balcon/cuan
       </ul>
       <h2>Lo que la calculadora no cuenta</h2>
       <p>Lo que pagas aunque no enciendas nada: la potencia contratada, el alquiler del contador, la cuota fija. Si divides toda tu factura entre los kWh, eso va dentro y el resultado se parece más a lo que sale de tu cuenta. En muchos países el precio sube por tramos según lo que gastas. Entonces usa el precio de tu último tramo: es el que te ahorras.</p>
-      <p>Los precios de España salen del <a href="https://pvpc.es/historico" rel="noopener">histórico del PVPC</a> más impuestos, los del resto de Europa de <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table" rel="noopener">Eurostat</a>, los de Estados Unidos de la <a href={prices.source} rel="noopener">EIA</a>. Para América Latina escribe el tuyo.</p>
+      <p>Los precios de España salen del <a href="https://pvpc.es/historico" rel="noopener">histórico del PVPC</a> más impuestos; los de casi todo el resto de Europa, de <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table" rel="noopener">Eurostat</a>; los de Estados Unidos, de la <a href={prices.source} rel="noopener">EIA</a>. Para América Latina escribe el tuyo.</p>
     </section>
     <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Sigue por aquí</h2><PageList pages={related} /></section>
   </div>

@@ -7,7 +7,7 @@ const { cities, wh = 1000 } = Astro.props;
 const M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], N = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const rows = cities.map((id) => {
   const c = cityById(id), p = pv[id], day = p.tiltedMonths.map((x, i) => x / N[i]), low = Math.min(...day), i = day.indexOf(low);
-  return { n: `${cityName(c, 'es')}${c.country === 'PR' || c.country === 'CU' ? '' : `, ${country(c.country).es}`}`, avg: (p.tilted / 365) * 100, low: low * 100, m: M[i], need: Math.ceil(wh / USABLE / low / 50) * 50 };
+  return { n: cityName(c, 'es').includes(country(c.country).es) ? cityName(c, 'es') : `${cityName(c, 'es')}, ${country(c.country).es}`, avg: (p.tilted / 365) * 100, low: low * 100, m: M[i], need: Math.ceil(wh / USABLE / low / 50) * 50 };
 }).sort((a, b) => a.need - b.need || b.low - a.low);
 ---
 <div class="tbl"><table class="stack" style="--c:3">
