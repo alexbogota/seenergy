@@ -22,7 +22,7 @@ const items = [
   { id: 'home', one: 'day of an American home', many: 'days of an American home', wh: 29560, g: 'Batteries and fuel', note: 'EIA, 2022' },
 ];
 const units = [['Wh', 1], ['kWh', 1000], ['kilocalories (food calories)', 1.163], ['kilojoules', 1 / 3.6], ['BTU', 0.29307]] as const;
-const related = (await Promise.all(['backup-power/watts-and-watt-hours', 'tools/runtime', 'small-solar/power-savers', 'backup-power/power-station-or-generator'].map(refById))).filter(Boolean) as any[];
+const related = (await Promise.all(['backup-power/watts-and-watt-hours', 'tools/runtime', 'small-solar/power-savers', 'backup-power/power-station-or-generator'].map((id) => refById(id)))).filter(Boolean) as any[];
 const sources = [
   { t: "Google Cloud, energy per Gemini text prompt, August 21, 2025", u: "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference/", q: "0.24" },
   { t: "MIT Technology Review, We did the math on AI's energy footprint, May 20, 2025", u: "https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/", q: "3.4 million joules" },

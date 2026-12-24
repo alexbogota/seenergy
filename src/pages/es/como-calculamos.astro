@@ -1,0 +1,62 @@
+---
+import Text from '../../layouts/Text.astro';
+import { allCities, tariff } from '../../lib/pv';
+import { nf } from '../../lib/i18n';
+const lands = new Set(allCities.map((c) => c.country)).size;
+---
+<Text title="Cómo calculamos" description="Las fórmulas de cada tabla y cada calculadora: horas de batería, energía de un panel, límite de 800 VA, hogar modelo y gasto, con sus puntos débiles." lead="Cada tabla y cada calculadora de estas páginas sigue las fórmulas de aquí. Si encuentras un error, lo has encontrado en todas partes. Dínoslo, por favor.">
+  <h2 id="escala">La escala</h2>
+  <p>Un cuadrado son 10 vatios hora. En los artículos todos los cuadrados miden lo mismo, así que puedes comparar dos dibujos cualesquiera. La excepción son los resultados muy grandes de las calculadoras, donde los cuadrados encogen. Los dibujos pequeños siguen la misma regla: los 55 cuadrados de la nevera son 550 vatios hora. Los huecos de un dibujo, como el botijo, son cero.</p>
+
+  <h2 id="autonomia">Cuánto aguanta una batería</h2>
+  <p><strong>Horas = capacidad × 0,85 ÷ (vatios de los aparatos + 10 W)</strong></p>
+  <ul>
+    <li><strong>Capacidad</strong> es el número de la caja, en vatios hora.</li>
+    <li><strong>0,85:</strong> suponemos que el 85 % llega al enchufe. El resto se va en calor o se queda en las celdas para protegerlas.</li>
+    <li><strong>Los vatios</strong> son medias. Una nevera cuenta con sus descansos.</li>
+    <li><strong>Los 10 W</strong> los gasta la propia batería mientras tiene los enchufes encendidos. Con una nevera casi no se nota. Con un router, reduce el tiempo a la mitad.</li>
+  </ul>
+  <p>En las tomas USB y de 12 voltios quitamos esos 10 W. Redondeamos hacia abajo. Puntos débiles: las baterías viejas, las frías y tus propios aparatos.</p>
+
+  <h2 id="recarga">Cuánto panel la rellena</h2>
+  <p><strong>Vatios de panel = vatios hora que usas al día ÷ 0,85 ÷ energía de 1 W de panel en un día medio del peor mes</strong></p>
+  <p>Redondeamos hacia arriba, de 50 en 50. La energía del panel es la del apartado siguiente, inclinado 30 grados hacia el sol. Cerca del ecuador un panel casi plano da algo más.</p>
+
+  <h2 id="solar">Lo que da un panel</h2>
+  <p>El punto de partida es la luz del sol que llegó al suelo cada día de los últimos 20 años completos en {nf(allCities.length, 0, 'es')} ciudades de {lands} países. Los datos son del proyecto POWER de la NASA. Con ellos, un programa hace cuatro cosas cada día:</p>
+  <ol>
+    <li>Separa la luz directa, la que da sombra, de la difusa, la que viene de todo el cielo. Cuanto más claro es el día, menos difusa hay.</li>
+    <li>Reparte el día en medias horas según la altura del sol.</li>
+    <li>Gira la luz hacia el panel: vertical, a 90 grados, o inclinado, a 30, mirando al sur, al este o al oeste. En el hemisferio sur, al norte. El suelo devuelve un 20 %.</li>
+    <li>Se queda con el 78 % de lo que llega al panel. El resto se pierde en calor, cables, inversor, suciedad y celdas desiguales.</li>
+  </ol>
+  <p>El método está en el libro de Duffie y Beckman, «Solar Engineering of Thermal Processes». Lo hemos comparado con <a href="https://pvwatts.nlr.gov/" rel="noopener">PVWatts</a>, la calculadora de un laboratorio público de Estados Unidos: en Nueva York y Phoenix, nuestros cuatro resultados se apartan un 4 % como mucho. Para un panel vertical de 400 vatios en Madrid, <a href="https://selectra.es/energia/noticias/placas-solares-2026-balcon-piso-permiso" rel="noopener">Selectra</a> llega a 432 kWh al año descontando un 14 % de pérdidas. Nosotros descontamos un 22 % y nos salen 392.</p>
+  <p>Todo eso, a cielo abierto. Un balcón tiene techo, paredes y vecinos. Allí es menos, a veces la mitad.</p>
+
+  <h2 id="inversor">Lo que corta el inversor</h2>
+  <p>En España, un kit sin circuito propio no puede pasar de 800 VA. Si cuelgas más paneles, cuenta cada momento de sol y no la media del día. Por eso el programa parte cada día en ratos de sol y ratos grises que suman la luz medida, y aplica el límite a los dos. Es más tosco que el resto. Un par de puntos arriba o abajo son posibles.</p>
+
+  <h2 id="hogar">El hogar modelo</h2>
+  <p>La energía del panel solo ahorra si alguien la usa en ese momento. Para saber cuánta es, un programa recorre 20 años en medias horas con esta casa:</p>
+  <ul>
+    <li><strong>Gasta 2500 kWh al año.</strong> 110 vatios funcionan siempre. Del resto, un 40 % son luces, televisor y ordenador según la hora, y un 60 % golpes cortos de 1500 vatios: cocina, hervidor, lavadora.</li>
+    <li><strong>La batería,</strong> cuando la hay, tiene 1,8 kWh útiles. Pierde un 10 % al cargar y otro 10 % al descargar, y su electrónica gasta 5 vatios siempre.</li>
+    <li><strong>Está entre los paneles y el inversor,</strong> así que recoge lo que este cortaría. Entre todos no entregan más de 800 vatios a la casa.</li>
+    <li><strong>Responde al instante.</strong> Los aparatos de verdad necesitan un medidor en el cuadro y llegan con retraso.</li>
+  </ul>
+  <p>De ahí sale la parte que usas: unos dos tercios de lo que dan 800 vatios en una barandilla, la mitad si están inclinados, y menos cuanto más dan. Puntos débiles: ninguna casa es esta, las baterías envejecen y en vacaciones no hay nadie. Quédate con el orden de magnitud.</p>
+
+  <h2 id="ahorro">Lo que vale</h2>
+  <p><strong>Ahorro = energía × parte que usas × precio del kWh</strong></p>
+  <p>Para España contamos {nf(tariff('ES')!.v, 2, 'es', true)} € por kWh. La media de la tarifa regulada en los 12 meses hasta el 23 de diciembre de 2026 fue de 0,157 €, según el <a href="https://pvpc.es/historico" rel="noopener">histórico del PVPC</a>. Con el impuesto eléctrico, 5,11 %, y el IVA, 21 %, salen 0,20. A mediodía la luz del PVPC cuesta menos que esa media y por la noche más. Con tarifa fija, usa la tuya. Por la energía que no usas no contamos nada: sin excedentes, no existe. Tampoco contamos subidas futuras ni ayudas.</p>
+
+  <h2 id="gasto">Lo que gasta un aparato</h2>
+  <p><strong>Coste al año = vatios × horas al día × 365 ÷ 1000 × precio del kWh</strong></p>
+  <p>Calentar un litro de agua de 20 a 100 grados pide 93 vatios hora. Un hervidor de verdad pierde algo, y el dibujo del nuestro cuenta 100.</p>
+
+  <h2 id="soles">Los soles</h2>
+  <p>Energía diaria del sol en el suelo desde el 1 de enero de 1984, del proyecto POWER de la NASA (dato ALLSKY_SFC_SW_DWN), en kilovatios hora por metro cuadrado y día. Se calcula con imágenes de satélite y modelos del tiempo para una zona de muchos kilómetros, no se mide en tu calle. Los días nuevos tardan alrededor de una semana. Los recogemos cada lunes. La NASA no recomienda este sitio.</p>
+
+  <h2 id="comprobacion">Cómo comprobamos</h2>
+  <p>Con cada cambio, un programa cuenta los cuadrados de los dibujos. Si un número no cuadra, la página no se publica. Otro abre cada semana las fuentes que citamos y busca lo que tomamos de ellas.</p>
+</Text>

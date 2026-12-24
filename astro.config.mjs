@@ -4,8 +4,8 @@ import sitemap from '@astrojs/sitemap';
 
 import { site as seenergy } from './src/lib/site.ts';
 
-// The German pages stay out of the sitemap until the imprint is filled in.
-const listed = (page) => !page.includes('/go/') && (seenergy.impressum !== null || !page.includes('/de/'));
+// The German and the Spanish pages stay out of the sitemap until the imprint is filled in.
+const listed = (page) => !page.includes('/go/') && (seenergy.impressum !== null || !/\.com\/(de|es)\//.test(page));
 
 export default defineConfig({
   site: 'https://seenergy.com',

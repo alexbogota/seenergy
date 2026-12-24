@@ -2,17 +2,18 @@
 // The same panel in four positions, as a share of the best one.
 import { allCities, pv, label, cityName } from '../lib/pv';
 import { fmtNum } from '../lib/energy';
-import { langOf } from '../lib/i18n';
+import { langOf, tr } from '../lib/i18n';
 interface Props { cities?: string[] }
 const lang = langOf(Astro.url.pathname);
-const t = (en: string, de: string) => (lang === 'de' ? de : en);
-const kw = t('0.4', '0.8');
-const { cities = lang === 'de' ? ['freiburg', 'munich', 'stuttgart', 'cologne', 'frankfurt', 'dresden', 'berlin', 'hamburg', 'kiel'] : ['miami', 'los-angeles', 'phoenix', 'denver', 'new-york', 'boston', 'seattle', 'london'] } = Astro.props;
-const rows = cities.map((id) => allCities.find((c) => c.id === id)!).filter((c) => pv[c.id]).map((c) => { const p = pv[c.id] as any; const pc = (x: number) => `${Math.round((x / p.tilted) * 100)}${t('%', ' %')}`; return { c, all: p.tilted, a: pc(p.tiltedEast), b: pc(p.upright), d: pc(p.uprightEast) }; });
+const t = tr(lang);
+const kw = t(0.4, 0.8, 0.8);
+const { cities = t(['miami', 'los-angeles', 'phoenix', 'denver', 'new-york', 'boston', 'seattle', 'london'], ['freiburg', 'munich', 'stuttgart', 'cologne', 'frankfurt', 'dresden', 'berlin', 'hamburg', 'kiel'], ['seville', 'malaga', 'madrid', 'valencia', 'barcelona', 'zaragoza', 'palma', 'las-palmas', 'a-coruna', 'bilbao']) } = Astro.props;
+const eq = cities.some((id) => allCities.find((c) => c.id === id)!.lat < 0); // cities south of the equator: the panel looks north there
+const rows = cities.map((id) => allCities.find((c) => c.id === id)!).filter((c) => pv[c.id]).map((c) => { const p = pv[c.id] as any; const pc = (x: number) => `${Math.round((x / p.tilted) * 100)}${t('%', ' %', '\u00a0%')}`; return { c, all: p.tilted, a: pc(p.tiltedEast), b: pc(p.upright), d: pc(p.uprightEast) }; });
 ---
 <div class="tbl"><table class="stack" style="--c:4">
-  <caption>{t('Yearly output of 400 watts of panel, best position = 100%', 'Ertrag von 800 Watt Modulen im Jahr, beste Lage = 100 %')}</caption>
-  <thead><tr><th scope="col">{t('City', 'Stadt')}</th><th scope="col" class="n">{t('Tilted, south', 'Schräg, Süden')}</th><th scope="col" class="n">{t('Tilted, east or west', 'Schräg, Ost oder West')}</th><th scope="col" class="n">{t('Upright, south', 'Senkrecht, Süden')}</th><th scope="col" class="n">{t('Upright, east or west', 'Senkrecht, Ost oder West')}</th></tr></thead>
-  <tbody>{rows.map((r) => <tr><th scope="row">{lang === 'de' ? cityName(r.c, 'de') : label(r.c)}</th><td class="n">{fmtNum(Math.round(r.all * Number(kw)), 0, lang)} kWh</td><td class="n">{r.a}</td><td class="n">{r.b}</td><td class="n">{r.d}</td></tr>)}</tbody>
+  <caption>{t('Yearly output of 400 watts of panel, best position = 100%', 'Ertrag von 800 Watt Modulen im Jahr, beste Lage = 100 %', 'Lo que dan 800 vatios de panel al año. La mejor posición es el 100 %')}</caption>
+  <thead><tr><th scope="col">{t('City', 'Stadt', 'Ciudad')}</th><th scope="col" class="n">{t('Tilted, south', 'Schräg, Süden', eq ? 'Inclinado, hacia el ecuador' : 'Inclinado, sur')}</th><th scope="col" class="n">{t('Tilted, east or west', 'Schräg, Ost oder West', 'Inclinado, este u oeste')}</th><th scope="col" class="n">{t('Upright, south', 'Senkrecht, Süden', eq ? 'Vertical, hacia el ecuador' : 'Vertical, sur')}</th><th scope="col" class="n">{t('Upright, east or west', 'Senkrecht, Ost oder West', 'Vertical, este u oeste')}</th></tr></thead>
+  <tbody>{rows.map((r) => <tr><th scope="row">{lang === 'en' ? label(r.c) : cityName(r.c, lang)}</th><td class="n">{fmtNum(Math.round(r.all * kw), 0, lang)} kWh</td><td class="n">{r.a}</td><td class="n">{r.b}</td><td class="n">{r.d}</td></tr>)}</tbody>
 </table></div>
-<p class="small soft">{t('Tilted means 30 degrees. No shade, average weather of the last 20 years.', 'Schräg heißt 30 Grad. Ohne Schatten, mittleres Wetter der letzten 20 Jahre.')} <a href={t('/how-we-calculate/#solar', '/de/so-rechnen-wir/#solar')}>{t('How we calculate', 'So rechnen wir')}</a>.</p>
+<p class="small soft">{t('Tilted means 30 degrees. No shade, average weather of the last 20 years.', 'Schräg heißt 30 Grad. Ohne Schatten, mittleres Wetter der letzten 20 Jahre.', 'Inclinado quiere decir 30 grados. Sin sombras, con el tiempo medio de los últimos 20 años.')} <a href={t('/how-we-calculate/#solar', '/de/so-rechnen-wir/#solar', '/es/como-calculamos/#solar')}>{t('How we calculate', 'So rechnen wir', 'Cómo calculamos')}</a>.</p>

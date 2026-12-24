@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SunMaker from '../../components/tools/SunMaker.astro';
+import PageList from '../../components/PageList.astro';
+import { refById } from '../../lib/pages';
+const related = (await Promise.all(['apagones/28-de-abril', 'solar-de-balcon/donde-ponerlo', 'calculadoras/ahorro'].map((id) => refById(id, 'es')))).filter(Boolean) as any[];
+---
+<Layout title="Dibuja tu sol: un rayo por cada día" description="Elige ciudad y año, o la fecha de un cumpleaños, y llévate un sol con un rayo por cada día real. Gratis en SVG y PNG, para imprimir, bordar o tatuar." sky="golden" kind="WebApplication">
+  <div class="wrap">
+    <header class="head" style="padding-top:clamp(1.5rem,4vw,3.4rem)"><h1>Dibuja tu sol</h1>
+      <p class="answer">Elige un país y una ciudad. Sale un rayo por cada día, tan largo como la luz que tuvo ese día allí. Gratis, para paredes, bastidores, ventanas y piel.</p></header>
+    <SunMaker lang="es" />
+    <section class="measure" style="padding-block:clamp(2.5rem,6vw,4.5rem) 0">
+      <h2 style="margin-top:0">Qué puedes hacer con él</h2>
+      <p>Imprimirlo, bordarlo, recortarlo, tatuártelo, regalarlo y vender unas cuantas piezas hechas a mano con él. Pedimos una sola cosa: si publicas la plantilla, enlaza esta página. Los datos son del proyecto POWER de la NASA y son libres. La NASA no tiene nada que ver con este sitio ni lo recomienda.</p>
+      <h2>Para el marco, la ventana o la aguja</h2>
+      <ul>
+        <li><strong>Bordado:</strong> estilo «Línea», un rayo por semana. 52 puntadas rectas son una tarde. 365, un invierno.</li>
+        <li><strong>Plóter de corte:</strong> el SVG de un póster. Los rayos son formas cerradas.</li>
+        <li><strong>Tatuaje:</strong> un rayo por semana. Pregunta antes lo fina que puede ser una línea para que dure.</li>
+        <li><strong>Impresión grande:</strong> el PNG tiene 2400 por 3000 píxeles, nítido hasta unos 20 por 25 centímetros y bueno hasta 40 por 50. Para más, lleva el SVG a la copistería.</li>
+      </ul>
+      <h2>Qué significa el largo de un rayo</h2>
+      <p>La energía del sol que llegó ese día a un metro cuadrado de suelo, en kilovatios hora. Un día claro de junio en Madrid trae unos ocho. Uno negro de diciembre, menos de uno. Todos los soles usan la misma escala: puedes poner Bilbao al lado de Lima y comparar.</p>
+      <p>Si quieres uno con historia, prueba Madrid con un año desde el 28 de abril de 2025. <a href="/es/apagones/28-de-abril/">El rayo que apunta hacia arriba es el del apagón</a>, y es de los largos.</p>
+    </section>
+    <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Sigue por aquí</h2><PageList pages={related} /></section>
+  </div>
+</Layout>

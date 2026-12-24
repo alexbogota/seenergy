@@ -5,31 +5,37 @@ import eu from '../../data/stations-de.json';
 import { liveLink } from '../lib/partners';
 import { niceDate } from '../lib/site';
 import { fmtNum } from '../lib/energy';
-import { langOf } from '../lib/i18n';
-interface Props { title?: string; look: string[]; models?: ('small' | 'mid' | 'large')[]; note?: string }
+import { langOf, tr } from '../lib/i18n';
+interface Props { title?: string; look: string[]; models?: ('small' | 'mid' | 'large')[]; note?: string; volts?: (230 | 120)[] }
 const lang = langOf(Astro.url.pathname);
-const t = (en: string, de: string) => (lang === 'de' ? de : en);
-const data = lang === 'de' ? eu : us;
-const { title = t('What to look for', 'Worauf du achten solltest'), look, models = [], note } = Astro.props;
-const rows = (data.stations as any[]).filter((s) => (models as string[]).includes(s.class)).map((s) => ({ ...s, live: liveLink(s.id) }));
-const paid = rows.some((r) => r.live);
-const weight = (kg: number) => (lang === 'de' ? `${fmtNum(kg, 1, 'de', true)} kg` : `${(kg * 2.20462).toFixed(1)} lb`);
+const t = tr(lang);
+// Spanish pages serve both worlds: the 230 V models sold in Europe and the 120 V ones sold in America, one table for each.
+const { title = t('What to look for', 'Worauf du achten solltest', 'En qué fijarte'), look, models = [], note, volts = [230, 120] } = Astro.props;
+const pick = (d: any, id = (x: string) => x) => (d.stations as any[]).filter((s) => (models as string[]).includes(s.class)).map((s) => ({ ...s, live: liveLink(id(s.id)) }));
+const checked = lang === 'de' ? eu.checked : us.checked;
+const sets = t([{ head: '', rows: pick(us) }], [{ head: '', rows: pick(eu) }], [
+  ...(volts.includes(230) ? [{ head: 'Versión de 230 V: España, Argentina, Chile, Perú y vecinos', rows: pick(eu, (x) => x.replace('de-', 'es-')) }] : []),
+  ...(volts.includes(120) ? [{ head: 'Versión de 120 V: México, Centroamérica, Caribe, Colombia, Venezuela, Ecuador', rows: pick(us, (x) => `es-120-${x}`) }] : []),
+]).filter((s) => s.rows.length);
+const paid = sets.some((s) => s.rows.some((r: any) => r.live));
+const weight = (kg: number) => (lang === 'en' ? `${(kg * 2.20462).toFixed(1)} lb` : `${fmtNum(kg, 1, lang, true)} kg`);
 ---
 <section class="gear">
   <h2>{title}</h2>
   <ul>{look.map((l) => <li set:html={l} />)}</ul>
-  {rows.length > 0 && <>
-    <h3>{t('Models in that size', 'Modelle in dieser Größe')}</h3>
-    {paid && <p class="tag">{t('Paid links are marked. If you buy through one, we may earn a commission at no extra cost to you.', 'Anzeigen sind markiert. Kaufst du über so einen Link, bekommen wir vielleicht eine Provision. Für dich kostet es nichts extra.')}</p>}
-    <div class="tbl"><table class="stack" style="--c:3">
-      <thead><tr><th scope="col">Power{t(' ', '')}station</th><th scope="col" class="n">{t('Stores', 'Speichert')}</th><th scope="col" class="n">{t('Outlet power', 'Dauerleistung')}</th><th scope="col" class="n">{t('Weight', 'Gewicht')}</th></tr></thead>
-      <tbody>{rows.map((r) => (
+  {sets.length > 0 && <>
+    <h3>{t('Models in that size', 'Modelle in dieser Größe', 'Modelos de ese tamaño')}</h3>
+    {paid && <p class="tag">{t('Paid links are marked. If you buy through one, we may earn a commission at no extra cost to you.', 'Anzeigen sind markiert. Kaufst du über so einen Link, bekommen wir vielleicht eine Provision. Für dich kostet es nichts extra.', 'Los enlaces de publicidad están marcados. Si compras a través de uno, puede que recibamos una comisión. A ti no te cuesta más.')}</p>}
+    {sets.map((s) => <div class="tbl"><table class="stack" style="--c:3">
+      {s.head && <caption>{s.head}</caption>}
+      <thead><tr><th scope="col">{t('Power station', 'Powerstation', 'Estación de energía')}</th><th scope="col" class="n">{t('Stores', 'Speichert', 'Guarda')}</th><th scope="col" class="n">{t('Outlet power', 'Dauerleistung', 'Potencia')}</th><th scope="col" class="n">{t('Weight', 'Gewicht', 'Peso')}</th></tr></thead>
+      <tbody>{s.rows.map((r: any) => (
         <tr>
-          <th scope="row">{r.live ? <><a href={r.live.href} rel="sponsored nofollow">{r.brand} {r.name}</a> <span class="tag">{t('(paid link)', '(Anzeige)')}</span></> : r.url ? <a href={r.url} rel="nofollow noopener">{r.brand} {r.name}</a> : <>{r.brand} {r.name}</>}</th>
-          <td class="n">{fmtNum(r.wh, 0, lang)} Wh</td><td class="n">{fmtNum(r.watts, 0, lang)} W</td><td class="n">{r.kg ? weight(r.kg) : t('see maker', 'siehe Hersteller')}</td>
+          <th scope="row">{r.live ? <><a href={r.live.href} rel="sponsored nofollow">{r.brand} {r.name}</a> <span class="tag">{t('(paid link)', '(Anzeige)', '(publicidad)')}</span></> : r.url ? <a href={r.url} rel="nofollow noopener">{r.brand} {r.name}</a> : <>{r.brand} {r.name}</>}</th>
+          <td class="n">{fmtNum(r.wh, 0, lang)} Wh</td><td class="n">{fmtNum(r.watts, 0, lang)} W</td><td class="n">{r.kg ? weight(r.kg) : t('see maker', 'siehe Hersteller', 'ver fabricante')}</td>
         </tr>))}</tbody>
-    </table></div>
-    <p class="small soft">{t('Sorted by capacity, not by preference. Numbers are the makers’ own, read on', 'Sortiert nach Kapazität, nicht nach Vorliebe. Angaben der Hersteller und Händler, gelesen am')} {niceDate(data.checked, lang)}. {t('We have not tested these units.', 'Wir haben die Geräte nicht getestet.')} {note}</p>
+    </table></div>)}
+    <p class="small soft">{t('Sorted by capacity, not by preference. Numbers are the makers’ own, read on', 'Sortiert nach Kapazität, nicht nach Vorliebe. Angaben der Hersteller und Händler, gelesen am', 'Ordenados por capacidad, no por gusto. Datos de fabricantes y tiendas, leídos el')} {niceDate(checked, lang)}. {t('We have not tested these units.', 'Wir haben die Geräte nicht getestet.', 'No hemos probado estos aparatos.')} {note}</p>
   </>}
-  {rows.length === 0 && note && <p class="small soft">{note}</p>}
+  {sets.length === 0 && note && <p class="small soft">{note}</p>}
 </section>

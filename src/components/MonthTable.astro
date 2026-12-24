@@ -1,0 +1,20 @@
+---
+// One panel, twelve months, upright and tilted, drawn to the site scale: an average day of each month. Spanish page about where to put it.
+import { cityById, cityName, pv } from '../lib/pv';
+import { squares, fmtNum } from '../lib/energy';
+interface Props { city?: string; watts?: number }
+const { city = 'seville', watts = 400 } = Astro.props;
+const M = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'], N = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const p = pv[city], name = cityName(cityById(city), 'es');
+const sets = ([['Vertical, en la barandilla', p.uprightMonths], ['Inclinado 30 grados', p.tiltedMonths]] as [string, number[]][]).map(([n, m]) => ({ n, day: m.map((x, i) => (x * watts) / N[i]) }));
+---
+<figure class="scale mon">
+  {sets.map((s) => <div><p class="lab" style="margin:0"><b>{s.n}</b></p>
+    <div class="twelve" role="img" aria-label={`${s.n}, vatios hora en un día medio: ${s.day.map((x, i) => `${M[i]} ${Math.round(x)}`).join(', ')}`}>{s.day.map((x, i) => { const q = squares(x / 10, 5, 7, 1.4); return <div><svg viewBox={`0 0 41 ${q.height}`} aria-hidden="true"><path class="make" d={q.d} /></svg><span>{M[i]}</span></div>; })}</div></div>)}
+  <figcaption>{name}, un panel de {fmtNum(watts, 0, 'es')} vatios al sur, un día medio de cada mes. Cada cuadrado son 10 vatios hora.</figcaption>
+</figure>
+<style>
+  .mon { display: grid; gap: 1.6rem; }
+  .twelve { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; align-items: end; margin-top: 0.8rem; font-stretch: 80%; font-size: 0.86rem; }
+  .twelve div { display: grid; justify-items: center; gap: 0.35rem; } .twelve svg { width: 100%; height: auto; }
+</style>

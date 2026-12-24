@@ -25,7 +25,7 @@ for (const [f, key] of [['data/laws.json', 'states'], ['data/stations.json', 'st
 const only = process.argv[2]; // part of an address or of a file name, to test a few
 const wide = Number(process.argv[3]) || 120; // letters shown before and after the fact
 // These sites turn robots away or need a real browser. They are listed for a look by hand, not as a problem.
-const byHand = ['cdc.gov', 'foodsafety.gov', 'fsis.usda.gov', 'fda.gov', 'ftc.gov', 'eia.gov', 'iea.org', 'science.org', 'ifas.ufl.edu', 'leginfo.legislature.ca.gov', 'lis.virginia.gov', 'le.utah.gov', 'gesetze-im-internet.de', 'schleswig-holstein.de', 'galaxus.at'];
+const byHand = ['cdc.gov', 'foodsafety.gov', 'fsis.usda.gov', 'fda.gov', 'ftc.gov', 'eia.gov', 'iea.org', 'science.org', 'ifas.ufl.edu', 'leginfo.legislature.ca.gov', 'lis.virginia.gov', 'le.utah.gov', 'gesetze-im-internet.de', 'schleswig-holstein.de', 'galaxus.at', 'sec.cl', 'faa.gov'];
 const refuses = (u) => byHand.some((h) => new URL(u).hostname.endsWith(h));
 const named = { nbsp: ' ', amp: '&', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', bdquo: '„', ndash: '–', mdash: '—', shy: '', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß', eacute: 'é', sect: '§', euro: '€', quot: '"', lt: '<', gt: '>' };
 const decode = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&([a-zA-Z]+);/g, (m, n) => named[n] ?? m).replace(/\u00ad/g, '').replace(/\u00a0/g, ' ');

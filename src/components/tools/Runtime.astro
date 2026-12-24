@@ -1,40 +1,41 @@
 ---
-// How long a battery lasts: battery, devices, a building whose windows go dark. English and German.
+// How long a battery lasts: battery, devices, a building whose windows go dark. All languages.
 import DeviceList from '../DeviceList.astro';
 import stations from '../../../data/stations.json';
 import stationsDe from '../../../data/stations-de.json';
-import type { Lang } from '../../lib/i18n';
+import { tr, type Lang } from '../../lib/i18n';
 import { fmtNum } from '../../lib/energy';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
-const t = (en: string, de: string) => (lang === 'de' ? de : en);
-const models = (lang === 'de' ? stationsDe : stations).stations;
+const t = tr(lang);
+const both = [...stationsDe.stations, ...stations.stations].filter((s, i, a) => a.findIndex((x) => x.brand === s.brand && x.name === s.name) === i).sort((a, b) => a.wh - b.wh);
+const models = t<{ brand: string; name: string; wh: number; watts: number }[]>(stations.stations, stationsDe.stations, both);
 ---
 <div class="tool" id="rt">
   <div class="form">
-    <div class="field"><label for="bat">{t('Battery', 'Akku')}</label>
+    <div class="field"><label for="bat">{t('Battery', 'Akku', 'Batería')}</label>
       <select id="bat" autocomplete="off">
-        <optgroup label={t('By size', 'Nach Größe')}><option value="256|300">{t('Small, 256 Wh', 'Klein, 256 Wh')}</option><option value="512|600">512 Wh</option><option value="1024|1800" selected>{t('Middle, 1,024 Wh', 'Mittel, 1.024 Wh')}</option><option value="2048|2400">{t('Large, 2,048 Wh', 'Groß, 2.048 Wh')}</option></optgroup>
-        <optgroup label={t('By model', 'Nach Modell')}>{models.map((s) => <option value={`${s.wh}|${s.watts}`}>{s.brand} {s.name}, {fmtNum(s.wh, 0, lang)} Wh</option>)}</optgroup>
-        <optgroup label={t('Other', 'Sonstiges')}><option value="own">{t('Type the watt-hours', 'Wattstunden eintippen')}</option></optgroup>
+        <optgroup label={t('By size', 'Nach Größe', 'Por tamaño')}><option value="256|300">{t('Small, 256 Wh', 'Klein, 256 Wh', 'Pequeña, 256 Wh')}</option><option value="512|600">512 Wh</option><option value="1024|1800" selected>{t('Middle, 1,024 Wh', 'Mittel, 1.024 Wh', 'Mediana, 1024 Wh')}</option><option value="2048|2400">{t('Large, 2,048 Wh', 'Groß, 2.048 Wh', 'Grande, 2048 Wh')}</option></optgroup>
+        <optgroup label={t('By model', 'Nach Modell', 'Por modelo')}>{models.map((s) => <option value={`${s.wh}|${s.watts}`}>{s.brand} {s.name}, {fmtNum(s.wh, 0, lang)} Wh</option>)}</optgroup>
+        <optgroup label={t('Other', 'Sonstiges', 'Otra')}><option value="own">{t('Type the watt-hours', 'Wattstunden eintippen', 'Escribir los vatios hora')}</option></optgroup>
       </select>
-      <input id="own" type="number" min="20" max="20000" value="1500" hidden aria-label={t('Watt-hours of your battery', 'Wattstunden deines Akkus')} />
+      <input id="own" type="number" min="20" max="20000" value="1500" hidden aria-label={t('Watt-hours of your battery', 'Wattstunden deines Akkus', 'Vatios hora de tu batería')} />
     </div>
-    <DeviceList legend={t('What stays on', 'Was anbleibt')} />
+    <DeviceList legend={t('What stays on', 'Was anbleibt', 'Lo que se queda encendido')} />
   </div>
   <div class="stay">
     <p class="big" id="out" role="status"></p>
     <p class="res" id="why"></p>
     <div class="alarm" id="warn" hidden></div>
-    <svg class="bld" id="bld" role="img" aria-label={t('The battery as a building: lit windows are energy that is left', 'Der Akku als Haus: Helle Fenster sind Energie, die noch da ist')}></svg>
-    <div class="field" style="margin-top:1.4rem;max-width:30rem"><label for="clock" id="clockl">{t('Now', 'Jetzt')}</label><input id="clock" type="range" min="0" max="100" value="0" /></div>
+    <svg class="bld" id="bld" role="img" aria-label={t('The battery as a building: lit windows are energy that is left', 'Der Akku als Haus: Helle Fenster sind Energie, die noch da ist', 'La batería como un edificio: las ventanas encendidas son la energía que queda')}></svg>
+    <div class="field" style="margin-top:1.4rem;max-width:30rem"><label for="clock" id="clockl">{t('Now', 'Jetzt', 'Ahora')}</label><input id="clock" type="range" min="0" max="100" value="0" /></div>
     <p class="small soft formula" id="sum"></p>
   </div>
 </div>
 <script>
   import { USABLE, OVERHEAD, fmtHours, fmtNum } from '../../lib/energy';
-  import { pageLang } from '../../lib/i18n';
-  const l = pageLang(), t = (en: string, de: string) => (l === 'de' ? de : en), num = (n: number, d = 0) => fmtNum(n, d, l), hrs = (h: number) => fmtHours(h, l);
+  import { pageLang, tr } from '../../lib/i18n';
+  const l = pageLang(), t = tr(l), num = (n: number, d = 0) => fmtNum(n, d, l), hrs = (h: number) => fmtHours(h, l);
   const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
   const bat = $<HTMLSelectElement>('#bat'), own = $<HTMLInputElement>('#own'), clock = $<HTMLInputElement>('#clock');
   const lis = [...document.querySelectorAll<HTMLLIElement>('#rt .devs li')];
@@ -45,14 +46,14 @@ const models = (lang === 'de' ? stationsDe : stations).stations;
     const on = lis.map((li) => ({ c: li.querySelector<HTMLInputElement>('[type=checkbox]')!, w: Number(li.querySelector<HTMLInputElement>('[type=number]')!.value) || 0, n: li.querySelector('label span')!.textContent! })).filter((x) => x.c.checked);
     const load = on.reduce((s, x) => s + x.w, 0);
     const h = load ? (wh * USABLE) / (load + OVERHEAD) : 0;
-    $('#out').textContent = load ? t(`About ${hrs(h)}`, `Rund ${hrs(h)}`) : t('Tick something to keep on', 'Kreuz etwas an, das anbleiben soll');
+    $('#out').textContent = load ? t(`About ${hrs(h)}`, `Rund ${hrs(h)}`, `Alrededor de ${hrs(h)}`) : t('Tick something to keep on', 'Kreuz etwas an, das anbleiben soll', 'Marca algo que se quede encendido');
     const big = [...on].sort((a, b) => b.w - a.w)[0];
-    $('#why').textContent = load ? (on.length > 1 ? t(`${big.n} takes ${Math.round((big.w / load) * 100)}% of it. Without it the rest would run for ${hrs((wh * USABLE) / (load - big.w + OVERHEAD))}.`, `${Math.round((big.w / load) * 100)} % davon nimmt: ${big.n}. Ohne dieses Gerät läuft der Rest ${hrs((wh * USABLE) / (load - big.w + OVERHEAD))}.`) : t(`On ${num(wh)} watt-hours.`, `Mit ${num(wh)} Wattstunden.`)) : '';
+    $('#why').textContent = load ? (on.length > 1 ? t(`${big.n} takes ${Math.round((big.w / load) * 100)}% of it. Without it the rest would run for ${hrs((wh * USABLE) / (load - big.w + OVERHEAD))}.`, `${Math.round((big.w / load) * 100)} % davon nimmt: ${big.n}. Ohne dieses Gerät läuft der Rest ${hrs((wh * USABLE) / (load - big.w + OVERHEAD))}.`, `El ${Math.round((big.w / load) * 100)}\u00a0% se lo lleva esto: ${big.n}. Sin ese aparato, el resto aguantaría ${hrs((wh * USABLE) / (load - big.w + OVERHEAD))}.`) : t(`On ${num(wh)} watt-hours.`, `Mit ${num(wh)} Wattstunden.`, `Con ${num(wh)} vatios hora.`)) : '';
     const peak = on.reduce((s, x) => s + x.w, 0) + Math.max(0, ...on.map((x) => Math.max(0, Number(x.c.dataset.peak) - x.w)));
     const warn = $<HTMLElement>('#warn');
     warn.hidden = !(max && peak > max);
-    if (!warn.hidden) warn.textContent = t(`Check the outlet power. Together these can ask for about ${num(Math.round(peak / 50) * 50)} W for a moment, and this station is rated for ${num(max)} W. It may switch off when the largest one starts.`, `Achte auf die Leistung. Zusammen können diese Geräte kurz etwa ${num(Math.round(peak / 50) * 50)} W ziehen, die Station ist für ${num(max)} W gebaut. Sie schaltet vielleicht ab, wenn das größte Gerät anläuft.`);
-    $('#sum').textContent = load ? `${num(wh)} Wh × ${num(0.85, 2)} ÷ (${num(load)} W + 10 W) = ${num(h, h < 48 ? 1 : 0)} ${t('hours', 'Stunden')}` : '';
+    if (!warn.hidden) warn.textContent = t(`Check the outlet power. Together these can ask for about ${num(Math.round(peak / 50) * 50)} W for a moment, and this station is rated for ${num(max)} W. It may switch off when the largest one starts.`, `Achte auf die Leistung. Zusammen können diese Geräte kurz etwa ${num(Math.round(peak / 50) * 50)} W ziehen, die Station ist für ${num(max)} W gebaut. Sie schaltet vielleicht ab, wenn das größte Gerät anläuft.`, `Ojo con la potencia. Juntos, estos aparatos pueden pedir unos ${num(Math.round(peak / 50) * 50)} W por un momento, y esta batería está hecha para ${num(max)} W. Puede apagarse cuando arranque el más grande.`);
+    $('#sum').textContent = load ? `${num(wh)} Wh × ${num(0.85, 2)} ÷ (${num(load)} W + 10 W) = ${num(h, h < 48 ? 1 : 0)} ${t('hours', 'Stunden', 'horas')}` : '';
     // the building
     const n = Math.min(2000, Math.max(1, Math.round(wh / 10))), cols = n > 260 ? 20 : 12, P = n > 260 ? 13 : 22, S = P - (n > 260 ? 3 : 5);
     const rows = Math.ceil(n / cols), lost = Math.round(n * (1 - USABLE)), at = (Number(clock.value) / 100) * h, used = h ? Math.round((n - lost) * (at / h)) : 0;
@@ -64,7 +65,7 @@ const models = (lang === 'de' ? stationsDe : stations).stations;
     const W = cols * P + 16, H = rows * P + 36, svg = $<SVGSVGElement>('#bld');
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', String(W)); svg.setAttribute('height', String(H));
     svg.innerHTML = `<path d="M2 ${H - 2}V18H${W - 2}V${H - 2}" class="case"/><path d="M${W * 0.62} 18v-12h${W * 0.16}v12" class="case"/><path d="M0 ${H - 1}H${W}" class="case"/><path class="lost" d="${los}"/><path class="gone" d="${gone}"/><path class="lit" d="${lit}"/>`;
-    $('#clockl').textContent = !load ? t('Now', 'Jetzt') : at < 0.05 ? t(`Now: ${num(n - lost)} windows lit. The ${lost} dim ones are lost on the way to the outlet.`, `Jetzt: ${num(n - lost)} Fenster hell. Die ${lost} matten gehen auf dem Weg zur Steckdose verloren.`) : t(`After ${hrs(at)}: ${num(n - lost - used)} of ${num(n - lost)} windows still lit`, `Nach ${hrs(at)}: ${num(n - lost - used)} von ${num(n - lost)} Fenstern noch hell`);
+    $('#clockl').textContent = !load ? t('Now', 'Jetzt', 'Ahora') : at < 0.05 ? t(`Now: ${num(n - lost)} windows lit. The ${lost} dim ones are lost on the way to the outlet.`, `Jetzt: ${num(n - lost)} Fenster hell. Die ${lost} matten gehen auf dem Weg zur Steckdose verloren.`, `Ahora: ${num(n - lost)} ventanas encendidas. Las ${lost} tenues se pierden de camino al enchufe.`) : t(`After ${hrs(at)}: ${num(n - lost - used)} of ${num(n - lost)} windows still lit`, `Nach ${hrs(at)}: ${num(n - lost - used)} von ${num(n - lost)} Fenstern noch hell`, `Después de ${hrs(at)}: quedan ${num(n - lost - used)} de ${num(n - lost)} ventanas encendidas`);
   }
   document.querySelector('#rt')!.addEventListener('input', calc);
   calc();

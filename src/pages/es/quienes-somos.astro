@@ -1,0 +1,26 @@
+---
+import Text from '../../layouts/Text.astro';
+import { site } from '../../lib/site';
+import { anyLive } from '../../lib/partners';
+---
+<Text title="Quiénes somos" description="See Energy explica la energía solar de balcón y las baterías para apagones a quien no tiene tejado. Normas leídas en la fuente y todo a la misma escala." lead="La energía no se ve, y por eso es tan fácil venderla mal. Nosotros la dibujamos. Un cuadrado son 10 vatios hora, en todas las páginas. Quien ha visto una nevera al lado de un móvil en esos cuadrados ya no se deja engañar tan fácil por un anuncio.">
+  <h2>Para quién es</h2>
+  <p>Para quien vive en un piso o en una casa pequeña y siempre se quedó fuera de lo solar. Para quien quiere saber lo que da de verdad un panel en la barandilla antes de comprarlo. Y para quien tiene que mantener algo en marcha cuando se va la luz: una nevera, un router, un acuario, un ventilador.</p>
+  <h2>Cómo trabajamos</h2>
+  <ul>
+    <li>Las normas salen de la ley o de una página oficial, con enlace y fecha. Si nos apoyamos en lo que cuenta otro, lo decimos.</li>
+    <li>Los números salen de una fuente con nombre o de una cuenta que enseñamos. <a href="/es/como-calculamos/">Todas las fórmulas están en una página</a>.</li>
+    <li>Los datos de los aparatos son de fabricantes y tiendas. No los hemos probado. Cuando probemos algo, verás las medidas.</li>
+    <li>Cada página acaba con lo que no hemos comprobado.</li>
+  </ul>
+  <h2>Un español para todos</h2>
+  <p>Escribimos para España y para América Latina a la vez. Decimos nevera y pensamos también en la heladera y el refrigerador. Los decimales van con coma. Cuando algo cambia de un país a otro, como los voltios o las leyes, lo decimos en su sitio.</p>
+  <h2>Quién está detrás</h2>
+  <p>See Energy es un proyecto pequeño e independiente que empezó en diciembre de 2026. No es de ningún fabricante, tienda, eléctrica ni instalador. No somos electricistas, abogados ni médicos, y donde una pregunta necesita a uno de ellos, lo ponemos. Una inteligencia artificial ayuda con la investigación, las cuentas, los textos y el código. En <a href="/">inglés</a> el sitio es más grande, y hay una parte en <a href="/de/">alemán</a>.</p>
+  <h2>De qué vivimos</h2>
+  {anyLive('es')
+    ? <p>Algunos enlaces a tiendas nos dan una comisión si compras allí. Están marcados como publicidad y no cambian ni un orden, ni un número, ni una opinión. Más en <a href="/es/publicidad/">Publicidad y enlaces</a>.</p>
+    : <p>Hoy, de nada. Más adelante, algunos enlaces a tiendas nos darán una comisión si compras allí. Irán marcados como publicidad y no cambiarán ni un orden, ni un número, ni una opinión. Más en <a href="/es/publicidad/">Publicidad y enlaces</a>.</p>}
+  <h2 id="contacto">Escríbenos</h2>
+  <p>Un número mal, una norma que ha cambiado, una ciudad que falta o un aparato que has medido: <a href={`mailto:${site.email}`}>{site.email}</a>. Si tus cables son seguros o si tu contrato permite un panel no te lo podemos decir. Para eso están los electricistas, las asociaciones de consumidores y los abogados.</p>
+</Text>

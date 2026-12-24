@@ -1,15 +1,11 @@
 ---
 import Mark from './Mark.astro';
-import { site } from '../lib/site';
-import { langOf, twinOf } from '../lib/i18n';
+import { site, sectionsOf } from '../lib/site';
+import { baseOf, langOf, switchOf, tr } from '../lib/i18n';
 import { anyLive } from '../lib/partners';
 import { pagesOf } from '../lib/pages';
-const here = Astro.url.pathname, lang = langOf(here), de = lang === 'de', base = de ? '/de' : '';
-const cols = de ? [
-  { h: 'Balkonkraftwerk', id: 'balkonkraftwerk' },
-  { h: 'Notstrom', id: 'notstrom' },
-  { h: 'Rechner', id: 'rechner' },
-] : [
+const here = Astro.url.pathname, lang = langOf(here), t = tr(lang), base = baseOf(lang), many = lang === 'en';
+const cols = !many ? sectionsOf(lang).map((s) => ({ h: s.name, id: s.id })) : [
   { h: 'Plug-in solar', id: 'plug-in-solar' },
   { h: 'Backup power', id: 'backup-power' },
   { h: 'Lights out', id: 'lights-out' },
@@ -18,8 +14,14 @@ const cols = de ? [
   { h: 'Sunroom', id: 'sunroom' },
   { h: 'Tools', id: 'tools' },
 ];
-const data = await Promise.all(cols.map(async (c) => ({ ...c, pages: (await pagesOf(c.id, lang)).slice(0, de ? 10 : 7), total: (await pagesOf(c.id, lang)).length })));
-const about = de ? [['/de/ueber-uns/', 'Über uns'], ['/de/so-rechnen-wir/', 'So rechnen wir'], ['/de/werbung/', 'Werbung und Links'], ['/de/datenschutz/', 'Datenschutz'], ['/de/impressum/', 'Impressum'], [twinOf(here, lang) ?? '/', 'English version']] : [['/about/', 'About'], ['/how-we-calculate/', 'How we calculate'], ['/editorial-policy/', 'Editorial policy'], ['/partners/', 'For partners'], ['/disclosure/', 'Affiliate disclosure'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms'], ['/contact/', 'Contact'], ['/all-pages/', 'All pages'], [twinOf(here, lang) ?? '/de/', 'Auf Deutsch']];
+const data = await Promise.all(cols.map(async (c) => ({ ...c, pages: (await pagesOf(c.id, lang)).slice(0, many ? 7 : 10), total: (await pagesOf(c.id, lang)).length })));
+const about = t([
+  ['/about/', 'About'], ['/how-we-calculate/', 'How we calculate'], ['/editorial-policy/', 'Editorial policy'], ['/partners/', 'For partners'], ['/disclosure/', 'Affiliate disclosure'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms'], ['/contact/', 'Contact'], ['/all-pages/', 'All pages'],
+], [
+  ['/de/ueber-uns/', 'Über uns'], ['/de/so-rechnen-wir/', 'So rechnen wir'], ['/de/werbung/', 'Werbung und Links'], ['/de/datenschutz/', 'Datenschutz'], ['/de/impressum/', 'Impressum'],
+], [
+  ['/es/quienes-somos/', 'Quiénes somos'], ['/es/como-calculamos/', 'Cómo calculamos'], ['/es/publicidad/', 'Publicidad y enlaces'], ['/es/privacidad/', 'Privacidad'], ['/es/aviso-legal/', 'Aviso legal'],
+]);
 ---
 <footer class="night" style="--bg:#0a1f27">
   <div class="wrap foot">
@@ -30,16 +32,23 @@ const about = de ? [['/de/ueber-uns/', 'Über uns'], ['/de/so-rechnen-wir/', 'So
           <h2><a href={`${base}/${c.id}/`}>{c.h}</a></h2>
           <ul>
             {c.pages.map((p) => <li><a href={p.href}>{p.name}</a></li>)}
-            {c.total > c.pages.length && <li><a href={`${base}/${c.id}/`}><u>{de ? `Alle ${c.total} Seiten` : `All ${c.total} pages`}</u></a></li>}
+            {c.total > c.pages.length && <li><a href={`${base}/${c.id}/`}><u>{t(`All ${c.total} pages`, `Alle ${c.total} Seiten`, `Las ${c.total} páginas`)}</u></a></li>}
           </ul>
         </nav>
       ))}
-      <nav aria-label={de ? 'Über die Seite' : 'About the site'}>
-        <h2>{de ? 'Die Seite' : 'The site'}</h2>
-        <ul>{about.map(([href, name]) => <li><a href={href}>{name}</a></li>)}</ul>
+      <nav aria-label={t('About the site', 'Über die Seite', 'Sobre el sitio')}>
+        <h2>{t('The site', 'Die Seite', 'El sitio')}</h2>
+        <ul>{about.map(([href, name]) => <li><a href={href}>{name}</a></li>)}{switchOf(here).map((l) => <li><a href={l.href} hreflang={l.id} lang={l.id}>{l.name}</a></li>)}</ul>
       </nav>
     </div>
-    {de ? (
+    {lang === 'es' ? (
+      <p class="fine">
+        {anyLive('es')
+          ? <>Algunos enlaces a tiendas son publicidad: si compras allí, puede que recibamos una comisión, sin que a ti te cueste más. Siempre están marcados. </>
+          : <>Hoy los enlaces a fabricantes son enlaces normales. Si algún día ganamos dinero con uno, lo dirá justo al lado. </>}
+        Más en <a href="/es/publicidad/">Publicidad y enlaces</a>. Información general, no es asesoramiento eléctrico, legal ni médico. © 2026 {site.name}.
+      </p>
+    ) : lang === 'de' ? (
       <p class="fine">
         {anyLive('de')
           ? <>Einige Links zu Shops sind Anzeigen: Kaufst du dort, bekommen wir vielleicht eine Provision, für dich ohne Aufpreis. Sie sind immer markiert. </>

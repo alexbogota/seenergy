@@ -1,13 +1,19 @@
 ---
-// What a device costs to run: device, hours, country (and American state). English and German.
+// What a device costs to run: device, hours, country (and American state). All languages.
 import { allCountries, tariff, prices } from '../../lib/pv';
-import type { Lang } from '../../lib/i18n';
+import { smallOf, tr, type Lang } from '../../lib/i18n';
+import { starts } from '../../lib/citypick';
 interface Props { lang?: Lang; states: { k: string; v: number; n: string }[] }
 const { lang = 'en', states } = Astro.props;
-const t = (en: string, de: string) => (lang === 'de' ? de : en);
+const t = tr(lang);
 // Average watts while the thing is in use, and hours in an ordinary day. Typical values, same as data/devices.json.
 type Thing = [string, number, number];
-const things: [string, Thing[]][] = lang === 'de' ? [
+const things: [string, Thing[]][] = lang === 'es' ? [
+  ['Siempre encendido', [['Nevera, 200 kWh al año', 23, 24], ['Arcón congelador, 175 kWh al año', 20, 24], ['Router wifi', 10, 24], ['Acuario: calentador, bomba, filtro', 65, 24], ['NAS con dos discos', 15, 24], ['Algo en reposo', 2, 24]]],
+  ['Calor y frío', [['Calefactor eléctrico', 2000, 4], ['Aire acondicionado portátil', 900, 6], ['Ventilador', 40, 8], ['Manta eléctrica', 60, 6], ['Hervidor, cuatro veces al día', 2000, 0.25]]],
+  ['Salón y escritorio', [['Televisor', 90, 4], ['Consola y televisor', 200, 2], ['Portátil', 30, 8], ['Monitor', 25, 8], ['Bombilla LED', 9, 5], ['Impresora 3D, PLA', 95, 8]]],
+  ['Dormitorio y jardín', [['CPAP con humidificador', 56, 8], ['Incubadora de huevos', 12, 24], ['Guirnalda de luces', 10, 5]]],
+] : lang === 'de' ? [
   ['Läuft immer', [['Kühlschrank, 200 kWh im Jahr', 23, 24], ['Gefriertruhe, 175 kWh im Jahr', 20, 24], ['WLAN-Router', 10, 24], ['Aquarium: Heizer, Pumpe, Filter', 65, 24], ['NAS mit zwei Platten', 15, 24], ['Etwas im Standby', 2, 24]]],
   ['Wärme und Kälte', [['Heizlüfter', 2000, 4], ['Mobiles Klimagerät', 900, 6], ['Ventilator', 40, 8], ['Heizdecke', 60, 6], ['Wasserkocher, viermal am Tag', 2000, 0.25]]],
   ['Wohnzimmer und Schreibtisch', [['Fernseher', 90, 4], ['Spielkonsole und Fernseher', 200, 2], ['Laptop', 30, 8], ['Monitor', 25, 8], ['LED-Lampe', 9, 5], ['3D-Drucker, PLA', 95, 8]]],
@@ -18,20 +24,21 @@ const things: [string, Thing[]][] = lang === 'de' ? [
   ['Living room and desk', [['TV', 90, 4], ['Game console and TV', 200, 2], ['Laptop', 30, 8], ['Monitor', 25, 8], ['LED lamp', 9, 5], ['3D printer, PLA', 95, 8]]],
   ['Bedroom and yard', [['CPAP, humidifier on', 56, 8], ['Egg incubator', 12, 24], ['String lights', 10, 5]]],
 ];
-const start = t('Space heater', 'Heizlüfter');
-const near = t('US,GB,IE', 'DE,AT').split(',');
-const lands = allCountries.map((c) => ({ ...c, n: c[lang], p: tariff(c.id) })).filter((c) => c.p);
-const top = near.map((i) => lands.find((c) => c.id === i)!), rest = lands.filter((c) => !near.includes(c.id)).sort((a, b) => a.n.localeCompare(b.n, lang));
-const data = Object.fromEntries(lands.map((c) => [c.id, [c.cur, c.small, c.p!.v, c.p![lang]]]));
+const start = t('Space heater', 'Heizlüfter', 'Calefactor eléctrico');
+// Spanish: every Spanish-speaking country is on the list, with an empty price where there is no official one.
+const near = t(['US', 'GB', 'IE'], ['DE', 'AT'], starts.es.filter((x) => x !== 'US'));
+const lands = allCountries.map((c) => ({ ...c, n: c[lang], p: tariff(c.id) })).filter((c) => c.p || near.includes(c.id));
+const top = near.map((i) => lands.find((c) => c.id === i)!).sort((a, b) => (lang !== 'es' ? 0 : a.id === 'ES' ? -1 : b.id === 'ES' ? 1 : a.n.localeCompare(b.n, 'es'))), rest = lands.filter((c) => !near.includes(c.id)).sort((a, b) => a.n.localeCompare(b.n, lang));
+const data = Object.fromEntries(lands.map((c) => [c.id, [c.cur, smallOf(c.small, lang), c.p?.v ?? 0, c.p?.[lang] ?? '']]));
 ---
 <div class="tool" id="rc">
   <div class="form">
-    <div class="field"><label for="thing">{t('What is it?', 'Was ist es?')}</label><select id="thing" autocomplete="off">{things.map(([g, l]) => <optgroup label={g}>{l.map(([n, w, h]) => <option value={`${w}|${h}`} selected={n === start}>{n}</option>)}</optgroup>)}<optgroup label={t('Other', 'Sonstiges')}><option value="own">{t('Something else', 'Etwas anderes')}</option></optgroup></select></div>
-    <div class="field"><label for="w">{t('Watts while it is on, on average', 'Watt, solange es läuft, im Mittel')}</label><input id="w" type="number" min="0.1" max="20000" step="any" value={t('1500', '2000')} style="width:8rem" autocomplete="off" /></div>
-    <div class="field"><label for="h">{t('Hours a day', 'Stunden am Tag')}: <output id="hl"></output></label><input id="h" type="range" min="0.25" max="24" step="0.25" value="4" autocomplete="off" /></div>
-    <div class="field"><label for="land">{t('Country', 'Land')}</label><select id="land" autocomplete="off">{top.map((c) => <option value={c.id}>{c.n}</option>)}<option disabled>──────</option>{rest.map((c) => <option value={c.id}>{c.n}</option>)}<option disabled>──────</option><option value="own">{t('Another country', 'Ein anderes Land')}</option></select></div>
-    <div class="field" id="stf" hidden={lang === 'de'}><label for="st">{t('State', 'Bundesstaat')}</label><select id="st" autocomplete="off"><option value={prices.US}>{t('U.S. average', 'Durchschnitt der USA')}</option>{states.map((s) => <option value={s.v}>{s.n}</option>)}</select></div>
-    <div class="field"><label for="rate">{t('Price for one kWh', 'Preis für eine kWh')}</label><div style="display:flex;gap:.6rem;align-items:center"><input id="rate" type="number" min="0" step="any" style="width:7.5rem" autocomplete="off" /><span id="unit"></span></div><p class="hint" id="rn" style="margin:0"></p></div>
+    <div class="field"><label for="thing">{t('What is it?', 'Was ist es?', '¿Qué aparato es?')}</label><select id="thing" autocomplete="off">{things.map(([g, l]) => <optgroup label={g}>{l.map(([n, w, h]) => <option value={`${w}|${h}`} selected={n === start}>{n}</option>)}</optgroup>)}<optgroup label={t('Other', 'Sonstiges', 'Otros')}><option value="own">{t('Something else', 'Etwas anderes', 'Otra cosa')}</option></optgroup></select></div>
+    <div class="field"><label for="w">{t('Watts while it is on, on average', 'Watt, solange es läuft, im Mittel', 'Vatios de media mientras funciona')}</label><input id="w" type="number" min="0.1" max="20000" step="any" value={t('1500', '2000', '2000')} style="width:8rem" autocomplete="off" /></div>
+    <div class="field"><label for="h">{t('Hours a day', 'Stunden am Tag', 'Horas al día')}: <output id="hl"></output></label><input id="h" type="range" min="0.25" max="24" step="0.25" value="4" autocomplete="off" /></div>
+    <div class="field"><label for="land">{t('Country', 'Land', 'País')}</label><select id="land" autocomplete="off">{top.map((c) => <option value={c.id}>{c.n}</option>)}<option disabled>──────</option>{rest.map((c) => <option value={c.id}>{c.n}</option>)}<option disabled>──────</option><option value="own">{t('Another country', 'Ein anderes Land', 'Otro país')}</option></select></div>
+    <div class="field" id="stf" hidden={lang !== 'en'}><label for="st">{t('State', 'Bundesstaat', 'Estado')}</label><select id="st" autocomplete="off"><option value={prices.US}>{t('U.S. average', 'Durchschnitt der USA', 'Media de Estados Unidos')}</option>{states.map((s) => <option value={s.v}>{s.n}</option>)}</select></div>
+    <div class="field"><label for="rate">{t('Price for one kWh', 'Preis für eine kWh', 'Precio de un kWh')}</label><div style="display:flex;gap:.6rem;align-items:center"><input id="rate" type="number" min="0" step="any" style="width:7.5rem" autocomplete="off" /><span id="unit"></span></div><p class="hint" id="rn" style="margin:0"></p></div>
   </div>
   <div class="stay">
     <p class="big" id="out" role="status"></p>
@@ -43,12 +50,13 @@ const data = Object.fromEntries(lands.map((c) => [c.id, [c.cur, c.small, c.p!.v,
 <script type="application/json" id="rcd" set:html={JSON.stringify({ lands: data, month: prices.month })} />
 <script>
   import { squares, fmtNum } from '../../lib/energy';
-  import { pageLang, money, coinName } from '../../lib/i18n';
-  const l = pageLang(), t = (en: string, de: string) => (l === 'de' ? de : en), num = (n: number, d = 0) => fmtNum(n, d, l);
+  import { pageLang, money, coinName, tr } from '../../lib/i18n';
+  import { starts } from '../../lib/citypick';
+  const l = pageLang(), t = tr(l), num = (n: number, d = 0) => fmtNum(n, d, l);
   const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
   const D = JSON.parse($('#rcd').textContent!) as { lands: Record<string, [string, string, number, string]>; month: string };
   const thing = $<HTMLSelectElement>('#thing'), w = $<HTMLInputElement>('#w'), h = $<HTMLInputElement>('#h'), land = $<HTMLSelectElement>('#land'), st = $<HTMLSelectElement>('#st'), rate = $<HTMLInputElement>('#rate');
-  const hrs = (x: number) => (x < 1 ? t(`${Math.round(x * 60)} minutes`, `${Math.round(x * 60)} Minuten`) : x === 24 ? t('day and night', 'Tag und Nacht') : t(`${num(x, 2)} ${x === 1 ? 'hour' : 'hours'}`, `${num(x, 2)} ${x === 1 ? 'Stunde' : 'Stunden'}`));
+  const hrs = (x: number) => (x < 1 ? t(`${Math.round(x * 60)} minutes`, `${Math.round(x * 60)} Minuten`, `${Math.round(x * 60)} minutos`) : x === 24 ? t('day and night', 'Tag und Nacht', 'día y noche') : t(`${num(x, 2)} ${x === 1 ? 'hour' : 'hours'}`, `${num(x, 2)} ${x === 1 ? 'Stunde' : 'Stunden'}`, `${num(x, 2)} ${x === 1 ? 'hora' : 'horas'}`));
   let own = false, cur = '$', small = '¢';
   const coin = () => coinName(small, l);
   /** Small amounts in the small coin, middle ones with two decimals, large ones round. */
@@ -59,26 +67,27 @@ const data = Object.fromEntries(lands.map((c) => [c.id, [c.cur, c.small, c.p!.v,
   function setLand() {
     const c = D.lands[land.value];
     ($('#stf') as HTMLElement).hidden = land.value !== 'US';
-    if (c) { [cur, small] = c; const v = land.value === 'US' ? Number(st.value) : c[2] * (small ? 100 : 1); if (!own) rate.value = String(Math.round(v * 100) / 100); } else { cur = ''; small = ''; if (!own) rate.value = ''; }
+    if (c) { [cur, small] = c; const v = land.value === 'US' ? Number(st.value) : c[2] * (small ? 100 : 1); if (!own) rate.value = v ? String(Math.round(v * 100) / 100) : ''; } else { cur = ''; small = ''; if (!own) rate.value = ''; }
     $('#unit').textContent = small ? coin() : cur;
   }
   function calc() {
     const W = Math.max(0, Number(w.value) || 0), H = Number(h.value), r = Math.max(0, Number(rate.value) || 0), div = small ? 100 : 1;
     const day = W * H, kwh = (day * 365) / 1000, year = (kwh * r) / div, hour = (W * r) / 1000 / div;
     $('#hl').textContent = hrs(H);
-    $('#out').textContent = r ? t(`About ${cash(year / 12)} a month`, `Rund ${cash(year / 12)} im Monat`) : t(`${num(kwh / 12, kwh < 120 ? 1 : 0)} kWh a month`, `${num(kwh / 12, kwh < 120 ? 1 : 0)} kWh im Monat`);
-    const k = num(kwh, kwh < 10 ? 1 : 0), tiny = small && hour * 100 < 0.1;
-    $('#why').textContent = r ? t(`${cash(year)} a year for ${k} kWh. One hour of it costs ${tiny ? `less than a tenth of a ${small === '¢' ? 'cent' : small === 'p' ? 'penny' : small}` : cash(hour)}.`, `${cash(year)} im Jahr für ${k} kWh. Eine Stunde kostet ${tiny ? `weniger als ein zehntel ${small === 'cent' ? 'Cent' : small}` : cash(hour)}.`) : t(`${k} kWh a year. Type in your price to see the cost.`, `${k} kWh im Jahr. Trag deinen Preis ein, dann siehst du die Kosten.`);
+    $('#out').textContent = r ? t(`About ${cash(year / 12)} a month`, `Rund ${cash(year / 12)} im Monat`, `Unos ${cash(year / 12)} al mes`) : t(`${num(kwh / 12, kwh < 120 ? 1 : 0)} kWh a month`, `${num(kwh / 12, kwh < 120 ? 1 : 0)} kWh im Monat`, `${num(kwh / 12, kwh < 120 ? 1 : 0)} kWh al mes`);
+    const k = num(kwh, kwh < 10 ? 1 : 0), tiny = small ? hour * 100 < 0.1 : hour < 0.005, cent = money(0.01, cur, l, 2);
+    $('#why').textContent = r ? t(`${cash(year)} a year for ${k} kWh. One hour of it costs ${tiny ? (small ? `less than a tenth of a ${small === '¢' ? 'cent' : small === 'p' ? 'penny' : small}` : `less than ${cent}`) : cash(hour)}.`, `${cash(year)} im Jahr für ${k} kWh. Eine Stunde kostet ${tiny ? (small ? `weniger als ein zehntel ${small === 'cent' ? 'Cent' : small}` : `weniger als ${cent}`) : cash(hour)}.`, `${cash(year)} al año por ${k} kWh. Una hora cuesta ${tiny ? (small ? `menos de una décima de ${small === '¢' ? 'centavo' : small}` : `menos de ${cent}`) : cash(hour)}.`) : t(`${k} kWh a year. Type in your price to see the cost.`, `${k} kWh im Jahr. Trag deinen Preis ein, dann siehst du die Kosten.`, `${k} kWh al año. Escribe tu precio y verás lo que cuesta.`);
     const n = day / 10, cap = 2400, big = n > 400, size = big ? 7 : 12, gap = big ? 1.5 : 2, cols = big ? 40 : 20;
-    const s = squares(Math.min(n, cap), cols, size, gap), width = cols * (size + gap), q = n < 10 ? num(n, 1) : num(Math.round(n)), fridge = l === 'de' ? 55 : 120;
-    $('#day').innerHTML = `<svg viewBox="-1 -1 ${width} ${s.height + 2}" width="${width}" style="max-width:100%;height:auto" role="img" aria-label="${t(`One day: ${q} squares of 10 watt-hours`, `Ein Tag: ${q} Quadrate zu 10 Wattstunden`)}"><path class="use" d="${s.d}"/></svg><p class="small soft" style="margin:.7rem 0 0">${t(`One day: ${q} squares of 10 Wh${n > cap ? `, of which ${num(cap)} fit here` : ''}.`, `Ein Tag: ${q} Quadrate zu 10 Wh${n > cap ? `, davon passen ${num(cap)} hierher` : ''}.`)} ${n >= fridge * 1.05 ? t(`As much as ${num(n / fridge, 1)} American refrigerators.`, `So viel wie ${num(n / fridge, 1)} Kühlschränke.`) : n > fridge * 0.95 ? t('That is an ordinary American refrigerator.', 'Das ist ein gewöhnlicher Kühlschrank.') : t('An American refrigerator uses 120.', 'Ein Kühlschrank mit 200 kWh im Jahr braucht 55.')}</p>`;
-    $('#sum').textContent = `${num(W, 1)} W × ${num(H, 2)} h × 365 ÷ ${num(1000)} = ${num(kwh, 1)} kWh${r ? ` × ${num(r, 2)} ${small ? coin() : cur} = ${money(year, cur, l, 2)}` : ''}`;
+    const s = squares(Math.min(n, cap), cols, size, gap), width = cols * (size + gap), q = n < 10 ? num(n, 1) : num(Math.round(n)), fridge = l === 'en' ? 120 : 55;
+    $('#day').innerHTML = `<svg viewBox="-1 -1 ${width} ${s.height + 2}" width="${width}" style="max-width:100%;height:auto" role="img" aria-label="${t(`One day: ${q} squares of 10 watt-hours`, `Ein Tag: ${q} Quadrate zu 10 Wattstunden`, `Un día: ${q} cuadrados de 10 vatios hora`)}"><path class="use" d="${s.d}"/></svg><p class="small soft" style="margin:.7rem 0 0">${t(`One day: ${q} squares of 10 Wh${n > cap ? `, of which ${num(cap)} fit here` : ''}.`, `Ein Tag: ${q} Quadrate zu 10 Wh${n > cap ? `, davon passen ${num(cap)} hierher` : ''}.`, `Un día: ${q} cuadrados de 10 Wh${n > cap ? `, de los que aquí caben ${num(cap)}` : ''}.`)} ${n >= fridge * 1.05 ? t(`As much as ${num(n / fridge, 1)} American refrigerators.`, `So viel wie ${num(n / fridge, 1)} Kühlschränke.`, `Tanto como ${num(n / fridge, 1)} neveras.`) : n > fridge * 0.95 ? t('That is an ordinary American refrigerator.', 'Das ist ein gewöhnlicher Kühlschrank.', 'Eso es una nevera normal.') : t('An American refrigerator uses 120.', 'Ein Kühlschrank mit 200 kWh im Jahr braucht 55.', 'Una nevera de 200 kWh al año necesita 55.')}</p>`;
+    $('#sum').textContent = `${num(W, 1)} W × ${num(H, 2)} h × 365 ÷ ${num(1000)} = ${num(kwh, 1)} kWh${r ? ` × ${fmtNum(r, 2, l, !small)} ${small ? coin() : cur} = ${year < 1000 ? money(year, cur, l, 2) : money(Math.round(year), cur, l)}` : ''}`;
     const note = D.lands[land.value]?.[3];
-    $('#rn').textContent = own ? t('Your own price.', 'Dein eigener Preis.') : land.value === 'US' ? t(`Average for homes, ${D.month} (EIA). Your bill knows better.`, 'Durchschnitt für Haushalte (EIA). Deine Rechnung weiß es besser.') : note ? t(`${note[0].toUpperCase()}${note.slice(1)}. Your bill knows better.`, `${note}. Deine Rechnung weiß es besser.`) : t('Type in the price from your bill.', 'Trag den Preis von deiner Rechnung ein.');
+    $('#rn').textContent = own ? t('Your own price.', 'Dein eigener Preis.', 'Tu propio precio.') : land.value === 'US' ? t(`Average for homes, ${D.month} (EIA). Your bill knows better.`, 'Durchschnitt für Haushalte (EIA). Deine Rechnung weiß es besser.', 'Media de los hogares (EIA). Tu factura lo sabe mejor.') : note ? t(`${note[0].toUpperCase()}${note.slice(1)}. Your bill knows better.`, `${note}. Deine Rechnung weiß es besser.`, `${note[0].toUpperCase()}${note.slice(1)}. Tu factura lo sabe mejor.`) : t('Type in the price from your bill.', 'Trag den Preis von deiner Rechnung ein.', 'Escribe el precio de tu factura.');
   }
   // Start with the country the time zone points to, if it is one of ours. Nothing is sent.
-  const zone: Record<string, string> = { London: 'GB', Dublin: 'IE', Berlin: 'DE', Vienna: 'AT', Paris: 'FR', Madrid: 'ES', Rome: 'IT', Amsterdam: 'NL', Brussels: 'BE', Lisbon: 'PT', Warsaw: 'PL', Prague: 'CZ', Budapest: 'HU', Bucharest: 'RO', Sofia: 'BG', Athens: 'GR', Stockholm: 'SE', Oslo: 'NO', Copenhagen: 'DK', Helsinki: 'FI', Riga: 'LV', Vilnius: 'LT', Tallinn: 'EE', Istanbul: 'TR', Luxembourg: 'LU', Bratislava: 'SK', Ljubljana: 'SI', Zagreb: 'HR', Belgrade: 'RS' };
-  try { const z = zone[Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop()!]; if (z && D.lands[z] && (l === 'en' || z === 'AT')) land.value = z; } catch { /* the first country stays */ }
+  const zone: Record<string, string> = { London: 'GB', Dublin: 'IE', Berlin: 'DE', Vienna: 'AT', Paris: 'FR', Madrid: 'ES', Rome: 'IT', Amsterdam: 'NL', Brussels: 'BE', Lisbon: 'PT', Warsaw: 'PL', Prague: 'CZ', Budapest: 'HU', Bucharest: 'RO', Sofia: 'BG', Athens: 'GR', Stockholm: 'SE', Oslo: 'NO', Copenhagen: 'DK', Helsinki: 'FI', Riga: 'LV', Vilnius: 'LT', Tallinn: 'EE', Istanbul: 'TR', Luxembourg: 'LU', Bratislava: 'SK', Ljubljana: 'SI', Zagreb: 'HR', Belgrade: 'RS',
+    Canary: 'ES', Ceuta: 'ES', Mexico_City: 'MX', Cancun: 'MX', Merida: 'MX', Monterrey: 'MX', Matamoros: 'MX', Chihuahua: 'MX', Ciudad_Juarez: 'MX', Mazatlan: 'MX', Hermosillo: 'MX', Tijuana: 'MX', Guatemala: 'GT', El_Salvador: 'SV', Tegucigalpa: 'HN', Managua: 'NI', Costa_Rica: 'CR', Panama: 'PA', Havana: 'CU', Santo_Domingo: 'DO', Puerto_Rico: 'PR', Bogota: 'CO', Caracas: 'VE', Guayaquil: 'EC', Lima: 'PE', La_Paz: 'BO', Asuncion: 'PY', Montevideo: 'UY', Buenos_Aires: 'AR', Santiago: 'CL', Punta_Arenas: 'CL', New_York: 'US', Chicago: 'US', Denver: 'US', Phoenix: 'US', Los_Angeles: 'US' };
+  try { const here = Intl.DateTimeFormat().resolvedOptions().timeZone, z = here.startsWith('America/Argentina/') ? 'AR' : zone[here.split('/').pop()!]; if (z && D.lands[z] && (l === 'en' || starts[l].includes(z))) land.value = z; } catch { /* the first country stays */ }
   thing.addEventListener('change', () => { if (thing.value !== 'own') { const [a, b] = thing.value.split('|'); w.value = a; h.value = b; } else w.focus(); calc(); });
   land.addEventListener('change', () => { own = false; setLand(); calc(); });
   st.addEventListener('change', () => { own = false; setLand(); calc(); });

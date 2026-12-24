@@ -1,0 +1,51 @@
+---
+title: "Qué batería portátil aguanta tu casa"
+seo: "Estación de energía portátil: qué tamaño necesitas en casa"
+short: "Qué batería necesitas"
+description: "250 vatios hora para el wifi y una luz, 1000 para la nevera un día, 2000 para dos. Tabla, fórmula y modelos de 230 y de 120 voltios."
+line: 250, 1000 o 2000 vatios hora. Lo que hace cada tamaño, con modelos.
+order: 3
+answer: |
+  **Para el wifi, una luz y los móviles bastan entre 250 y 500 vatios hora. Para que la nevera aguante un día, 1000. Para dos días o varios aparatos, 2000.** Los vatios hora dicen cuánto dura. Los vatios dicen qué puedes enchufar. En la caja suelen poner en grande el número que no toca.
+art: station
+artNote: Esta batería son 102 cuadrados, unos 1000 Wh. Pesa alrededor de 12 kilos.
+plateTitle: A ojo
+plate:
+  - ["Wifi y luz, una noche", "300 Wh"]
+  - ["Nevera, un día", "1000 Wh"]
+  - ["Nevera, dos días", "2000 Wh"]
+  - ["Llega al enchufe", "cerca del 85 %"]
+related: [apagones/voltaje, apagones/nevera, calculadoras/autonomia]
+sources:
+  - { t: "Tensión y enchufes por país, World Standards", u: "https://www.worldstandards.eu/electricity/plug-voltage-by-country/", q: "127 V", n: "En inglés" }
+gaps:
+  - "No hemos medido ninguna batería. Capacidad, potencia y peso son datos de fabricantes y tiendas."
+  - "Precio en tu país. Cambia tanto con las ofertas que preferimos no escribir uno."
+  - "Ruido, aplicación y servicio técnico. Pregunta quién repara en tu país antes de comprar."
+---
+
+## Dos números, y cuentan los dos
+
+**Vatios hora (Wh)** es el depósito. Con el doble, dura el doble.
+
+**Vatios (W)** es el ancho de la tubería. Un hervidor pide 1500 o 2000 vatios aunque solo funcione tres minutos. Una batería de 1000 vatios se apaga en cuanto lo enchufas, por muy llena que esté.
+
+## Cuánto dura cada tamaño
+
+<RunTable sizes={[256, 512, 1024, 2048]} loads={[{ name: 'Router', watts: 10 }, { name: 'Router y una bombilla', watts: 19 }, { name: 'Nevera, 200 kWh al año', watts: 23 }, { name: 'Ventilador', watts: 40 }, { name: 'CPAP con humidificador', watts: 56 }, { name: 'Portátil, monitor y router', watts: 65 }, { name: 'Televisor y router', watts: 100 }]} />
+
+La fórmula, para que la hagas con tu aparato: **horas = Wh × 0,85 ÷ (vatios de los aparatos + 10).** El 0,85 son las pérdidas. Los 10 vatios los gasta la propia batería mientras tiene los enchufes encendidos. Hay modelos que gastan bastante más.
+
+Con [la calculadora](/es/calculadoras/autonomia/) marcas lo que quieres encendido y ves cómo se vacía.
+
+<Gear volts={[230, 120]} models={['small', 'mid', 'large']} look={['<strong>La tensión de tu país.</strong> Una batería de 230 V no sirve en México ni una de 120 V en España. <a href="/es/apagones/voltaje/">La lista de países</a>.', '<strong>Química LiFePO4,</strong> también escrita LFP. Pesa más y aguanta muchos más ciclos.', '<strong>Potencia continua</strong> por encima del aparato más grande que vayas a enchufar. La nevera pide varias veces su consumo cuando arranca el compresor.', '<strong>Modo SAI o UPS,</strong> si quieres dejarla entre el enchufe y el router y no enterarte del corte.', '<strong>Entrada solar,</strong> con el tipo de conector y los voltios que admite. Es lo que la convierte en algo más que un depósito.', '<strong>Consumo en reposo.</strong> Si el fabricante no lo dice, pregúntalo.']} />
+
+## Lo que ninguna hará
+
+- **Calentar una casa.** Un calefactor de 2000 W vacía 1024 Wh en 25 minutos.
+- **Enfriar un piso.** Un aire portátil de 900 W, en una hora.
+- **Dar luz a los enchufes de la pared.** Los aparatos se enchufan a la batería. Conectarla a la instalación de casa sin un conmutador instalado por un electricista puede matar a alguien que trabaja en la línea.
+
+## Cómo tratarla
+
+Guárdala entre medio llena y casi llena, en un sitio seco y sin sol. Cárgala cada tres meses. Úsala: en el camping, en el huerto, en el balcón. Una batería que solo espera el apagón suele estar vacía cuando llega.

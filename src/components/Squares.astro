@@ -1,14 +1,14 @@
 ---
 // One amount of energy, drawn to the site scale: one square = 10 Wh.
 import { squares, SQUARE, fmtWh, fmtNum } from '../lib/energy';
-import { langOf } from '../lib/i18n';
+import { langOf, tr } from '../lib/i18n';
 interface Props { wh: number; kind?: 'make' | 'store' | 'use'; cols?: number; name?: string; note?: string; size?: number }
 const { wh, kind = 'use', cols = 10, name, note, size = 12 } = Astro.props;
 const s = squares(wh / SQUARE, cols, size, 2);
 const pad = kind === 'store' ? 7 : 1;
 const w = cols * (size + 2) - 2;
 const lang = langOf(Astro.url.pathname);
-const label = `${name ? `${name}: ` : ''}${fmtWh(wh, lang)}, ${fmtNum(wh / SQUARE, 1, lang)} ${lang === 'de' ? 'Quadrate' : 'squares'}`;
+const label = `${name ? `${name}: ` : ''}${fmtWh(wh, lang)}, ${fmtNum(wh / SQUARE, 1, lang)} ${tr(lang)('squares', 'Quadrate', 'cuadrados')}`;
 ---
 <div class="sq" style={`--box:${w + 2 * pad}`}>
   <svg style={`--w:${w + 2 * pad}`} width={w + 2 * pad} height={s.height + 2 * pad + (kind === 'store' ? 5 : 0)} viewBox={`${-pad} ${-pad - (kind === 'store' ? 5 : 0)} ${w + 2 * pad} ${s.height + 2 * pad + (kind === 'store' ? 5 : 0)}`} role="img" aria-label={label}>

@@ -4,7 +4,7 @@ import CitySelect from '../../components/CitySelect.astro';
 import PageList from '../../components/PageList.astro';
 import { refById } from '../../lib/pages';
 const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const related = (await Promise.all(['sunroom/make-your-sun', 'sunroom/sunniest-week', 'sunroom/newspaper-printed-by-the-sun', 'plug-in-solar/where-to-put-panels'].map(refById))).filter(Boolean) as any[];
+const related = (await Promise.all(['sunroom/make-your-sun', 'sunroom/sunniest-week', 'sunroom/newspaper-printed-by-the-sun', 'plug-in-solar/where-to-put-panels'].map((id) => refById(id)))).filter(Boolean) as any[];
 ---
 <Layout title="This day in sunlight: how bright was it since 1984?" description="Pick a country, a city and a date and see how much sunlight that day brought in every year since 1984: the brightest, the darkest and the usual one." sky="golden" kind="WebApplication" crumbs={[{ name: 'Sunroom', href: '/sunroom/' }]}>
   <div class="wrap">

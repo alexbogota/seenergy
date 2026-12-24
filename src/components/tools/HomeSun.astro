@@ -1,13 +1,13 @@
 ---
-// First screen of the home page: the sun of a city and what one panel on a railing covers there. English and German.
+// First screen of the home page: the sun of a city and what one panel on a railing covers there. All languages.
 import CitySelect from '../CitySelect.astro';
 import SunFigure from '../SunFigure.astro';
 import { pvCities, pv, cityById, cityName } from '../../lib/pv';
-import type { Lang } from '../../lib/i18n';
+import { tr, type Lang } from '../../lib/i18n';
 interface Props { lang?: Lang; h1: string; lead: string }
 const { lang = 'en', h1, lead } = Astro.props;
-const t = (en: string, de: string) => (lang === 'de' ? de : en);
-const start = cityById(t('new-york', 'berlin')), name = cityName(start, lang);
+const t = tr(lang);
+const start = cityById(t('new-york', 'berlin', 'madrid')), name = cityName(start, lang);
 // output of 1 kW, upright, in kWh a year. Negative: southern half of the world.
 const data = Object.fromEntries(pvCities.map((c) => [c.id, c.lat < 0 ? -pv[c.id].upright : pv[c.id].upright]));
 ---
@@ -15,16 +15,16 @@ const data = Object.fromEntries(pvCities.map((c) => [c.id, c.lat < 0 ? -pv[c.id]
   <div>
     <h1>{h1}</h1>
     <p class="answer">{lead}</p>
-    <p class="pickl">{t('Show me the sun over', 'Zeig mir die Sonne über')}</p>
+    <p class="pickl">{t('Show me the sun over', 'Zeig mir die Sonne über', 'Enséñame el sol sobre')}</p>
     <div class="pick"><CitySelect id="city" lang={lang} /></div>
-    <p class="hint" id="cap" style="max-width:26rem;margin-top:1rem">{t(`The last 365 days on record in ${name}. One ray for each day, as long as that day was bright.`, `Die letzten 365 Tage in ${name}. Ein Strahl für jeden Tag, so lang, wie der Tag hell war.`)}</p>
+    <p class="hint" id="cap" style="max-width:26rem;margin-top:1rem">{t(`The last 365 days on record in ${name}. One ray for each day, as long as that day was bright.`, `Die letzten 365 Tage in ${name}. Ein Strahl für jeden Tag, so lang, wie der Tag hell war.`, `Los últimos 365 días en ${name}. Un rayo por cada día, tan largo como la luz que tuvo.`)}</p>
   </div>
   <div class="sunbox" id="sunbox"><SunFigure city={start.id} name={name} caption={false} size={640} fit lang={lang} /></div>
 </section>
 <section class="wrap covers">
-  <h2 id="covh">{t(`One panel on a railing in ${name}, one average day`, `Ein Modul am Geländer in ${name}, ein mittlerer Tag`)}</h2>
+  <h2 id="covh">{t(`One panel on a railing in ${name}, one average day`, `Ein Modul am Geländer in ${name}, ein mittlerer Tag`, `Un panel en una barandilla de ${name}, un día medio`)}</h2>
   <div class="row" id="cov" aria-live="polite"></div>
-  <p class="hint measure">{t('One square is 10 watt-hours. The panel is a 400-watt one, upright, facing ', 'Ein Quadrat sind 10 Wattstunden. Das Modul hat 450 Watt, hängt senkrecht und schaut nach ')}<span id="face">{t('south', 'Süden')}</span>{t(', without shade. Yellow is what it covers, empty is what it does not.', ', ohne Schatten. Gelb ist, was es deckt, leer ist, was fehlt.')}</p>
+  <p class="hint measure">{t('One square is 10 watt-hours. The panel is a 400-watt one, upright, facing ', 'Ein Quadrat sind 10 Wattstunden. Das Modul hat 450 Watt, hängt senkrecht und schaut nach ', 'Un cuadrado son 10 vatios hora. El panel es de 450 vatios, está en vertical y mira al ')}<span id="face">{t('south', 'Süden', 'sur')}</span>{t(', without shade. Yellow is what it covers, empty is what it does not.', ', ohne Schatten. Gelb ist, was es deckt, leer ist, was fehlt.', ', sin sombras. En amarillo, lo que cubre. Vacío, lo que falta.')}</p>
 </section>
 <script type="application/json" id="cd" set:html={JSON.stringify(data)} />
 <style is:global>
@@ -46,13 +46,18 @@ const data = Object.fromEntries(pvCities.map((c) => [c.id, c.lat < 0 ? -pv[c.id]
   import { slice, raysPath, isoAt, longDate, fitBox, loadSun, GEO, type SunFile } from '../../lib/sun';
   import { squares, fmtNum } from '../../lib/energy';
   import { cityPick, chosen } from '../../lib/citypick';
-  import { pageLang } from '../../lib/i18n';
-  const l = pageLang(), t = (en: string, de: string) => (l === 'de' ? de : en);
+  import { pageLang, tr } from '../../lib/i18n';
+  const l = pageLang(), t = tr(l);
   const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
   const D: Record<string, number> = JSON.parse($('#cd').textContent!);
-  const watts = l === 'de' ? 450 : 400;
+  const watts = l === 'en' ? 400 : 450;
   const mins = (x: number) => Math.floor((x * 60) / 5) * 5;
-  const things: [string, number, (h: number) => string][] = l === 'de' ? [
+  const things: [string, number, (h: number) => string][] = l === 'es' ? [
+    ['Nevera', 550, (x) => (x >= 1 ? 'un día entero' : `${Math.floor(x * 24)} horas`)],
+    ['Router wifi', 240, (x) => (x >= 2 ? `${Math.floor(x)} días` : x >= 1 ? 'un día' : `${Math.floor(x * 24)} horas`)],
+    ['Jornada con el portátil', 240, (x) => (x >= 1 ? (Math.floor(x) === 1 ? 'para una persona' : `para ${Math.floor(x)} personas`) : `${Math.floor(x * 8)} horas`)],
+    ['Calefactor, una hora', 2000, (x) => (x >= 1 ? 'la hora entera' : `${mins(x)} minutos`)],
+  ] : l === 'de' ? [
     ['Kühlschrank', 550, (x) => (x >= 1 ? 'ein ganzer Tag' : `${Math.floor(x * 24)} Stunden`)],
     ['WLAN-Router', 240, (x) => (x >= 2 ? `${Math.floor(x)} Tage` : x >= 1 ? 'ein Tag' : `${Math.floor(x * 24)} Stunden`)],
     ['Arbeitstag am Laptop', 240, (x) => (x >= 1 ? (Math.floor(x) === 1 ? 'für eine Person' : `für ${Math.floor(x)} Personen`) : `${Math.floor(x * 8)} Stunden`)],
@@ -70,9 +75,9 @@ const data = Object.fromEntries(pvCities.map((c) => [c.id, c.lat < 0 ? -pv[c.id]
   function cover() {
     const c = chosen('city'), y = D[c.id];
     const day = (Math.abs(y) * watts) / 365, q = Math.round(day / 10);
-    $('#covh').textContent = t(`One panel on a railing in ${c.name}, one average day`, `Ein Modul am Geländer in ${c.name}, ein mittlerer Tag`);
-    $('#face').textContent = y < 0 ? t('north, where the sun is', 'Norden, wo dort die Sonne steht') : t('south', 'Süden');
-    $('#cov').innerHTML = `<div>${tower(day, day)}<p><b>${t(`It makes ${q} squares`, `Es macht ${q} Quadrate`)}</b><span>${fmtNum(q * 10, 0, l)} Wh</span></p></div>` + things.map(([n, wh, f]) => `<div>${tower(wh, day)}<p><b>${n}</b><span>${f(day / wh)}</span></p></div>`).join('');
+    $('#covh').textContent = t(`One panel on a railing in ${c.name}, one average day`, `Ein Modul am Geländer in ${c.name}, ein mittlerer Tag`, `Un panel en una barandilla de ${c.name}, un día medio`);
+    $('#face').textContent = y < 0 ? t('north, where the sun is', 'Norden, wo dort die Sonne steht', 'norte, donde allí está el sol') : t('south', 'Süden', 'sur');
+    $('#cov').innerHTML = `<div>${tower(day, day)}<p><b>${t(`It makes ${q} squares`, `Es macht ${q} Quadrate`, `Da ${q} cuadrados`)}</b><span>${fmtNum(q * 10, 0, l)} Wh</span></p></div>` + things.map(([n, wh, f]) => `<div>${tower(wh, day)}<p><b>${n}</b><span>${f(day / wh)}</span></p></div>`).join('');
   }
   const cache: Record<string, SunFile> = {};
   let last = 0;
@@ -83,12 +88,12 @@ const data = Object.fromEntries(pvCities.map((c) => [c.id, c.lat < 0 ? -pv[c.id]
       if (turn !== last) return;
       const i0 = f.v.length - 365, v = slice(f, i0, 365), p = document.querySelector<SVGPathElement>('#sunbox path')!, to = longDate(isoAt(f, f.v.length - 1), l);
       p.setAttribute('d', raysPath(v, GEO)); p.ownerSVGElement!.setAttribute('viewBox', fitBox(v));
-      document.querySelector('#sunbox svg')!.setAttribute('aria-label', t(`A sun of 365 rays: sunlight in ${c.name}, ${longDate(isoAt(f, i0))} to ${to}`, `Eine Sonne aus 365 Strahlen: Sonnenlicht in ${c.name}, ${longDate(isoAt(f, i0), l)} bis ${to}`));
-      $('#cap').textContent = t(`The last 365 days on record in ${c.name}, to ${to}. One ray for each day, as long as that day was bright.`, `Die letzten 365 Tage in ${c.name}, bis zum ${to}. Ein Strahl für jeden Tag, so lang, wie der Tag hell war.`);
-    } catch { $('#cap').textContent = t('The sun data did not load. Check your connection and choose the city again.', 'Die Sonnendaten wurden nicht geladen. Prüf die Verbindung und wähl die Stadt noch einmal.'); }
+      document.querySelector('#sunbox svg')!.setAttribute('aria-label', t(`A sun of 365 rays: sunlight in ${c.name}, ${longDate(isoAt(f, i0))} to ${to}`, `Eine Sonne aus 365 Strahlen: Sonnenlicht in ${c.name}, ${longDate(isoAt(f, i0), l)} bis ${to}`, `Un sol de 365 rayos: la luz del sol en ${c.name}, del ${longDate(isoAt(f, i0), l)} al ${to}`));
+      $('#cap').textContent = t(`The last 365 days on record in ${c.name}, to ${to}. One ray for each day, as long as that day was bright.`, `Die letzten 365 Tage in ${c.name}, bis zum ${to}. Ein Strahl für jeden Tag, so lang, wie der Tag hell war.`, `Los últimos 365 días en ${c.name}, hasta el ${to}. Un rayo por cada día, tan largo como la luz que tuvo.`);
+    } catch { $('#cap').textContent = t('The sun data did not load. Check your connection and choose the city again.', 'Die Sonnendaten wurden nicht geladen. Prüf die Verbindung und wähl die Stadt noch einmal.', 'No se han cargado los datos del sol. Revisa la conexión y elige la ciudad otra vez.'); }
   }
   const drawn = chosen('city').id;
-  cityPick('city', l === 'de' ? ['DE', 'AT', 'CH'] : undefined);
+  cityPick('city');
   $('#city').addEventListener('change', () => { cover(); sun(); });
   cover();
   if (chosen('city').id !== drawn) sun();

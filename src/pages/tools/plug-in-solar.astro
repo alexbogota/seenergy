@@ -5,7 +5,7 @@ import { pvCities, allCountries, prices } from '../../lib/pv';
 import Earn from '../../components/tools/Earn.astro';
 import { refById } from '../../lib/pages';
 const lands = new Set(pvCities.map((c) => c.country)).size;
-const related = (await Promise.all(['plug-in-solar/savings', 'plug-in-solar/laws-by-state', 'plug-in-solar/where-to-put-panels', 'plug-in-solar/kits'].map(refById))).filter(Boolean) as any[];
+const related = (await Promise.all(['plug-in-solar/savings', 'plug-in-solar/laws-by-state', 'plug-in-solar/where-to-put-panels', 'plug-in-solar/kits'].map((id) => refById(id)))).filter(Boolean) as any[];
 ---
 <Layout title="Balcony solar calculator: what would a panel earn in my city?" description={`Plug-in solar output and savings for ${pvCities.length} cities in ${lands} countries. Choose country, city, panel, direction and shade, and see the formula.`} sky="day" kind="WebApplication" crumbs={[{ name: 'Tools', href: '/tools/' }]}>
   <div class="wrap">
@@ -18,7 +18,7 @@ const related = (await Promise.all(['plug-in-solar/savings', 'plug-in-solar/laws
       <p>The output is worked out from NASA's records of daily sunlight in the last 20 finished years, turned onto the panel and cut by 22 percent for heat, cables and inverter. <a href="/how-we-calculate/#solar">The method is here</a>, with a comparison to the official PVWatts calculator. Open sky and average weather are assumed. </p>
       <p>For the United States the price is the state's residential average for {prices.month} from the <a href={prices.source} rel="noopener">Energy Information Administration</a>. For Great Britain it is the average under <a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027" rel="noopener">Ofgem's price cap</a>, for the rest of Europe the average for homes from <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table" rel="noopener">Eurostat</a>. For other countries we have no official number, so the field stays empty. Your own bill beats all of them.</p>
       <p>In Great Britain, Germany and Austria the inverter of a plug-in kit may send 800 watts into the outlet, in Switzerland 600. If you hang up more panels than that, the calculator takes off what the inverter cuts on sunny days.</p>
-      <p>The percentage used at home is a guess, and the most important one. We start with what a computer model of an ordinary home gives for this many panels: about 10,000 kilowatt-hours a year in North America, Australia and Scandinavia, 2,500 elsewhere. A small kit in a home with a fridge, a router and somebody working at a desk uses nearly everything. A large kit in an empty apartment uses a third.</p>
+      <p>The percentage used at home is a guess, and the most important one. We start with what a computer model of an ordinary home gives for this much output: about 10,000 kilowatt-hours a year in North America, Australia and Scandinavia, 2,500 elsewhere. A small kit in a home with a fridge, a router and somebody working at a desk uses nearly everything. A large kit in an empty apartment uses a third.</p>
       <p>The calculator does not know your trees, your neighbor's tower or your balcony roof. Look at the sun on the spot in winter before you trust any number.</p>
     </section>
     <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Plugged into this page</h2><PageList pages={related} /></section>

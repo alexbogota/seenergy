@@ -11,7 +11,7 @@ const money = (n: number) => (n < 10 ? `$${n.toFixed(2)}` : `$${Math.round(n).to
 const table = [['One watt that never sleeps', 1, 24], ['Wi-Fi router', 10, 24], ['LED lamp, 5 hours a day', 9, 5], ['TV, 4 hours a day', 90, 4], ['Laptop, 8 hours a day', 30, 8], ['Refrigerator', 50, 24], ['Fish tank', 65, 24], ['Window air conditioner, 10 hours a day', 320, 10], ['Space heater, 4 hours a day', 1500, 4]] as [string, number, number][];
 const lands = allCountries.filter((c) => tariff(c.id)).length;
 const cheap = [...states].sort((a, b) => a.v - b.v)[0], dear = [...states].sort((a, b) => b.v - a.v)[0];
-const related = (await Promise.all(['small-solar/power-savers', 'backup-power/watts-and-watt-hours', 'tools/plug-in-solar', 'tools/runtime'].map(refById))).filter(Boolean) as any[];
+const related = (await Promise.all(['small-solar/power-savers', 'backup-power/watts-and-watt-hours', 'tools/plug-in-solar', 'tools/runtime'].map((id) => refById(id)))).filter(Boolean) as any[];
 ---
 <Layout title="Electricity cost calculator: what does it cost to run?" description={`Pick a device, the hours and your country or state. See the cost per month and year with average prices of ${lands} countries and all 50 states.`} sky="day" kind="WebApplication" crumbs={[{ name: 'Tools', href: '/tools/' }]}>
   <div class="wrap">

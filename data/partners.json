@@ -1,5 +1,5 @@
 {
-  "note": "Affiliate partners and links. Nothing becomes an affiliate link until the partner is approved: set enabled to true and fill in the link url. Pages then show a marked button that goes through /go/<link>/ (noindex, nofollow). Link ids are generic: some programmes forbid their brand name in a URL. A link id is the id of a model in data/stations.json or data/stations-de.json. German links stay off until the imprint is filled in (site.impressum).",
+  "note": "Affiliate partners and links. Nothing becomes an affiliate link until the partner is approved: set enabled to true and fill in the link url. Pages then show a marked button that goes through /go/<link>/ (noindex, nofollow). Link ids are generic: some programmes forbid their brand name in a URL. A link id is the id of a model in data/stations.json or data/stations-de.json. Spanish pages: es-station-... for the 230 V models, es-120-station-... for the 120 V ones. German and Spanish links stay off until the imprint is filled in (site.impressum).",
   "partners": {
     "bluetti": { "name": "BLUETTI", "enabled": false },
     "anker": { "name": "Anker SOLIX", "enabled": false },
@@ -7,7 +7,11 @@
     "ecoflow": { "name": "EcoFlow", "enabled": false },
     "bluetti-de": { "name": "BLUETTI", "enabled": false },
     "anker-de": { "name": "Anker SOLIX", "enabled": false },
-    "ecoflow-de": { "name": "EcoFlow", "enabled": false }
+    "ecoflow-de": { "name": "EcoFlow", "enabled": false },
+    "bluetti-es": { "name": "BLUETTI", "enabled": false },
+    "anker-es": { "name": "Anker SOLIX", "enabled": false },
+    "ecoflow-es": { "name": "EcoFlow", "enabled": false },
+    "mercadolibre": { "name": "Mercado Libre", "enabled": false }
   },
   "links": {
     "station-b30": { "partner": "bluetti", "url": "" },
@@ -25,6 +29,22 @@
     "de-station-b1000": { "partner": "bluetti-de", "url": "" },
     "de-station-a1000": { "partner": "anker-de", "url": "" },
     "de-station-e1000": { "partner": "ecoflow-de", "url": "" },
-    "de-station-e2000": { "partner": "ecoflow-de", "url": "" }
+    "de-station-e2000": { "partner": "ecoflow-de", "url": "" },
+    "es-station-a300": { "partner": "anker-es", "url": "" },
+    "es-station-b1000": { "partner": "bluetti-es", "url": "" },
+    "es-station-a1000": { "partner": "anker-es", "url": "" },
+    "es-station-e1000": { "partner": "ecoflow-es", "url": "" },
+    "es-station-e2000": { "partner": "ecoflow-es", "url": "" },
+    "es-120-station-e250": { "partner": "mercadolibre", "url": "" },
+    "es-120-station-b30": { "partner": "mercadolibre", "url": "" },
+    "es-120-station-a300": { "partner": "mercadolibre", "url": "" },
+    "es-120-station-a1000": { "partner": "mercadolibre", "url": "" },
+    "es-120-station-b100": { "partner": "mercadolibre", "url": "" },
+    "es-120-station-e1000": { "partner": "mercadolibre", "url": "" },
+    "es-120-station-j1000": { "partner": "mercadolibre", "url": "" },
+    "es-120-station-j2000": { "partner": "mercadolibre", "url": "" },
+    "es-120-station-a2000": { "partner": "mercadolibre", "url": "" },
+    "es-120-station-e2000": { "partner": "mercadolibre", "url": "" },
+    "es-120-station-b200": { "partner": "mercadolibre", "url": "" }
   }
 }

@@ -1,0 +1,71 @@
+---
+title: "¿Compensa una batería en el balcón?"
+seo: "Batería para kit solar de balcón: cuándo compensa y cuándo no"
+short: "¿Compensa una batería?"
+description: "Con dos paneles en la barandilla, una batería suma unos 43 € al año. Con paneles inclinados, 88. La tabla para Madrid y Bilbao, y por qué el PVPC cambia la cuenta."
+line: Con paneles colgados, casi nunca. Inclinados y con PVPC, empieza a tener sentido.
+order: 4
+answer: |
+  **Con dos paneles colgados de la barandilla, casi nunca. Con paneles inclinados y al sol, puede pagarse en cinco a diez años.** La batería guarda lo que sobra a mediodía, y de una barandilla sobra poco. Con la tarifa regulada compensa antes, porque por la noche el kWh llega a costar casi el doble que al mediodía.
+art: battery
+artNote: Esta pila son 48 cuadrados. Una batería de balcón corriente guarda 1800 Wh útiles, casi cuatro como esta.
+plateTitle: Madrid, 800 W al sur
+plate:
+  - ["Suma en la barandilla", "216 kWh al año"]
+  - ["Suma con paneles inclinados", "441 kWh al año"]
+  - ["Valen, a 0,20 € el kWh", "43 € y 88 €"]
+  - ["En un apagón", "solo si lleva enchufe propio"]
+scale:
+  items:
+    - { name: "Dan los paneles", wh: 2150, kind: make, note: "barandilla, un día medio" }
+    - { name: "Lo usas al momento", wh: 1380, kind: use, note: "nevera, router, cocina" }
+    - { name: "Sobra", wh: 770, kind: make, note: "lo que podría guardar" }
+  caption: Madrid, 800 vatios en la barandilla, hogar de 2500 kWh al año.
+related: [solar-de-balcon/cuanto-ahorra, solar-de-balcon/antivertido, apagones/placas-en-un-apagon]
+sources:
+  - { t: "Precio del PVPC por franjas, noviembre de 2026", u: "https://tarifaluzhora.es/noticias/factura-luz-2026-noviembre-mas-cara-viento", q: "29,42" }
+  - { t: "Precios de kits con y sin batería, mayo de 2026", u: "https://wwwhatsnew.com/2026/05/19/balcon-solar-plug-play-2026-anker-plenti-klein-ley-espana-guia/", q: "999", n: "589 € sin batería, 999 € con una de 1600 Wh" }
+  - { t: "Selectra: por qué una batería sola no te salva de un apagón", u: "https://selectra.es/energia/noticias/placas-solares-2026-apagon-sin-luz-inversor", q: "Una batería, por sí sola" }
+  - { t: "Real Decreto 1063/2026, BOE del 27 de noviembre de 2026", u: "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24925", q: "almacenamiento" }
+gaps:
+  - "Las reglas técnicas para baterías en casa. El decreto de noviembre de 2026 las anuncia, pero todavía faltan. Un kit con batería tiene que cumplir por lo menos lo mismo que uno sin ella."
+  - "Cómo envejece la batería. La tabla cuenta con una nueva todos los años."
+---
+
+## La cuenta, sin promesas
+
+Hemos simulado 20 años de sol real, media hora a media hora, en [una casa que gasta 2500 kWh al año](/es/como-calculamos/#hogar). Con y sin una batería de 1,8 kWh.
+
+<StorageTable city="madrid" low={400} high={900} />
+
+En el norte sobra menos y la espera es más larga:
+
+<StorageTable city="bilbao" low={400} high={900} />
+
+«Barandilla» es en vertical. Los 2000 vatios pasan por un inversor de 800: la batería recoge también lo que el inversor cortaría.
+
+## Por qué el PVPC cambia la cuenta
+
+La tabla valora cada kWh a 0,20 €. Con la tarifa regulada, el precio cambia cada hora:
+
+| Del 1 al 19 de noviembre de 2026 | Sin impuestos | Con impuestos |
+|---|---|---|
+| De 10 a 17 h | 15,46 céntimos | unos 20 |
+| De 18 a 24 h | 29,42 céntimos | 37,41 |
+
+Un kWh guardado al mediodía y usado en la cena vale casi el doble. Si noviembre se repitiera todo el año, la batería se pagaría casi en la mitad de tiempo. No se repetirá todo el año. Pero si tienes PVPC, tu número está más cerca del lado bueno de la tabla.
+
+## Primero los paneles, luego la batería
+
+1. **Si aún no tienes kit,** empieza sin batería. Mira durante un año cuánto corta el antivertido. Muchas aplicaciones lo enseñan.
+2. **Si corta menos de medio kWh al día,** no la compres.
+3. **Si corta más de uno y medio,** haz la cuenta con tu precio.
+4. **Comprueba que se puede añadir después.** Hay kits en los que la batería va entre los paneles y el inversor, y otros en los que se enchufa aparte. Pregúntalo antes de comprar el primero.
+
+## Lo que no hace
+
+**No te salva de un apagón,** salvo que lleve un enchufe propio que funcione sin red. Búscalo en la ficha técnica: «salida de emergencia», «off-grid» o «backup». [Aquí está el porqué](/es/apagones/placas-en-un-apagon/).
+
+**No sube la potencia.** Si el kit va sin circuito propio, por el enchufe siguen saliendo 800 VA como mucho.
+
+**No le gusta el sol.** En un balcón al sur, en agosto, necesita sombra y aire. Mira la temperatura máxima en el manual.

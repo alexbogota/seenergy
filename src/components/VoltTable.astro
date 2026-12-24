@@ -1,0 +1,12 @@
+---
+// Which version of a power station fits the outlets of a country. Spanish page. Data: data/voltage.json.
+import data from '../../data/voltage.json';
+import { country } from '../lib/pv';
+interface Props { group: 'high' | 'low' }
+const { group } = Astro.props;
+const rows = Object.entries(data.countries as Record<string, { v: number; hz: number; plugs: string }>).filter(([, x]) => (x.v > 200) === (group === 'high')).map(([id, x]) => ({ n: country(id).es, ...x })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+---
+<div class="tbl"><table class="stack" style="--c:3">
+  <thead><tr><th scope="col">País</th><th scope="col" class="n">Tensión</th><th scope="col" class="n">Frecuencia</th><th scope="col" class="n">Enchufes</th></tr></thead>
+  <tbody>{rows.map((r) => <tr><th scope="row">{r.n}</th><td class="n">{r.v} V</td><td class="n">{r.hz} Hz</td><td class="n">{r.plugs}</td></tr>)}</tbody>
+</table></div>

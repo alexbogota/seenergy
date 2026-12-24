@@ -29,4 +29,6 @@ const schema = z.object({
 const pages = defineCollection({ loader: glob({ pattern: '**/*.mdx', base: './src/content/pages' }), schema });
 // The German pages: src/content/de/<section>/<page>.mdx becomes seenergy.com/de/<section>/<page>/
 const de = defineCollection({ loader: glob({ pattern: '**/*.mdx', base: './src/content/de' }), schema });
-export const collections = { pages, de };
+// The Spanish pages: src/content/es/<section>/<page>.mdx becomes seenergy.com/es/<section>/<page>/
+const es = defineCollection({ loader: glob({ pattern: '**/*.mdx', base: './src/content/es' }), schema });
+export const collections = { pages, de, es };

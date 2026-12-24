@@ -111,7 +111,7 @@ jobs:
           for u in http://seenergy.com/ http://www.seenergy.com/ https://www.seenergy.com/about/; do
             r=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -m 20 "$u"); echo "$u -> $r"
           done
-          for u in / /plug-in-solar/laws-by-state/ /backup-power/compare/ /tools/runtime/ /sunroom/make-your-sun/ /de/ /de/rechner/ertrag/ /data/sun/now/berlin.json /data/sun/new-york.json /sitemap-index.xml /og/home.png; do
+          for u in / /plug-in-solar/laws-by-state/ /backup-power/compare/ /tools/runtime/ /sunroom/make-your-sun/ /de/ /de/rechner/ertrag/ /es/ /es/calculadoras/ahorro/ /data/sun/now/berlin.json /data/sun/madrid.json /data/sun/new-york.json /sitemap-index.xml /og/home.png; do
             c=$(curl -sL -o /dev/null -w '%{http_code}' -m 20 "https://seenergy.com$u"); echo "$c $u"; [ "$c" = "200" ] || bad=1
           done
           c=$(curl -s -o /dev/null -w '%{http_code}' -m 20 "https://seenergy.com/no-such-page/"); echo "$c for a page that does not exist"; [ "$c" = "404" ] || bad=1

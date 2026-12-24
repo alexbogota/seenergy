@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import SunMaker from '../../components/tools/SunMaker.astro';
 import PageList from '../../components/PageList.astro';
 import { refById } from '../../lib/pages';
-const related = (await Promise.all(['sunroom/first-trip-around-the-sun', 'sunroom/a-ray-a-day', 'sunroom/cyanotype', 'sunroom/this-day'].map(refById))).filter(Boolean) as any[];
+const related = (await Promise.all(['sunroom/first-trip-around-the-sun', 'sunroom/a-ray-a-day', 'sunroom/cyanotype', 'sunroom/this-day'].map((id) => refById(id)))).filter(Boolean) as any[];
 ---
 <Layout title="Make your sun: a free sun drawing from real days" description="Pick a city and a year or a birthday, and get a sun with one ray for every real day. Free SVG and PNG for prints, embroidery, tattoos and cyanotypes." sky="golden" kind="WebApplication" crumbs={[{ name: 'Sunroom', href: '/sunroom/' }]}>
   <div class="wrap">

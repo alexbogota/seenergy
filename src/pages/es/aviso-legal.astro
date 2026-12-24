@@ -1,0 +1,21 @@
+---
+import Text from '../../layouts/Text.astro';
+import { site } from '../../lib/site';
+const i = site.impressum;
+---
+<Text title="Aviso legal" description="Quién responde de las páginas en español de See Energy, cómo encontrarnos y qué es y qué no es este sitio." stamp>
+  {i
+    ? <>
+      <p><strong>Información según el artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información</strong></p>
+      <p>{i.name}<br />{i.street}<br />{i.city}<br />{i.country}</p>
+      <p>Correo: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </>
+    : <>
+      <p><strong>Las páginas en español son una vista previa.</strong> Están cerradas a los buscadores, no llevan publicidad y no ganan dinero. El nombre y la dirección del titular estarán aquí antes del estreno.</p>
+      <p>Hasta entonces nos encuentras en <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </>}
+  <h2>Lo que este sitio no es</h2>
+  <p>Aquí hay información general, no asesoramiento eléctrico, legal ni médico. Comprobamos con cuidado y escribimos cuándo lo hicimos. Aun así, las normas y los precios cambian. Antes de gastar dinero o tocar la instalación eléctrica, pregunta a alguien que responda de ello.</p>
+  <h2>Dibujos y datos</h2>
+  <p>Los dibujos son nuestros. Los datos de sol son del proyecto POWER de la NASA, que no tiene nada que ver con este sitio ni lo recomienda.</p>
+</Text>

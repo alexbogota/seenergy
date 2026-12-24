@@ -1,0 +1,27 @@
+{
+  "note": "Household voltage, frequency and plug types of the Spanish-speaking countries, read on World Standards. For the Spanish page about 120 and 230 V power stations.",
+  "source": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+  "checked": "2026-12-24",
+  "countries": {
+    "ES": { "v": 230, "hz": 50, "plugs": "C, F" },
+    "AR": { "v": 230, "hz": 50, "plugs": "I" },
+    "BO": { "v": 230, "hz": 50, "plugs": "A, B, C" },
+    "CL": { "v": 230, "hz": 50, "plugs": "C, L" },
+    "PY": { "v": 230, "hz": 50, "plugs": "A, B, C, N" },
+    "PE": { "v": 230, "hz": 60, "plugs": "A, B, C" },
+    "UY": { "v": 230, "hz": 50, "plugs": "C, F, L" },
+    "MX": { "v": 127, "hz": 60, "plugs": "A, B" },
+    "GT": { "v": 120, "hz": 60, "plugs": "A, B" },
+    "SV": { "v": 120, "hz": 60, "plugs": "A, B" },
+    "HN": { "v": 120, "hz": 60, "plugs": "A, B" },
+    "NI": { "v": 120, "hz": 60, "plugs": "A, B" },
+    "CR": { "v": 120, "hz": 60, "plugs": "A, B" },
+    "PA": { "v": 120, "hz": 60, "plugs": "A, B" },
+    "CU": { "v": 120, "hz": 60, "plugs": "A, B" },
+    "DO": { "v": 120, "hz": 60, "plugs": "A, B" },
+    "PR": { "v": 120, "hz": 60, "plugs": "A, B" },
+    "CO": { "v": 110, "hz": 60, "plugs": "A, B" },
+    "VE": { "v": 120, "hz": 60, "plugs": "A, B" },
+    "EC": { "v": 120, "hz": 60, "plugs": "A, B" }
+  }
+}

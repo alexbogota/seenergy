@@ -1,0 +1,53 @@
+---
+title: "Internet cuando se va la luz"
+seo: "Internet en un apagón: router con batería y cuántas horas dura"
+short: "Internet sin luz"
+description: "Un router gasta unos 10 vatios: una batería de 256 Wh lo mantiene 10 horas por el enchufe y 21 por la toma de 12 V. Cuándo funciona y cuándo no servirá de nada."
+line: Diez vatios que pesan poco. Por qué la toma de 12 V dobla las horas.
+order: 6
+answer: |
+  **El router es lo más fácil de mantener vivo: gasta unos 10 vatios. Con una batería pequeña, de 256 vatios hora, dura 10 horas. Si lo conectas a la toma de 12 voltios en vez de al enchufe, 21.** Otra cosa es que haya internet. En un corte de barrio suele haberlo. En uno de todo el país, solo mientras aguanten las baterías de tu operadora.
+art: wifi
+artNote: Este símbolo son 24 cuadrados, 240 Wh. Lo que gasta un router en un día entero.
+plateTitle: Router, unos 10 W
+plate:
+  - ["256 Wh por el enchufe", "10 horas"]
+  - ["256 Wh por 12 V", "21 horas"]
+  - ["1024 Wh por 12 V", "3,5 días"]
+  - ["Trabajar: portátil y router", "40 W"]
+related: [apagones/que-bateria, apagones/28-de-abril, calculadoras/autonomia]
+sources:
+  - { t: "Ministerio para la Transición Ecológica: el corte del 28 de abril de 2025", u: "https://www.miteco.gob.es/es/prensa/ultimas-noticias/2025/junio/se-presenta-el-informe-del-comite-de-analisis-de-la-crisis-elect.html", q: "99,95%" }
+gaps:
+  - "Cuántas horas aguanta la central o el armario de tu operadora. Pregúntaselo, a ver qué responde."
+  - "Los vatios de tu router. Mira la etiqueta de la fuente: voltios por amperios es el máximo, y lo normal es la mitad."
+---
+
+## Por qué el enchufe cuesta tanto
+
+Para darte corriente de enchufe, la batería convierte sus 12 o 48 voltios en 120 o 230. Ese convertidor gasta unos 10 vatios solo por estar encendido, lo mismo que tu router. Luego el router vuelve a convertirlo en 12 voltios. Dos conversiones para acabar donde empezaste.
+
+<RunTable sizes={[256, 512, 1024]} loads={[{ name: 'Router por el enchufe', watts: 10 }, { name: 'Router por la toma de 12 V', watts: 10, dc: true }, { name: 'Portátil y router por el enchufe', watts: 40 }, { name: 'Portátil por USB-C y router a 12 V', watts: 40, dc: true }]} />
+
+## Cómo saltarse el convertidor
+
+1. **Mira la fuente del router.** Si pone «12 V», sigue. Si pone otra cosa, usa el enchufe.
+2. **Mira el conector y la polaridad.** Casi siempre es redondo, de 5,5 milímetros, con el positivo dentro. El dibujo de la etiqueta lo dice.
+3. **Compra el cable** de la toma de 12 V de tu batería a ese conector. Cuesta poco. Comprueba los amperios.
+4. **Pruébalo un domingo.** Si el router se reinicia, la toma no da bastante.
+
+Si tienes fibra, mira si son dos aparatos: el router y una cajita que convierte la luz en datos. Entonces los dos necesitan corriente.
+
+## Tres formas de hacerlo
+
+**Un SAI pequeño para routers.** Una cajita con batería que se queda siempre entre el enchufe y el router. No te enteras del corte. Suele guardar entre 20 y 60 Wh: entre hora y media y cinco horas.
+
+**Una batería externa de móvil** con salida de 12 V. Una de 20 000 mAh guarda unos 74 Wh y mantiene el router unas seis horas.
+
+**Una batería portátil,** si además quieres trabajar o mantener la nevera.
+
+## Cuándo no servirá de nada
+
+La señal también necesita luz: el armario de la calle, la central, las antenas. Todos tienen baterías, y se acaban. En un corte de una hora no lo notarás. En uno como el [28 de abril de 2025](/es/apagones/28-de-abril/), que duró entre nueve y dieciocho horas, tener el router encendido no garantiza nada.
+
+Por eso el plan B no es otra batería. Es una radio de pilas, y haber quedado antes en dónde os encontráis si nadie puede llamar.

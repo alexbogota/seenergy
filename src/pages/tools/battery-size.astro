@@ -6,7 +6,7 @@ import stations from '../../../data/stations.json';
 import { liveLink } from '../../lib/partners';
 import { refById } from '../../lib/pages';
 const list = stations.stations.map((s) => { const live = liveLink(s.id); return { n: `${s.brand} ${s.name}`, wh: s.wh, w: s.watts, u: live?.href ?? s.url, p: !!live }; });
-const related = (await Promise.all(['backup-power/what-size', 'backup-power/compare', 'tools/runtime', 'backup-power/apartment-kit'].map(refById))).filter(Boolean) as any[];
+const related = (await Promise.all(['backup-power/what-size', 'backup-power/compare', 'tools/runtime', 'backup-power/apartment-kit'].map((id) => refById(id)))).filter(Boolean) as any[];
 ---
 <Layout title="What size battery do I need? Power station size calculator" description="Tick what has to stay on and for how many hours. The calculator gives the watt-hours and watts to look for, and the models that reach them." sky="night" kind="WebApplication" crumbs={[{ name: 'Tools', href: '/tools/' }]}>
   <div class="wrap">

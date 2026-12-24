@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Runtime from '../../components/tools/Runtime.astro';
 import PageList from '../../components/PageList.astro';
 import { refById } from '../../lib/pages';
-const related = (await Promise.all(['tools/battery-size', 'backup-power/compare', 'lights-out/wifi', 'backup-power/refrigerator'].map(refById))).filter(Boolean) as any[];
+const related = (await Promise.all(['tools/battery-size', 'backup-power/compare', 'lights-out/wifi', 'backup-power/refrigerator'].map((id) => refById(id)))).filter(Boolean) as any[];
 ---
 <Layout title="Power station runtime calculator: how long will it run?" description="Pick a power station, tick what you want to keep on, and see how many hours it lasts. The losses that most calculators leave out are counted in." sky="night" kind="WebApplication" crumbs={[{ name: 'Tools', href: '/tools/' }]}>
   <div class="wrap">

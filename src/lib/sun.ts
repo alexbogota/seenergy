@@ -1,5 +1,5 @@
 // Drawing a sun from daily sunlight records. Used at build time and in the browser.
-import type { Lang } from './i18n';
+import { locale, type Lang } from './i18n';
 export interface SunFile { id: string; start: string; v: number[] } // v: tenths of kWh per m2 per day, -1 = no data
 export const DAY = 86400000;
 export const dayIndex = (file: { start: string }, iso: string) => Math.round((Date.parse(iso) - Date.parse(file.start)) / DAY);
@@ -78,6 +78,5 @@ export function linesPath(values: (number | null)[], o: { cx: number; cy: number
   return d;
 }
 
-const loc = (lang: Lang) => (lang === 'de' ? 'de-DE' : 'en-US');
-export const longDate = (iso: string, lang: Lang = 'en') => new Date(`${iso}T12:00:00Z`).toLocaleDateString(loc(lang), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-export const shortDate = (iso: string, lang: Lang = 'en') => new Date(`${iso}T12:00:00Z`).toLocaleDateString(loc(lang), { day: 'numeric', month: 'long', timeZone: 'UTC' });
+export const longDate = (iso: string, lang: Lang = 'en') => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const shortDate = (iso: string, lang: Lang = 'en') => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale[lang], { day: 'numeric', month: 'long', timeZone: 'UTC' });

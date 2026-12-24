@@ -1,0 +1,17 @@
+---
+// The Spanish sections and articles: /es/apagones/ and /es/apagones/que-hacer/.
+import { getCollection } from 'astro:content';
+import ArticleView from '../../components/ArticleView.astro';
+import SectionView from '../../components/SectionView.astro';
+import { sectionsEs } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('es');
+  return [
+    ...sectionsEs.map((s) => ({ params: { path: s.id }, props: { section: s } })),
+    ...entries.map((entry) => ({ params: { path: entry.id }, props: { entry } })),
+  ];
+}
+const { entry, section } = Astro.props as any;
+---
+{section ? <SectionView section={section} lang="es" /> : <ArticleView entry={entry} lang="es" />}

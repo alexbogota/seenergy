@@ -1,0 +1,73 @@
+---
+title: "El apagón del 28 de abril, medido en cuadrados"
+seo: "Apagón del 28 de abril de 2025: qué habría hecho falta en casa"
+short: "El 28 de abril, medido"
+description: "De las 12:33 a las 22:00 en media España, hasta las 7:00 en el resto. Qué batería habría bastado, y por qué el sol de aquel día lo cambia todo."
+line: Cuánta batería habría hecho falta en casa, y el sol que se perdió aquel día.
+order: 2
+answer: |
+  **A las 12:33 se quedó a oscuras la península. A las 22:00 había vuelto casi la mitad de la demanda y a las 7:00 del día siguiente, casi toda.** Para pasar la noche entera con nevera, router, una luz y los móviles hacían falta unos 1350 vatios hora. Y había una ironía encima de cada tejado: fue uno de los 28 de abril más soleados desde 1984.
+art: darkplug
+artNote: Un enchufe vacío. En España y Portugal hubo millones como este.
+plateTitle: Lo que duró
+plate:
+  - ["Empieza", "12:33"]
+  - ["Vuelve casi la mitad", "a las 22:00"]
+  - ["Vuelve el 99,95 %", "a las 7:00"]
+  - ["Los que más esperaron", "18 horas y media"]
+scale:
+  items:
+    - { name: "Hasta las 22:00", wh: 690, kind: use, note: "nevera, router, luz, móviles" }
+    - { name: "Hasta las 7:00", wh: 1350, kind: use, note: "lo mismo, toda la noche" }
+    - { name: "Batería mediana", wh: 1024, kind: store }
+    - { name: "Panel de 400 W", wh: 1750, kind: make, note: "Madrid, desde las 12:33" }
+  caption: Las cuentas incluyen lo que se pierde en la batería.
+related: [apagones/que-bateria, apagones/placas-en-un-apagon, apagones/internet]
+sources:
+  - { t: "Ministerio para la Transición Ecológica: informe del comité de análisis", u: "https://www.miteco.gob.es/es/prensa/ultimas-noticias/2025/junio/se-presenta-el-informe-del-comite-de-analisis-de-la-crisis-elect.html", q: "99,95%", n: "Horas de la reposición" }
+  - { t: "ENTSO-E: informe final del panel de expertos", u: "https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/", q: "12:33", n: "En inglés" }
+  - { t: "Datos diarios de sol, proyecto POWER de la NASA", u: "https://power.larc.nasa.gov/" }
+gaps:
+  - "A qué hora volvió la luz en tu calle. Las horas oficiales son de todo el país."
+  - "Cuánto aguantaron las antenas de móvil y la fibra. Sin ellas, un router encendido no sirve de mucho."
+  - "Los datos de sol son de satélite, con una cifra decimal y para una zona de muchos kilómetros."
+---
+
+## La línea de tiempo
+
+- **12:33.** La tensión sube sin control, las centrales se desconectan en cadena y la red de España y Portugal cae a cero.
+- **22:00.** Según el ministerio, casi el 50 % de la demanda vuelve a tener electricidad.
+- **7:00 del martes.** Lo tiene el 99,95 %.
+
+Quien tuvo suerte pasó unas nueve horas y media. Quien no, hasta dieciocho y media. Los expertos europeos lo llaman el apagón más grave en Europa en más de veinte años.
+
+## Lo que habría hecho falta
+
+La misma casa, con la misma cuenta de siempre: aparatos de bajo consumo, lo que se pierde en la batería y los 10 vatios que gasta ella sola.
+
+| Encendido todo el rato | Hasta las 22:00 | Hasta las 7:00 |
+|---|---|---|
+| Router | 225 Wh | 435 Wh |
+| Nevera | 370 Wh | 720 Wh |
+| Nevera, router y una luz | 580 Wh | 1130 Wh |
+| Lo anterior y dos móviles | 690 Wh | 1350 Wh |
+
+Una batería mediana, de 1024 Wh, llegaba con holgura a las diez de la noche. Para llegar a las siete de la mañana con todo encendido no bastaba. Con la luz solo desde que anochece y el router apagado al acostarse, sí.
+
+## El sol de aquel día
+
+Hemos mirado los registros de la NASA. En Madrid, cada metro cuadrado recibió ese lunes 7,8 kilovatios hora. Es el 28 de abril con más sol desde que empieza la serie, en 1984. Lo normal son 5,8. En Sevilla, Granada y Bilbao se igualó el récord de la fecha.
+
+<SunFigure city="madrid" name="Madrid" from="2025-04-28" caption={false} fit size={520} lang="es" />
+
+Este es el año de Madrid que empieza ese día. **El rayo que apunta justo hacia arriba es el 28 de abril de 2025.** Los más cortos, abajo a la izquierda, son los días grises del invierno.
+
+A las 12:33 al sol todavía le quedaba más de hora y media para llegar a lo más alto. Un panel de 400 W, inclinado y sin sombras, habría dado desde ese momento hasta la noche unos 1750 Wh. Suficiente para llenar la batería mediana y mantener la nevera mientras tanto.
+
+Habría dado. Porque [casi todos los paneles se apagaron con la red](/es/apagones/placas-en-un-apagon/).
+
+## Lo que cambia para la próxima vez
+
+1. **Una radio de pilas y una linterna.** Cuestan poco y no dependen de nadie.
+2. **Una batería cargada.** De medio kilovatio hora para el router y la luz, de uno para la nevera.
+3. **Un panel suelto que cargue esa batería sin pasar por la red.** Es justo lo que no hacen los del tejado.

@@ -1,0 +1,22 @@
+---
+import Text from '../../layouts/Text.astro';
+import { site } from '../../lib/site';
+import { anyLive } from '../../lib/partners';
+---
+<Text title="Publicidad y enlaces" description="Cómo gana o quiere ganar dinero See Energy con los enlaces, cómo reconocer la publicidad y qué cosas no cambia una comisión." stamp>
+  {anyLive('es')
+    ? <p><strong>Algunos enlaces de las páginas en español son publicidad.</strong> Si compras algo después de un clic, la tienda o una red de afiliación nos paga una comisión. Tu precio es el mismo.</p>
+    : <p><strong>Hoy, ningún enlace de las páginas en español gana dinero.</strong> Más adelante queremos entrar en programas de afiliados. Entonces algunos enlaces a tiendas nos darán una comisión si compras después del clic. Tu precio será el mismo, y esta página dirá que ha empezado.</p>}
+  <h2>Cómo reconocer la publicidad</h2>
+  <p>Justo al lado del enlace pone «publicidad», y encima de la tabla hay una frase que lo explica. Los enlaces sin esa palabra no nos dan nada.</p>
+  <h2>Lo que una comisión no cambia</h2>
+  <ul>
+    <li>De qué escribimos y qué aparato va arriba. Las tablas se ordenan por datos.</li>
+    <li>Un número, un aviso o una opinión.</li>
+    <li>Si hemos probado algo o no. Si lo hemos hecho, lo decimos, con las medidas.</li>
+  </ul>
+  <h2>Cookies</h2>
+  <p>Si haces clic en un enlace de publicidad, la tienda o la red puede guardar una cookie para recordar que vienes de aquí. Eso pasa en su sitio y con sus reglas. Lo que pasa en el nuestro está en <a href="/es/privacidad/">Privacidad</a>.</p>
+  <h2>Para fabricantes y programas de afiliados</h2>
+  <p>Lo que ofrecemos y lo que no está en la <a href="/partners/">página para socios</a>, en inglés. Las preguntas, también en español: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</Text>

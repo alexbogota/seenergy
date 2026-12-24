@@ -34,7 +34,7 @@ const lands = new Set(allCities.map((c) => c.country)).size;
 
   <h2 id="ersparnis">Was es wert ist</h2>
   <p><strong>Ersparnis = Ertrag × Anteil, den du selbst nutzt × Preis je Kilowattstunde</strong></p>
-  <p>Für Deutschland rechnen wir mit {fmtNum(tariff('DE')!.v * 100, 0, 'de')} Cent: Das ist der <a href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/" rel="noopener">BDEW-Durchschnitt für 2026</a> mit 37,3 Cent, abzüglich rund 1,5 Cent Entlastung ab Januar 2027. In den Tabellen nutzt du 65 Prozent selbst. Im Rechner sinkt der Vorschlag mit der Zahl der Module, und du kannst ihn ändern. Für Strom, der ins Netz fließt, zählen wir nichts, weil es im einfachen Verfahren nichts gibt. Preissteigerungen und Förderung rechnen wir nicht ein.</p>
+  <p>Für Deutschland rechnen wir mit {fmtNum(tariff('DE')!.v * 100, 0, 'de')} Cent: Das ist der <a href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/" rel="noopener">BDEW-Durchschnitt für 2026</a> mit 37,3 Cent, abzüglich rund 1,5 Cent Entlastung ab Januar 2027. In den Tabellen nutzt du 65 Prozent selbst. Im Rechner sinkt der Vorschlag, je mehr die Module bringen, und du kannst ihn ändern. Für Strom, der ins Netz fließt, zählen wir nichts, weil es im einfachen Verfahren nichts gibt. Preissteigerungen und Förderung rechnen wir nicht ein.</p>
 
   <h2 id="speicher">Der Haushalt mit Speicher</h2>
   <p>Für die Tabellen mit und ohne Speicher rechnet ein Programm 20 Jahre in halben Stunden durch. Die Annahmen:</p>

@@ -1,0 +1,23 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageList from '../../../components/PageList.astro';
+import Runtime from '../../../components/tools/Runtime.astro';
+import { refById } from '../../../lib/pages';
+const related = (await Promise.all(['apagones/que-bateria', 'apagones/que-hacer', 'apagones/cortes-frecuentes', 'calculadoras/gasto'].map((id) => refById(id, 'es')))).filter(Boolean) as any[];
+---
+<Layout title="Calculadora de batería: ¿cuántas horas aguanta?" description="Elige una estación de energía, marca los aparatos y mira cuántas horas aguanta. Cuenta las pérdidas y lo que gasta la propia batería." sky="night" kind="WebApplication" crumbs={[{ name: 'Calculadoras', href: '/es/calculadoras/' }]}>
+  <div class="wrap">
+    <p class="crumb" style="margin:0"><a href="/es/calculadoras/">Calculadoras</a></p>
+    <header class="head"><h1>¿Cuántas horas aguanta la batería?</h1>
+      <p class="answer">Cada ventana son 10 vatios hora. Marca lo que se queda encendido esta noche, mueve el reloj y mira cómo se apaga el edificio.</p></header>
+    <Runtime lang="es" />
+    <section class="measure" style="padding-block:clamp(2.5rem,6vw,4.5rem) 0">
+      <h2 style="margin-top:0">Qué cuenta y qué no</h2>
+      <p>Toma el 85 % del número de la caja, porque entre la batería y el enchufe algo se vuelve calor. Suma 10 vatios para la propia batería, que se queda despierta mientras sus enchufes están encendidos. Por eso un aparato pequeño, como el router, dura menos de lo que promete una división sencilla.</p>
+      <p>Los vatios de la lista son medias. Una nevera pide mucho más cuando arranca el compresor y nada mientras descansa. Si tienes un medidor de enchufe, escribe tus números.</p>
+      <p>Para cosas pequeñas usa las tomas USB o de 12 voltios y apaga los enchufes. Durarán más de lo que pone aquí.</p>
+      <p>Si vives en un país de 120 voltios, compra la versión de 120. <a href="/es/apagones/voltaje/">Aquí está la lista</a>. La cuenta de las horas es la misma.</p>
+    </section>
+    <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Sigue por aquí</h2><PageList pages={related} /></section>
+  </div>
+</Layout>

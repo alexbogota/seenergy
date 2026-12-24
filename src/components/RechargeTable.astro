@@ -1,0 +1,18 @@
+---
+// How much panel refills a battery every day, by city: the average day and the worst month. Spanish page about frequent outages.
+import { cityById, cityName, country, pv } from '../lib/pv';
+import { fmtNum, USABLE } from '../lib/energy';
+interface Props { cities: string[]; wh?: number }
+const { cities, wh = 1000 } = Astro.props;
+const M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], N = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const rows = cities.map((id) => {
+  const c = cityById(id), p = pv[id], day = p.tiltedMonths.map((x, i) => x / N[i]), low = Math.min(...day), i = day.indexOf(low);
+  return { n: `${cityName(c, 'es')}${c.country === 'PR' || c.country === 'CU' ? '' : `, ${country(c.country).es}`}`, avg: (p.tilted / 365) * 100, low: low * 100, m: M[i], need: Math.ceil(wh / USABLE / low / 50) * 50 };
+}).sort((a, b) => a.need - b.need || b.low - a.low);
+---
+<div class="tbl"><table class="stack" style="--c:3">
+  <caption>Panel inclinado hacia el sol, sin sombras</caption>
+  <thead><tr><th scope="col">Ciudad</th><th scope="col" class="n">100 W de panel, día medio</th><th scope="col" class="n">En el peor mes</th><th scope="col" class="n">Panel para usar {fmtNum(wh / 1000, 1, 'es')} kWh al día</th></tr></thead>
+  <tbody>{rows.map((r) => <tr><th scope="row">{r.n}</th><td class="n">{fmtNum(Math.round(r.avg / 10) * 10, 0, 'es')} Wh</td><td class="n">{fmtNum(Math.round(r.low / 10) * 10, 0, 'es')} Wh, {r.m}</td><td class="n">{fmtNum(r.need, 0, 'es')} W</td></tr>)}</tbody>
+</table></div>
+<p class="small soft">La última columna cuenta con el peor mes y con lo que se pierde en la batería, y redondea hacia arriba. <a href="/es/como-calculamos/#recarga">Cómo calculamos</a>.</p>

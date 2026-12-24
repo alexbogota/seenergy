@@ -1,7 +1,8 @@
 ---
+import { baseOf, langOf, tr } from '../lib/i18n';
 // The name, charging up: every letter is a little wider than the one before.
 const letters = 'See Energy'.split('');
 const n = letters.length - 1;
-const de = Astro.url.pathname.startsWith('/de/');
+const lang = langOf(Astro.url.pathname);
 ---
-<a class="mark" href={de ? '/de/' : '/'} aria-label={de ? 'See Energy, Startseite' : 'See Energy, home'}>{letters.map((c, i) => c === ' ' ? <span class="sp" aria-hidden="true"></span> : <span aria-hidden="true" style={`--w:${Math.round(62 + (i / n) * 63)}%`}>{c}</span>)}</a>
+<a class="mark" href={`${baseOf(lang)}/`} aria-label={tr(lang)('See Energy, home', 'See Energy, Startseite', 'See Energy, inicio')}>{letters.map((c, i) => c === ' ' ? <span class="sp" aria-hidden="true"></span> : <span aria-hidden="true" style={`--w:${Math.round(62 + (i / n) * 63)}%`}>{c}</span>)}</a>

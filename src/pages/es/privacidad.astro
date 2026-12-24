@@ -1,0 +1,24 @@
+---
+import Text from '../../layouts/Text.astro';
+import { site } from '../../lib/site';
+const i = site.impressum;
+---
+<Text title="Privacidad" description="See Energy no tiene cuentas, estadísticas ni anuncios que te sigan. Qué guarda el servidor, qué se queda en tu navegador y qué derechos tienes." stamp>
+  <p>Guardamos lo menos posible. No hay cuentas, comentarios, boletín, estadísticas ni programas de publicidad. No ponemos cookies ni guardamos nada en tu aparato. Por eso no ves ningún aviso de cookies.</p>
+  <h2>Quién es el responsable</h2>
+  {i
+    ? <p>{i.name}, {i.street}, {i.city}, {i.country}. Correo: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    : <p>Las páginas en español son una vista previa. El nombre y la dirección del responsable estarán en el <a href="/es/aviso-legal/">aviso legal</a> antes del estreno. Hasta entonces nos encuentras en <a href={`mailto:${site.email}`}>{site.email}</a>.</p>}
+  <h2>Qué se apunta cuando abres una página</h2>
+  <p>El servidor guarda los datos técnicos de cada visita: dirección IP, hora, página y tipo de navegador. Los necesita para entregarte la página y defenderse de ataques. La base legal es nuestro interés legítimo en que el sitio funcione (artículo 6.1.f del Reglamento General de Protección de Datos). No los usamos para averiguar quién eres.</p>
+  <h2>Qué se queda en tu navegador</h2>
+  <p>Las calculadoras y el dibujo del sol trabajan en tu navegador. Lo que escribes, sea un cumpleaños, un nombre o el precio de tu factura, no nos llega y desaparece al cerrar la página. Cuando eliges una ciudad, tu navegador descarga de nuestro sitio los datos de sol de esa ciudad. La ciudad del principio depende de la zona horaria de tu aparato. Esa comparación se hace en tu navegador y no sale de él.</p>
+  <h2>Si nos escribes</h2>
+  <p>Guardamos tu mensaje y tu dirección para contestarte, y los borramos cuando ya no hacen falta.</p>
+  <h2>Enlaces a otros sitios</h2>
+  <p>Enlazamos leyes, organismos, fabricantes y tiendas. Allí valen sus reglas. Si un enlace está marcado como publicidad, la tienda o una red de afiliación puede guardar una cookie y decirnos que hubo una compra, pero no quién la hizo. Más en <a href="/es/publicidad/">Publicidad y enlaces</a>.</p>
+  <h2>Tus derechos</h2>
+  <p>Puedes saber qué tenemos sobre ti, corregirlo, borrarlo o limitar su uso, oponerte a que lo usemos y pedirlo en un formato corriente. En nuestro caso solo puede ser un correo que nos hayas enviado. Escribe a <a href={`mailto:${site.email}`}>{site.email}</a>. También puedes reclamar ante la autoridad de protección de datos de tu país. En España es la Agencia Española de Protección de Datos.</p>
+  <h2>Cambios</h2>
+  <p>Si algún día añadimos estadísticas o un boletín, lo pondremos aquí primero y cambiará la fecha de arriba.</p>
+</Text>

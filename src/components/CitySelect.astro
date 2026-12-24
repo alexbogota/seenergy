@@ -1,10 +1,11 @@
 ---
 // Two fields: first the country, then the city. The script is src/lib/citypick.ts, started by the tool that uses the fields.
 import { allCities, allCountries, cityById, cityName } from '../lib/pv';
-import type { Lang } from '../lib/i18n';
+import { tr, type Lang } from '../lib/i18n';
 interface Props { id: string; start?: string; lang?: Lang }
-const { id, lang = 'en', start = lang === 'de' ? 'berlin' : 'new-york' } = Astro.props;
-const near = lang === 'de' ? ['DE', 'AT', 'CH'] : ['US', 'GB', 'CA', 'IE', 'AU', 'NZ'];
+const { id, lang = 'en', start = tr(lang)('new-york', 'berlin', 'madrid') } = Astro.props;
+const t = tr(lang);
+const near = t(['US', 'GB', 'CA', 'IE', 'AU', 'NZ'], ['DE', 'AT', 'CH'], ['ES', 'AR', 'BO', 'CL', 'CO', 'CR', 'CU', 'EC', 'SV', 'GT', 'HN', 'MX', 'NI', 'PA', 'PY', 'PE', 'PR', 'DO', 'UY', 'VE']);
 const has = new Set(allCities.map((c) => c.country));
 const lands = allCountries.filter((c) => has.has(c.id)).map((c) => ({ id: c.id, n: c[lang] }));
 const top = near.map((i) => lands.find((c) => c.id === i)!), rest = lands.filter((c) => !near.includes(c.id)).sort((a, b) => a.n.localeCompare(b.n, lang));
@@ -12,6 +13,6 @@ const at = cityById(start).country;
 const cities = allCities.filter((c) => c.country === at).map((c) => ({ id: c.id, n: cityName(c, lang), r: c.region })).sort((a, b) => a.n.localeCompare(b.n, lang));
 const rows = allCities.map((c) => (c.region ? [c.id, cityName(c, lang), c.country, c.region] : [c.id, cityName(c, lang), c.country]));
 ---
-<div class="field"><label for={`${id}-land`}>{lang === 'de' ? 'Land' : 'Country'}</label><select id={`${id}-land`} autocomplete="off">{top.map((c) => <option value={c.id} selected={c.id === at}>{c.n}</option>)}<option disabled>──────</option>{rest.map((c) => <option value={c.id} selected={c.id === at}>{c.n}</option>)}</select></div>
-<div class="field"><label for={id}>{lang === 'de' ? 'Stadt' : 'City'}</label><select id={id} autocomplete="off">{cities.map((c) => <option value={c.id} selected={c.id === start} data-name={c.n}>{c.r ? `${c.n}, ${c.r}` : c.n}</option>)}</select></div>
+<div class="field"><label for={`${id}-land`}>{t('Country', 'Land', 'País')}</label><select id={`${id}-land`} autocomplete="off">{top.map((c) => <option value={c.id} selected={c.id === at}>{c.n}</option>)}<option disabled>──────</option>{rest.map((c) => <option value={c.id} selected={c.id === at}>{c.n}</option>)}</select></div>
+<div class="field"><label for={id}>{t('City', 'Stadt', 'Ciudad')}</label><select id={id} autocomplete="off">{cities.map((c) => <option value={c.id} selected={c.id === start} data-name={c.n}>{c.r ? `${c.n}, ${c.r}` : c.n}</option>)}</select></div>
 <script type="application/json" id="places" set:html={JSON.stringify(rows)} />

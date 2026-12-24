@@ -1,26 +1,31 @@
 ---
-// What a kit brings in German-speaking cities: energy and, where there is a price, money.
-import { pvCities, pv, cityById, cityName, tariff } from '../../lib/pv';
-import { fmtNum } from '../../lib/energy';
+// What a kit brings in the cities of a country: energy and, where there is a price, money. German and Spanish pages.
+import { pvCities, pv, cityById, cityName, tariff } from '../lib/pv';
+import { fmtNum, ownShare } from '../lib/energy';
+import { baseOf, langOf, tr } from '../lib/i18n';
 interface Props { watts?: number; use?: number; first?: string[]; land?: string; money?: boolean }
-// first: the cities one sees at once. The others open on a click.
-const { watts = 800, use = 0.65, land = 'DE', first, money = true } = Astro.props;
+// first: the cities one sees at once. The others open on a click. use: share used at home; left out, it comes from our model of a home.
+const lang = langOf(Astro.url.pathname), t = tr(lang);
+const { watts = 800, use, land = t('GB', 'DE', 'ES'), first, money = true } = Astro.props;
 const cities = pvCities.filter((c) => c.country === land).map((c) => c.id);
 const p = tariff(land)?.v ?? 0, cash = money && p > 0;
-const rows = cities.map((id) => ({ n: cityName(cityById(id), 'de'), id, u: Math.round((pv[id].upright * watts) / 1000), s: Math.round((pv[id].tilted * watts) / 1000) })).sort((a, b) => b.u - a.u);
-const n = (x: number) => fmtNum(Math.round(x), 0, 'de');
+const rows = cities.map((id) => ({ n: cityName(cityById(id), lang), id, u: Math.round((pv[id].upright * watts) / 1000), s: Math.round((pv[id].tilted * watts) / 1000) })).sort((a, b) => b.u - a.u);
+const n = (x: number) => fmtNum(Math.round(x), 0, lang), eur = (kwh: number, up: boolean) => `${n(kwh * (use ?? ownShare(kwh, up)) * p)}\u00a0€`;
+const years = pv[cities[0]].years.split('-');
 ---
 {[first ? rows.filter((r) => first.includes(r.id)) : rows, ...(first ? [rows] : [])].map((list, k) => {
   const table = (
     <div class="tbl"><table class="stack" style={`--c:${cash ? 4 : 2}`}>
-      {k === 0 && <caption>{n(watts)} Watt Module nach Süden, ohne Schatten, ein Jahr</caption>}
-      <thead><tr><th scope="col">Stadt</th><th scope="col" class="n">Am Geländer</th>{cash && <th scope="col" class="n">spart</th>}<th scope="col" class="n">Schräg, 30°</th>{cash && <th scope="col" class="n">spart</th>}</tr></thead>
-      <tbody>{list.map((r) => <tr><th scope="row">{r.n}</th><td class="n">{n(r.u)} kWh</td>{cash && <td class="n">{n(r.u * use * p)} €</td>}<td class="n">{n(r.s)} kWh</td>{cash && <td class="n">{n(r.s * use * p)} €</td>}</tr>)}</tbody>
+      {k === 0 && <caption>{t(`${n(watts)} watts of panel facing the sun, no shade, one year`, `${n(watts)} Watt Module nach Süden, ohne Schatten, ein Jahr`, `${n(watts)} vatios de panel hacia el sol, sin sombras, un año`)}</caption>}
+      <thead><tr><th scope="col">{t('City', 'Stadt', 'Ciudad')}</th><th scope="col" class="n">{t('On a railing', 'Am Geländer', 'En la barandilla')}</th>{cash && <th scope="col" class="n">{t('saves', 'spart', 'ahorra')}</th>}<th scope="col" class="n">{t('Tilted, 30°', 'Schräg, 30°', 'Inclinado, 30°')}</th>{cash && <th scope="col" class="n">{t('saves', 'spart', 'ahorra')}</th>}</tr></thead>
+      <tbody>{list.map((r) => <tr><th scope="row">{r.n}</th><td class="n">{n(r.u)} kWh</td>{cash && <td class="n">{eur(r.u, true)}</td>}<td class="n">{n(r.s)} kWh</td>{cash && <td class="n">{eur(r.s, false)}</td>}</tr>)}</tbody>
     </table></div>
   );
-  return k === 0 ? table : <details class="more"><summary>Alle {rows.length} Städte</summary>{table}</details>;
+  return k === 0 ? table : <details class="more"><summary>{t(`All ${rows.length} cities`, `Alle ${rows.length} Städte`, `Las ${rows.length} ciudades`)}</summary>{table}</details>;
 })}
-<p class="small soft">{cash && <>Ersparnis = Ertrag × {Math.round(use * 100)} % selbst verbraucht × {fmtNum(p * 100, 1, 'de')} Cent je kWh. </>}Mittleres Wetter der Jahre {pv[cities[0]].years.replace('-', ' bis ')}, <a href="/de/so-rechnen-wir/#solar">gerechnet aus den Sonnendaten der NASA</a>.</p>
+{lang === 'es'
+  ? <p class="small soft">{cash && <>Ahorro = energía × parte que usas tú × {fmtNum(p, 2, 'es', true)} € por kWh. La parte que usas sale de <a href="/es/como-calculamos/#hogar">nuestro hogar modelo</a>: más de la mitad, y menos cuanto más dan los paneles. </>}Tiempo medio de {years[0]} a {years[1]}, <a href="/es/como-calculamos/#solar">calculado con los datos de sol de la NASA</a>.</p>
+  : <p class="small soft">{cash && <>Ersparnis = Ertrag × {Math.round((use ?? 0.65) * 100)} % selbst verbraucht × {fmtNum(p * 100, 1, 'de')} Cent je kWh. </>}Mittleres Wetter der Jahre {years[0]} bis {years[1]}, <a href="/de/so-rechnen-wir/#solar">gerechnet aus den Sonnendaten der NASA</a>.</p>}
 <style>
   .more { margin-top: 1rem; } .more summary { cursor: pointer; font-weight: 620; } .more :global(.tbl) { margin-top: 0.8em; }
 </style>

@@ -2,7 +2,7 @@
 // A sun drawn from one city's daily sunlight. Default: the last 365 days on record.
 import { slice, raysPath, linesPath, group, isoAt, longDate, fitBox, GEO } from '../lib/sun';
 import { readSun } from '../lib/sunfiles';
-import type { Lang } from '../lib/i18n';
+import { tr, type Lang } from '../lib/i18n';
 interface Props { city?: string; name?: string; from?: string; days?: number; per?: number; line?: boolean; size?: number; caption?: boolean; cls?: string; fit?: boolean; lang?: Lang }
 const { city = 'new-york', name = 'New York', from, days = 365, per = 1, line = false, size = 760, caption = true, cls = 'make', fit = false, lang = 'en' } = Astro.props;
 const file = readSun(city);
@@ -17,9 +17,11 @@ if (file) {
 ---
 {file && (
   <figure class="scale" style="margin-top:2rem">
-    <svg viewBox={box} width={size} height={fit ? undefined : size} role="img" aria-label={lang === 'de' ? `Eine Sonne aus ${Math.ceil(days / per)} Strahlen: Sonnenlicht in ${name} vom ${longDate(first, lang)} bis ${longDate(last, lang)}` : `A sun of ${Math.ceil(days / per)} rays: sunlight in ${name} from ${longDate(first)} to ${longDate(last)}`}>
+    <svg viewBox={box} width={size} height={fit ? undefined : size} role="img" aria-label={tr(lang)(`A sun of ${Math.ceil(days / per)} rays: sunlight in ${name} from ${longDate(first)} to ${longDate(last)}`, `Eine Sonne aus ${Math.ceil(days / per)} Strahlen: Sonnenlicht in ${name} vom ${longDate(first, lang)} bis ${longDate(last, lang)}`, `Un sol de ${Math.ceil(days / per)} rayos: la luz del sol en ${name} del ${longDate(first, lang)} al ${longDate(last, lang)}`)}>
       <path d={d} class={line ? 'case' : cls} style={line ? 'stroke-width:1.6' : 'stroke:none'} />
     </svg>
-    {caption && <figcaption>{name}, {longDate(first)} to {longDate(last)}. {per === 1 ? 'Each ray is one day' : `Each ray is ${per} days`}: a long ray means a lot of sunlight reached the ground. Data: NASA POWER.</figcaption>}
+    {caption && (lang === 'es'
+      ? <figcaption>{name}, del {longDate(first, lang)} al {longDate(last, lang)}. {per === 1 ? 'Cada rayo es un día' : `Cada rayo son ${per} días`}: un rayo largo quiere decir que llegó mucho sol al suelo. Datos: NASA POWER.</figcaption>
+      : <figcaption>{name}, {longDate(first)} to {longDate(last)}. {per === 1 ? 'Each ray is one day' : `Each ray is ${per} days`}: a long ray means a lot of sunlight reached the ground. Data: NASA POWER.</figcaption>)}
   </figure>
 )}

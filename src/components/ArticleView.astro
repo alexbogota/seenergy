@@ -1,5 +1,5 @@
 ---
-// One article, English or German. The text comes from src/content/, the pieces between the paragraphs from the components below.
+// One article in any language of the site. The text comes from src/content/, the pieces between the paragraphs from the components below.
 import { render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Scale from './Scale.astro';
@@ -21,18 +21,21 @@ import SunniestWeek from './SunniestWeek.astro';
 import MountTable from './MountTable.astro';
 import Letter from './Letter.astro';
 import SunFigure from './SunFigure.astro';
-import CityTable from './de/CityTable.astro';
-import ModuleTable from './de/ModuleTable.astro';
-import StorageTable from './de/StorageTable.astro';
+import CityTable from './CityTable.astro';
+import ModuleTable from './ModuleTable.astro';
+import StorageTable from './StorageTable.astro';
+import VoltTable from './VoltTable.astro';
+import RechargeTable from './RechargeTable.astro';
+import MonthTable from './MonthTable.astro';
 import { sectionById, niceDate } from '../lib/site';
 import { refById, skyOf, type Entry } from '../lib/pages';
-import type { Lang } from '../lib/i18n';
+import { baseOf, tr, type Lang } from '../lib/i18n';
 interface Props { entry: Entry; lang?: Lang }
 const { entry, lang = 'en' } = Astro.props;
-const t = (en: string, de: string) => (lang === 'de' ? de : en), base = lang === 'de' ? '/de' : '';
+const t = tr(lang), base = baseOf(lang);
 const inline = (x: string) => x.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
 const keep = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/plug-in|state-by-state/gi, '<span style="white-space:nowrap">$&</span>');
-const comps = { Scale, Plate, RunTable, Gear, Squares, LawTable, StationTable, ModelTable, SavingsTable, FillTable, HouseDay, UkTable, BlanketTool, SunniestWeek, MountTable, Letter, SunFigure, CityTable, ModuleTable, StorageTable };
+const comps = { Scale, Plate, RunTable, Gear, Squares, LawTable, StationTable, ModelTable, SavingsTable, FillTable, HouseDay, UkTable, BlanketTool, SunniestWeek, MountTable, Letter, SunFigure, CityTable, ModuleTable, StorageTable, VoltTable, RechargeTable, MonthTable };
 const { Content } = await render(entry as any);
 const d = entry.data as any, sec = sectionById(entry.id.split('/')[0], lang)!;
 const related = (await Promise.all(d.related.map((id: string) => refById(id, lang)))).filter(Boolean) as any[];
@@ -49,13 +52,13 @@ const related = (await Promise.all(d.related.map((id: string) => refById(id, lan
     <div class="cols" style="margin-top:clamp(2.4rem,5vw,4rem)">
       <article class="prose">
         <Content components={comps} />
-        {d.gaps.length > 0 && <><h2>{t('What we have not checked', 'Was wir nicht geprüft haben')}</h2><ul>{d.gaps.map((g: string) => <li set:html={inline(g)} />)}</ul></>}
-        {d.sources.length > 0 && <><h2>{t('Sources', 'Quellen')}</h2><ul class="src">{d.sources.map((s: any) => <li><a href={s.u} rel="noopener">{s.t}</a>{s.n && `. ${s.n}`}</li>)}</ul></>}
-        <p class="stamp">{t('Written and checked', 'Geschrieben und geprüft am')} {niceDate(d.updated, lang)}. {t('Found a mistake?', 'Fehler gefunden?')} <a href={t('/contact/', '/de/ueber-uns/#kontakt')}>{t('Tell us', 'Schreib uns')}</a>.</p>
+        {d.gaps.length > 0 && <><h2>{t('What we have not checked', 'Was wir nicht geprüft haben', 'Lo que no hemos comprobado')}</h2><ul>{d.gaps.map((g: string) => <li set:html={inline(g)} />)}</ul></>}
+        {d.sources.length > 0 && <><h2>{t('Sources', 'Quellen', 'Fuentes')}</h2><ul class="src">{d.sources.map((s: any) => <li><a href={s.u} rel="noopener">{s.t}</a>{s.n && `. ${s.n}`}</li>)}</ul></>}
+        <p class="stamp">{t('Written and checked', 'Geschrieben und geprüft am', 'Escrito y comprobado el')} {niceDate(d.updated, lang)}. {t('Found a mistake?', 'Fehler gefunden?', '¿Has visto un error?')} <a href={t('/contact/', '/de/ueber-uns/#kontakt', '/es/quienes-somos/#contacto')}>{t('Tell us', 'Schreib uns', 'Escríbenos')}</a>.</p>
       </article>
-      {d.plate && <aside class="rail"><Plate title={d.plateTitle ?? t('Key numbers', 'Kurz und knapp')} rows={d.plate} note={d.plateNote} /></aside>}
+      {d.plate && <aside class="rail"><Plate title={d.plateTitle ?? t('Key numbers', 'Kurz und knapp', 'En corto')} rows={d.plate} note={d.plateNote} /></aside>}
     </div>
-    {related.length > 0 && <section style="padding-bottom:clamp(3rem,7vw,6rem)"><h2 style="margin-top:0">{t('Plugged into this page', 'Passt dazu')}</h2><PageList pages={related} /></section>}
+    {related.length > 0 && <section style="padding-bottom:clamp(3rem,7vw,6rem)"><h2 style="margin-top:0">{t('Plugged into this page', 'Passt dazu', 'Sigue por aquí')}</h2><PageList pages={related} /></section>}
   </div>
 </Layout>
 <script>

@@ -1,0 +1,63 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HomeSun from '../../components/tools/HomeSun.astro';
+import SunFigure from '../../components/SunFigure.astro';
+import PageList from '../../components/PageList.astro';
+import Art from '../../components/Art.astro';
+import { pagesOf } from '../../lib/pages';
+import { allCities } from '../../lib/pv';
+import { arts } from '../../lib/art';
+import { nf } from '../../lib/i18n';
+const solar = await pagesOf('solar-de-balcon', 'es'), dark = await pagesOf('apagones', 'es');
+const lands = new Set(allCities.map((c) => c.country)).size;
+// things on one baseline, each made of exactly the energy it uses
+const walk = ([
+  ['apagones/calor', 'botijo', 'Botijo', 'todo el verano'], ['calculadoras/gasto', 'kettle', 'Un litro de té', 'hervirlo una vez'], ['apagones/internet', 'wifi', 'Router', 'un día'],
+  ['calculadoras/autonomia', 'laptop', 'Teletrabajo', 'un día'], ['apagones/nevera', 'kuehlschrank', 'Nevera', 'un día'], ['apagones/que-bateria', 'station', 'Batería', 'tamaño mediano'],
+] as const).map(([id, art, name, time]) => ({ href: `/es/${id}/`, art, name, time, n: arts[art].n }));
+---
+<Layout home title="See Energy: solar de balcón y apagones, dibujados a escala" description="Kits solares de balcón y baterías para apagones, en España y América Latina. Normas leídas en la fuente, cuentas honestas y cada número a la misma escala." sky="day">
+  <HomeSun lang="es" h1="Mira lo que da de sí un balcón al sol" lead="Paneles que se cuelgan y baterías que aguantan un apagón, para quien vive en un piso o en una casa pequeña. Cada número de este sitio está dibujado a la misma escala: ves la respuesta antes de leerla." />
+  <section class="wrap" style="padding-block:clamp(3rem,7vw,5.5rem)">
+    <h2 style="margin:0">Los paneles hacen el turno de día</h2>
+    <p class="measure">Un kit en la barandilla baja la factura un poco cada día de sol. Qué permite la norma en España, cuánto ahorra en tu ciudad, cómo pedir permiso y qué pasa al otro lado del Atlántico.</p>
+    <PageList pages={solar} />
+  </section>
+
+  <section class="golden band">
+    <div class="wrap">
+      <div class="g2">
+        <div><h2 style="margin:0">Tres ciudades, un año, una escala</h2>
+          <p>Cada rayo es un día real de sol, sacado de datos de satélite. Puedes dibujar el sol de tu ciudad, una de {allCities.length} en {lands} países, de cualquier año desde 1984 o a partir de un cumpleaños. Gratis, para colgar, bordar o regalar.</p>
+          <p><a class="btn" href="/es/tu-sol/">Dibuja tu sol</a></p></div>
+        <div class="three">{[['seville', 'Sevilla'], ['mexico-city', 'Ciudad de México'], ['buenos-aires', 'Buenos Aires']].map(([id, n]) => <div><SunFigure city={id} name={n} caption={false} cls="use" size={300} from="2025-01-01" lang="es" /><span>{n}</span></div>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="night band">
+    <div class="wrap">
+      <h2 style="margin:0">Las baterías hacen el turno de noche</h2>
+      <p class="measure">Cuando cae la red, los paneles caen con ella. Lo que mantiene una casa en marcha es una batería, y la pregunta es siempre la misma: ¿cuánta y cuántas horas? Cada dibujo está hecho con la energía exacta que gasta esa cosa. El botijo no gasta ninguna.</p>
+      <ul class="walk">{walk.map((x) => <li><a href={x.href}><Art id={x.art} label={`${x.name}, ${x.time}: ${x.n} cuadrados, ${x.n * 10} vatios hora`} /><b>{x.name}</b><span>{x.time}, {nf(x.n * 10, 0, 'es')} Wh</span></a></li>)}</ul>
+      <PageList pages={dark} />
+      <p>O empieza por una calculadora: <a href="/es/calculadoras/autonomia/">¿Cuántas horas aguanta la batería?</a></p>
+      <div class="how">
+        <div><h3>Las normas, en la fuente</h3><p>Leemos la ley o la página oficial, la enlazamos y ponemos la fecha. <a href="/es/solar-de-balcon/normas/">Lo que dice el BOE de los kits</a>.</p></div>
+        <div><h3>Cuentas que puedes repetir</h3><p>Cada tabla y cada calculadora sigue una fórmula abierta, con las pérdidas dentro. <a href="/es/como-calculamos/">Cómo calculamos</a>.</p></div>
+        <div><h3>Lo que no sabemos</h3><p>Cada página acaba con lo que no hemos comprobado. Nadie paga por aparecer. <a href="/es/quienes-somos/">Quiénes somos</a>.</p></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+<style is:global>
+  .band { padding-block: clamp(3rem, 7vw, 6rem); }
+  .g2 { display: grid; gap: 2rem 3.5rem; align-items: center; }
+  @media (min-width: 60rem) { .g2 { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); } }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; font-weight: 640; text-align: center; } .three .scale { margin: 0 !important; } .three svg { width: 100%; }
+  .walk { list-style: none; padding: 0; margin: 2.6rem 0 1.4rem; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2.2rem 2.4rem; }
+  .walk li { margin: 0; } .walk a { color: inherit; text-decoration: none; display: grid; justify-items: start; } .walk b { margin-top: 0.8rem; font-stretch: 104%; line-height: 1.2; } .walk span { color: var(--soft); font-stretch: 88%; } .walk a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+  .walk .artfig svg { --k: 0.86; }
+  .how { display: grid; gap: 1.6rem 3rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+  .how h3 { margin: 0; } .how p { margin-top: 0.5rem; }
+</style>

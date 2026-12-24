@@ -2,12 +2,12 @@
 import Text from '../layouts/Text.astro';
 import { site } from '../lib/site';
 import { allRefs } from '../lib/pages';
-const n = (await allRefs()).length, m = (await allRefs('de')).length;
+const n = (await allRefs()).length, m = (await allRefs('de')).length, k = (await allRefs('es')).length;
 ---
 <Text title="For partners" description="For affiliate managers and makers: what See Energy covers, where products appear, how links are marked, and what we do not do." lead="You make batteries, panels or the things that go with them, and you want to know what kind of site this is before you say yes. Here is the short version, without a media kit.">
   <h2>What this is</h2>
   <p>An independent site in English about plug-in solar and backup power for renters and small homes, first of all in the United States and Great Britain. It started in December 2026 and has {n} articles and tools. It is new, so we do not show you traffic numbers yet. We would rather show you the pages.</p>
-  <p>There is a <a href="/de/">German part</a> as well: {m} articles and tools about balcony solar and backup power, written for Germany, Austria and Switzerland and not translated.{site.impressum ? '' : ' It is complete, but still a preview: search engines stay out until the German imprint is filled in.'}</p>
+  <p>Two more parts have texts of their own, not translations. The <a href="/de/">German one</a>: {m} articles and tools about balcony solar and backup power for Germany, Austria and Switzerland. The <a href="/es/">Spanish one</a>: {k} articles and tools, balcony solar for Spain and power cuts for Spain and Latin America, with 120 and 230 volt models kept apart.{site.impressum ? '' : ' Both are complete, but still a preview: search engines stay out until the imprint is filled in.'}</p>
   <h2>Where products appear</h2>
   <div class="tbl"><table>
     <thead><tr><th scope="col">Products</th><th scope="col">Pages to look at</th></tr></thead>
@@ -20,6 +20,8 @@ const n = (await allRefs()).length, m = (await allRefs('de')).length;
       <tr><th scope="row">Storm season</th><td><a href="/lights-out/before-the-storm/">Before the storm</a>, <a href="/lights-out/cooking/">Coffee and hot food</a>, <a href="/backup-power/apartment-kit/">Kit for an apartment</a>, <a href="/backup-power/storage-and-care/">Storing and charging it</a></td></tr>
       <tr><th scope="row">Outdoors</th><td><a href="/no-outlet/campsite/">Campsite</a>, <a href="/no-outlet/movie-night/">Backyard movie</a>, <a href="/no-outlet/chicken-coop/">Chicken coop</a>, <a href="/no-outlet/shed/">Shed</a></td></tr>
       <tr><th scope="row">German market: balcony kits, storage, power stations, tariffs</th><td><a href="/de/balkonkraftwerk/kaufen/">What to check before buying a kit</a>, <a href="/de/balkonkraftwerk/speicher/">When storage pays off</a>, <a href="/de/notstrom/welche-powerstation/">Which power station?</a>, <a href="/de/balkonkraftwerk/stromtarif/">Dynamic tariffs</a>, <a href="/de/rechner/ertrag/">the calculator</a></td></tr>
+      <tr><th scope="row">Spain: balcony kits, export limiters, batteries</th><td><a href="/es/solar-de-balcon/comprar/">What to check before buying a kit</a>, <a href="/es/solar-de-balcon/antivertido/">Export limiters</a>, <a href="/es/solar-de-balcon/bateria/">When a battery pays off</a>, <a href="/es/calculadoras/ahorro/">the calculator</a></td></tr>
+      <tr><th scope="row">Spanish-speaking countries: power stations and panels</th><td><a href="/es/apagones/que-bateria/">Which power station?</a>, <a href="/es/apagones/voltaje/">120 or 230 volts, by country</a>, <a href="/es/apagones/cortes-frecuentes/">Weekly power cuts</a>, <a href="/es/apagones/nevera/">Running a refrigerator</a></td></tr>
       <tr><th scope="row">Craft supplies and patterns</th><td><a href="/sunroom/make-your-sun/">Make your sun</a>, <a href="/sunroom/a-ray-a-day/">A Ray a Day 2027</a>, <a href="/sunroom/cyanotype/">Sun prints</a></td></tr>
     </tbody>
   </table></div>

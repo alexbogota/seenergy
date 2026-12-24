@@ -1,21 +1,23 @@
 ---
 // Hours a battery runs a load, by the site formula (src/lib/energy.ts). Loads in average watts.
 import { hours, fmtHours, fmtNum } from '../lib/energy';
-import { langOf } from '../lib/i18n';
+import { langOf, tr } from '../lib/i18n';
 interface Props { loads: { name: string; watts: number; dc?: boolean }[]; sizes?: number[]; caption?: string }
 const lang = langOf(Astro.url.pathname);
-const t = (en: string, de: string) => (lang === 'de' ? de : en);
-const { loads, sizes = [256, 512, 1024, 2048], caption = t('How long a full power station lasts', 'So lange hält eine volle Powerstation') } = Astro.props;
+const t = tr(lang);
+const { loads, sizes = [256, 512, 1024, 2048], caption = t('How long a full power station lasts', 'So lange hält eine volle Powerstation', 'Cuánto aguanta una batería llena') } = Astro.props;
 ---
 <div class="tbl">
   <table class="stack" style={`--c:${sizes.length}`}>
     <caption>{caption}</caption>
-    <thead><tr><th scope="col">{t('Load', 'Gerät')}</th>{sizes.map((s) => <th scope="col" class="n">{fmtNum(s, 0, lang)} Wh</th>)}</tr></thead>
+    <thead><tr><th scope="col">{t('Load', 'Gerät', 'Aparato')}</th>{sizes.map((s) => <th scope="col" class="n">{fmtNum(s, 0, lang)} Wh</th>)}</tr></thead>
     <tbody>
-      {loads.map((l) => <tr><th scope="row">{l.name}<br /> <span class="soft small">{l.watts} W {t('on average', 'im Mittel')}</span></th>{sizes.map((s) => <td class="n">{fmtHours(hours(s, l.watts, !l.dc), lang)}</td>)}</tr>)}
+      {loads.map((l) => <tr><th scope="row">{l.name}<br /> <span class="soft small">{l.watts} W {t('on average', 'im Mittel', 'de media')}</span></th>{sizes.map((s) => <td class="n">{fmtHours(hours(s, l.watts, !l.dc), lang)}</td>)}</tr>)}
     </tbody>
   </table>
 </div>
-{lang === 'de'
+{lang === 'es'
+  ? <p class="small soft">Nuestra estimación: el 85 % de la capacidad de la caja llega al enchufe y la batería gasta unos 10 W en sí misma{loads.some((l) => l.dc) ? ' mientras sus enchufes están encendidos' : ''}. <a href="/es/como-calculamos/#autonomia">Cómo calculamos</a>.</p>
+  : lang === 'de'
   ? <p class="small soft">Unsere Schätzung: 85 % der Kapazität auf dem Karton kommen an der Steckdose an, und die Station braucht etwa 10 W für sich selbst{loads.some((l) => l.dc) ? ', solange ihre Steckdosen eingeschaltet sind' : ''}. <a href="/de/so-rechnen-wir/#laufzeit">So rechnen wir</a>.</p>
   : <p class="small soft">Our estimate: 85% of the label capacity reaches the outlet, and the station uses about 10 W for itself{loads.some((l) => l.dc) ? ' while its AC outlets are on' : ''}. <a href="/how-we-calculate/#runtime">How we calculate</a>.</p>}

@@ -1,19 +1,19 @@
 ---
 import data from '../../data/devices.json';
-import { langOf } from '../lib/i18n';
+import { langOf, tr } from '../lib/i18n';
 interface Props { legend: string }
-const de = langOf(Astro.url.pathname) === 'de';
-const list = (data.devices as any[]).map((d) => (de ? { ...d, name: d.de, w: d.wde ?? d.w, peak: d.pde ?? d.peak } : d));
+const lang = langOf(Astro.url.pathname), t = tr(lang);
+const list = (data.devices as any[]).map((d) => (lang === 'en' ? d : { ...d, name: d[lang], w: d.wde ?? d.w, peak: d.pde ?? d.peak }));
 ---
 <fieldset class="devs">
   <legend class="label">{Astro.props.legend}</legend>
   <ul>
     {list.map((d) => (
       <li><label><input type="checkbox" data-id={d.id} data-peak={d.peak} checked={d.on} /> <span>{d.name}</span></label>
-        <span class="w"><input type="number" min="1" max="3000" value={d.w} aria-label={de ? `Watt im Mittel: ${d.name}` : `Average watts of ${d.name}`} /> W</span></li>
+        <span class="w"><input type="number" min="1" max="3000" value={d.w} aria-label={t(`Average watts of ${d.name}`, `Watt im Mittel: ${d.name}`, `Vatios de media: ${d.name}`)} /> W</span></li>
     ))}
-    <li><label><input type="checkbox" data-id="own" data-peak="0" /> <span>{de ? 'Etwas anderes' : 'Something else'}</span></label>
-      <span class="w"><input type="number" min="1" max="3000" value="100" aria-label={de ? 'Watt im Mittel: eigenes Gerät' : 'Average watts of your own device'} /> W</span></li>
+    <li><label><input type="checkbox" data-id="own" data-peak="0" /> <span>{t('Something else', 'Etwas anderes', 'Otra cosa')}</span></label>
+      <span class="w"><input type="number" min="1" max="3000" value="100" aria-label={t('Average watts of your own device', 'Watt im Mittel: eigenes Gerät', 'Vatios de media: tu aparato')} /> W</span></li>
   </ul>
 </fieldset>
 <style is:global>

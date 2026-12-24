@@ -1,0 +1,41 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageList from '../../../components/PageList.astro';
+import Cost from '../../../components/tools/Cost.astro';
+import { prices, tariff } from '../../../lib/pv';
+import { refById } from '../../../lib/pages';
+import { nf } from '../../../lib/i18n';
+const names: Record<string, string> = { AZ: 'Arizona', CA: 'California', CO: 'Colorado', FL: 'Florida', IL: 'Illinois', NV: 'Nevada', NJ: 'Nueva Jersey', NM: 'Nuevo México', NY: 'Nueva York', TX: 'Texas' };
+const states = Object.entries(prices.states as Record<string, number>).filter(([k]) => names[k]).map(([k, v]) => ({ k, v, n: names[k] }));
+const p = tariff('ES')!.v;
+const eur = (w: number, h: number) => { const x = ((w * h * 365) / 1000) * p; return `${nf(x, x < 10 ? 2 : 0, 'es', x < 10)}\u00a0€`; };
+const table = [['Un vatio que nunca duerme', 1, 24], ['Router wifi', 10, 24], ['Bombilla LED, 5 horas al día', 9, 5], ['Televisor, 4 horas al día', 90, 4], ['Portátil, 8 horas al día', 30, 8], ['Nevera, 200 kWh al año', 23, 24], ['Acuario', 65, 24], ['Aire portátil, 60 días de 6 horas', 900, (60 * 6) / 365], ['Calefactor, 90 días de 4 horas', 2000, (90 * 4) / 365]] as [string, number, number][];
+const related = (await Promise.all(['calculadoras/ahorro', 'solar-de-balcon/cuanto-ahorra', 'apagones/nevera', 'calculadoras/autonomia'].map((id) => refById(id, 'es')))).filter(Boolean) as any[];
+---
+<Layout title="Calculadora de consumo: ¿cuánto gasta este aparato?" description="Elige un aparato, las horas y tu precio del kWh y mira cuánto cuesta al mes y al año. Sirve en cualquier país, con la fórmula a la vista." sky="day" kind="WebApplication" crumbs={[{ name: 'Calculadoras', href: '/es/calculadoras/' }]}>
+  <div class="wrap">
+    <p class="crumb" style="margin:0"><a href="/es/calculadoras/">Calculadoras</a></p>
+    <header class="head"><h1>¿Cuánto gasta este aparato?</h1>
+      <p class="answer">Elige un aparato y cuántas horas funciona. Cada cuadrado son 10 vatios hora. Así ves de un vistazo por qué la bombilla no es tu problema y el calefactor sí.</p></header>
+    <Cost lang="es" states={states} />
+    <section class="measure" style="padding-block:clamp(2.5rem,6vw,4.5rem) 0">
+      <h2 style="margin-top:0">Un año en España, a {nf(p, 2, 'es', true)} € el kWh</h2>
+      <div class="tbl"><table>
+        <thead><tr><th scope="col">Qué</th><th scope="col" class="n">kWh al año</th><th scope="col" class="n">Cuesta al año</th></tr></thead>
+        <tbody>{table.map(([n, w, h]) => <tr><th scope="row">{n}<br /><span class="soft small">{nf(w, 0, 'es')} W</span></th><td class="n">{nf((w * h * 365) / 1000, w * h < 100 ? 1 : 0, 'es')}</td><td class="n">{eur(w, h)}</td></tr>)}</tbody>
+      </table></div>
+      <h2>La regla que merece la pena recordar</h2>
+      <p><strong>Un vatio que nunca duerme cuesta {eur(1, 24)} al año en España.</strong> En cualquier país: multiplica tu precio del kWh por 8,76. Si una caja del rincón gasta 12 vatios día y noche, ya sabes la respuesta sin calculadora: unos {nf(Math.round(((12 * 24 * 365) / 1000) * p), 0, 'es')} €.</p>
+      <h2>Dónde encontrar los vatios</h2>
+      <ul>
+        <li><strong>En la placa,</strong> si el aparato calienta. Un hervidor y un calefactor gastan de verdad lo que pone.</li>
+        <li><strong>En la etiqueta de eficiencia,</strong> si es una nevera o un televisor. Los kWh al año divididos entre 8,76 son los vatios de media.</li>
+        <li><strong>Con un medidor de enchufe,</strong> en todo lo demás. Déjalo un día entero y divide los vatios hora entre 24.</li>
+      </ul>
+      <h2>Lo que la calculadora no cuenta</h2>
+      <p>Lo que pagas aunque no enciendas nada: la potencia contratada, el alquiler del contador, la cuota fija. Si divides toda tu factura entre los kWh, eso va dentro y el resultado se parece más a lo que sale de tu cuenta. En muchos países el precio sube por tramos según lo que gastas. Entonces usa el precio de tu último tramo: es el que te ahorras.</p>
+      <p>Los precios de España salen del <a href="https://pvpc.es/historico" rel="noopener">histórico del PVPC</a> más impuestos, los del resto de Europa de <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table" rel="noopener">Eurostat</a>, los de Estados Unidos de la <a href={prices.source} rel="noopener">EIA</a>. Para América Latina escribe el tuyo.</p>
+    </section>
+    <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Sigue por aquí</h2><PageList pages={related} /></section>
+  </div>
+</Layout>
