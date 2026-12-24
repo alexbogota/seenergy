@@ -1,5 +1,6 @@
 ---
 import Text from '../layouts/Text.astro';
+import { anyLive } from '../lib/partners';
 import { site } from '../lib/site';
 ---
 <Text title="About See Energy" description="See Energy explains plug-in solar and backup power to people without a roof of their own, with laws read at the source and every number drawn to one scale." lead="Energy is invisible, and that is why it is easy to sell badly. We draw it. One square is 10 watt-hours, on every page, and once you have seen a refrigerator next to a phone in those squares, a sales page has a harder time with you.">
@@ -16,7 +17,9 @@ import { site } from '../lib/site';
   <h2>Who is behind it</h2>
   <p>See Energy is a small independent project, started in December 2026. It does not belong to a maker, a shop, a utility or an installer. We are not electricians, lawyers or doctors, and where a question needs one, the page says so. An AI assistant helps with research, calculations, drafts and code. <a href="/editorial-policy/">Our editorial policy</a> describes how we use it and what it may not do.</p>
   <h2>How it earns money</h2>
-  <p>Today it does not. Later some links to shops may pay us a commission when you buy. Those links will be marked where they stand, and they will not change an order, a number or an opinion. The details are in the <a href="/disclosure/">affiliate disclosure</a>.</p>
+  {anyLive()
+    ? <p>Some links to shops pay us a commission when you buy. They are marked where they stand, and they do not change an order, a number or an opinion. The details are in the <a href="/disclosure/">affiliate disclosure</a>.</p>
+    : <p>Today it does not. Later some links to shops may pay us a commission when you buy. Those links will be marked where they stand, and they will not change an order, a number or an opinion. The details are in the <a href="/disclosure/">affiliate disclosure</a>.</p>}
   <h2>Say something</h2>
   <p>A wrong number, a law that changed, a thing you had to keep alive in an outage: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 </Text>

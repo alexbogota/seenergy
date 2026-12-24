@@ -1,5 +1,5 @@
 {
-  "note": "Affiliate partners and links. Nothing becomes an affiliate link until the partner is approved: set enabled to true and fill in the link url. Pages then show a marked button that goes through /go/<link>/ (noindex, nofollow). Link ids are generic: some programmes forbid their brand name in a URL. A link id is the id of a model in data/stations.json or of a gear item in data/gear.json.",
+  "note": "Affiliate partners and links. Nothing becomes an affiliate link until the partner is approved: set enabled to true and fill in the link url. Pages then show a marked button that goes through /go/<link>/ (noindex, nofollow). Link ids are generic: some programmes forbid their brand name in a URL. A link id is the id of a model in data/stations.json.",
   "partners": {
     "bluetti": { "name": "BLUETTI", "enabled": false },
     "anker": { "name": "Anker SOLIX", "enabled": false },
