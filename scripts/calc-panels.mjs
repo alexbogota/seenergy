@@ -6,14 +6,14 @@
 // 2. Spread the day over half-hour steps (Collares-Pereira and Rabl for the total, Liu and Jordan for the diffuse part).
 // 3. Turn each step onto the panel (HDKR sky model, ground reflects 20%), with less light getting in at flat angles.
 // 4. Output = light on the panel x 0.78. The missing 22% are heat, cables, inverter, dirt and uneven cells.
-// Averages over all full years on record.
+// Averages over the last 20 finished years: one kind of satellite record, and close to today's sunlight.
 //
 // Checked on December 24, 2026 against PVWatts 8.5 (National Laboratory of the Rockies, 14% losses), kWh a year from 1 kW:
-// New York tilted 1312, upright 831; Phoenix tilted 1791, upright 1066. Ours: 1249, 860, 1820, 1102, so -5% to +4%.
+// New York tilted 1312, upright 831; Phoenix tilted 1791, upright 1066. Ours: 1257, 865, 1841, 1111, so -4% to +4%.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const cities = JSON.parse(readFileSync('data/cities.json', 'utf8')).cities;
-const RATIO = 0.78, ALBEDO = 0.2, SUN = 1.361, rad = Math.PI / 180;
+const YEARS = 20, RATIO = 0.78, ALBEDO = 0.2, SUN = 1.361, rad = Math.PI / 180;
 const DAY = 86400000;
 const planes = { upright: [90, 0], uprightEast: [90, -90], uprightWest: [90, 90], tilted: [30, 0], tiltedEast: [30, -90], tiltedWest: [30, 90] };
 
@@ -67,7 +67,7 @@ const result = {};
 for (const c of cities) {
   const file = `public/data/sun/${c.id}.json`;
   if (!existsSync(file)) { console.log(`${c.id}: no sun data yet`); continue; }
-  const sun = JSON.parse(readFileSync(file, 'utf8'));
+  const sun = JSON.parse(readFileSync(file, 'utf8')); // the finished years; the current one does not count here
   const t0 = Date.parse(sun.start);
   const last = new Date(t0 + (sun.v.length - 1) * DAY);
   const endYear = last.getUTCMonth() === 11 && last.getUTCDate() === 31 ? last.getUTCFullYear() : last.getUTCFullYear() - 1;
@@ -80,6 +80,7 @@ for (const c of cities) {
       if (sun.v[i] < 0) continue;
       const d = new Date(t0 + i * DAY), y = d.getUTCFullYear();
       if (y > endYear) break;
+      if (y <= endYear - YEARS) continue;
       const n = Math.round((Date.UTC(y, d.getUTCMonth(), d.getUTCDate()) - Date.UTC(y, 0, 1)) / DAY) + 1;
       sum[d.getUTCMonth()] += onPanel(sun.v[i] / 10, geo[n], st[n]); cnt[d.getUTCMonth()]++;
     }
@@ -88,7 +89,7 @@ for (const c of cities) {
     r[name] = Math.round(months.reduce((a, b) => a + b, 0));
     if (az === 0) r[`${name}Months`] = months.map((m) => Math.round(m));
   }
-  r.years = `1984-${endYear}`;
+  r.years = `${endYear - YEARS + 1}-${endYear}`;
   result[c.id] = r;
 }
 const note = 'kWh a year (and by month) from 1 kW of panels without shade, worked out from NASA POWER daily sunlight by scripts/calc-panels.mjs. upright = 90 degrees, tilted = 30 degrees, facing the equator; East and West = facing that way.';
