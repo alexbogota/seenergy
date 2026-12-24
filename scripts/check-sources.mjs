@@ -23,6 +23,7 @@ for (const [f, key] of [['data/laws.json', 'states'], ['data/stations.json', 'st
   if (existsSync(f)) for (const x of JSON.parse(readFileSync(f, 'utf8'))[key]) add(x.url, f, x.q);
 }
 const only = process.argv[2]; // part of an address or of a file name, to test a few
+const wide = Number(process.argv[3]) || 120; // letters shown before and after the fact
 // These sites turn robots away or need a real browser. They are listed for a look by hand, not as a problem.
 const byHand = ['cdc.gov', 'foodsafety.gov', 'fsis.usda.gov', 'fda.gov', 'ftc.gov', 'eia.gov', 'iea.org', 'science.org', 'ifas.ufl.edu', 'leginfo.legislature.ca.gov', 'lis.virginia.gov', 'le.utah.gov', 'gesetze-im-internet.de', 'schleswig-holstein.de', 'galaxus.at'];
 const refuses = (u) => byHand.some((h) => new URL(u).hostname.endsWith(h));
@@ -52,7 +53,7 @@ const one = async ([url, j]) => {
     const low = norm(t);
     for (const q of j.q) {
       const at = []; // up to three places, so one can see the number in its sentence
-      for (let i = low.indexOf(norm(q)); i >= 0 && at.length < 4; i = low.indexOf(norm(q), i + 200)) at.push(`…${t.slice(Math.max(0, i - 120), i + q.length + 160).trim()}…`);
+      for (let i = low.indexOf(norm(q)); i >= 0 && at.length < 4; i = low.indexOf(norm(q), i + 200)) at.push(`…${t.slice(Math.max(0, i - wide), i + q.length + wide + 40).trim()}…`);
       r.found.push(at.length ? `ok "${q}": ${at.join(' | ')}` : `NOT FOUND "${q}"`);
     }
   } catch (e) { r.status = `ERROR ${e.cause?.code ?? e.name}`; }

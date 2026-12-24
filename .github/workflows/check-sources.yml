@@ -9,6 +9,9 @@ on:
       only:
         description: 'Check only addresses that contain this text (optional)'
         required: false
+      width:
+        description: 'Letters to show around the fact (optional)'
+        required: false
 
 permissions:
   contents: read
@@ -23,6 +26,7 @@ jobs:
         with:
           node-version: 24
       - run: sudo apt-get install -y -q poppler-utils > /dev/null
-      - run: node scripts/check-sources.mjs "$ONLY"
+      - run: node scripts/check-sources.mjs "$ONLY" "$WIDTH"
         env:
           ONLY: ${{ inputs.only }}
+          WIDTH: ${{ inputs.width }}
