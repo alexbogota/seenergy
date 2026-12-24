@@ -1,5 +1,5 @@
 {
-  "note": "Power stations named on the site. Numbers are the makers' own, read on their US product pages (the C300 on the maker's Australian guide) on the date below. Not tested by us.",
+  "note": "Power stations named on the site. Numbers are the makers' own, read on their US product pages on the date below. Not tested by us.",
   "checked": "2026-12-24",
   "stations": [
     {
@@ -39,12 +39,13 @@
       "class": "small",
       "wh": 288,
       "watts": 300,
-      "kg": null,
+      "kg": 4.13,
       "switchMs": 10,
-      "url": "https://www.ankersolix.com/au/blogs/news/best-portable-power-station-buying-guide-in-australia",
+      "url": "https://www.ankersolix.com/products/c300",
       "q": [
-        "C300",
-        "288Wh"
+        "288Wh",
+        "300W",
+        "9.1lb"
       ]
     },
     {

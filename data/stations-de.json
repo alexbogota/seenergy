@@ -1,11 +1,11 @@
 {
-  "note": "Power stations as sold in Germany. Numbers of makers and shops, read on the date below in the sources. We have not tested them.",
+  "note": "Power stations as sold in Germany and Spain (230 V). Numbers of makers and shops, read on the date below in the sources. We have not tested them. urlEs: the page for the Spanish part, if there is a better one.",
   "checked": "2026-12-24",
   "stations": [
     {"id": "de-station-a300", "brand": "Anker SOLIX", "name": "C300X", "wh": 288, "watts": 300, "kg": 4.1, "class": "small", "url": null},
     {"id": "de-station-b1000", "brand": "BLUETTI", "name": "Elite 100 V2", "wh": 1024, "watts": 1800, "kg": 11.5, "class": "mid", "url": "https://www.bluettipower.eu/products/elite-100-v2-portable-power-station"},
-    {"id": "de-station-a1000", "brand": "Anker SOLIX", "name": "C1000 Gen 2", "wh": 1024, "watts": 2000, "kg": 11.3, "class": "mid", "url": "https://www.ankersolix.com/de/products/c1000-gen2"},
-    {"id": "de-station-e1000", "brand": "EcoFlow", "name": "DELTA 3", "wh": 1024, "watts": 1800, "kg": 12.5, "class": "mid", "url": "https://de.ecoflow.com/products/delta-3-series-portable-power-station"},
-    {"id": "de-station-e2000", "brand": "EcoFlow", "name": "DELTA 3 Max", "wh": 2048, "watts": 2400, "kg": 20.3, "class": "large", "url": null}
+    {"id": "de-station-a1000", "brand": "Anker SOLIX", "name": "C1000 Gen 2", "wh": 1024, "watts": 2000, "kg": 11.3, "class": "mid", "url": "https://www.ankersolix.com/de/products/c1000-gen2", "urlEs": "https://www.ankersolix.com/eu/products/c1000-gen2"},
+    {"id": "de-station-e1000", "brand": "EcoFlow", "name": "DELTA 3", "wh": 1024, "watts": 1800, "kg": 12.5, "class": "mid", "url": "https://de.ecoflow.com/products/delta-3-series-portable-power-station", "urlEs": "https://es.ecoflow.com/products/delta-3-series-portable-power-station"},
+    {"id": "de-station-e2000", "brand": "EcoFlow", "name": "DELTA 3 Max", "wh": 2048, "watts": 2400, "kg": 20.3, "class": "large", "url": null, "urlEs": "https://es.ecoflow.com/products/delta-3-max-series-portable-power-station"}
   ]
 }
