@@ -4,7 +4,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const FILE = 'data/prices-europe.json';
-const q = new URLSearchParams({ format: 'JSON', lang: 'EN', product: '6000', nrg_cons: 'KWH2500-4999', unit: 'KWH', tax: 'I_TAX', currency: 'NAC', sinceTimePeriod: `${new Date().getUTCFullYear() - 2}-S1` });
+const q = new URLSearchParams({ format: 'JSON', lang: 'EN', nrg_cons: 'KWH2500-4999', unit: 'KWH', tax: 'I_TAX', currency: 'NAC', sinceTimePeriod: `${new Date().getUTCFullYear() - 2}-S1` });
 const url = `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?${q}`;
 const res = await fetch(url, { signal: AbortSignal.timeout(60000), headers: { 'user-agent': 'seenergy.com data script' } });
 if (!res.ok) { console.log(`::warning title=Prices::Eurostat answered ${res.status} ${(await res.text()).slice(0, 200)}`); process.exit(0); }
