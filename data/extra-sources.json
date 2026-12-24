@@ -2,153 +2,136 @@
  "note": "German laws at a second address. The official site gesetze-im-internet.de does not answer the computers of GitHub, so scripts/check-sources.mjs reads the same text at buzer.de.",
  "sources": [
   {
-   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089",
+   "url": "https://www.sec.cl/generacion-ciudadana-te4/declaracion-te4/",
    "q": [
-    "recaerá en el fabricante",
-    "no se conecten a la instalación a través de circuito dedicado",
-    "corriente de fuga",
-    "superior a 800 VA",
-    "declaración de conformidad"
+    "instalador eléctrico autorizado",
+    "TE-4",
+    "declarar",
+    "puesta en servicio"
    ]
   },
   {
-   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-18099",
+   "url": "https://www.sec.cl/generacion-distribuida-para-autoconsumo/",
    "q": [
-    "superior a 800 VA",
-    "corriente de fuga a tierra igual",
-    "recaerá en el fabricante"
+    "instalador",
+    "autoriz"
+   ]
+  },
+  {
+   "url": "https://modulor.cl/especialidades/electricidad/guia-energia-solar-fotovoltaica-te4/",
+   "q": [
+    "debe cumplir con"
+   ]
+  },
+  {
+   "url": "https://www.iec.ch/world-plugs",
+   "q": [
+    "Mexico",
+    "Peru",
+    "120 V"
+   ]
+  },
+  {
+   "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+   "q": [
+    "Mexico",
+    "Colombia",
+    "Peru",
+    "Chile",
+    "Argentina",
+    "Ecuador",
+    "Venezuela",
+    "Bolivia",
+    "Uruguay",
+    "Paraguay",
+    "Cuba",
+    "Dominican",
+    "Guatemala",
+    "Spain",
+    "Panama",
+    "Costa Rica",
+    "Honduras",
+    "Salvador",
+    "Nicaragua",
+    "Puerto Rico"
+   ]
+  },
+  {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089",
+   "q": [
+    "código de autoconsumo",
+    "comunicar",
+    "ANEXO I Sistemas para evitar el vertido",
+    "I.4",
+    "interrupción del suministro"
    ]
   },
   {
    "url": "https://libreria.miteco.gob.es/ebook/416/free_download",
    "q": [
-    "P<800 VA",
-    "800 VA",
-    "menor o igual a 800",
-    "inferior a 800",
-    "fabricante, importador",
-    "enchuf"
+    "comunicar",
+    "de oficio",
+    "baja tensión en los que la instalación generadora",
+    "menor de 100 kW"
    ]
   },
   {
-   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906",
+   "url": "https://www.miteco.gob.es/es/prensa/ultimas-noticias/2025/junio/se-presenta-el-informe-del-comite-de-analisis-de-la-crisis-elect.html",
    "q": [
-    "a petición de cualquier propietario",
-    "configuración o estado exteriores"
-   ]
-  },
-  {
-   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
-   "q": [
-    "El arrendatario no podrá realizar sin el consentimiento del arrendador"
-   ]
-  },
-  {
-   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758",
-   "q": [
-    "Su nombre o denominación social",
-    "específicamente al territorio español"
-   ]
-  },
-  {
-   "url": "https://www.ocu.org/vivienda-y-energia/paneles-fotovoltaicos/informe/paneles-solares-plug-play",
-   "q": [
-    "menos de 800 W",
-    "entre 100 y 300 euros",
-    "entre 400 y 700 kWh",
-    "Tiempo para amortizar"
-   ]
-  },
-  {
-   "url": "https://selectra.es/energia/noticias/placas-solares-2026-balcon-piso-permiso",
-   "q": [
-    "sin circuito propio",
-    "sin llamar a un instalador",
-    "distribuidora",
-    "declaración"
-   ]
-  },
-  {
-   "url": "https://www.sec.cl/generacion-ciudadana-te4/declaracion-te4/",
-   "q": [
-    "instalador",
-    "TE4"
-   ]
-  },
-  {
-   "url": "https://www.bcn.cl/leychile/navegar?idNorma=1038211",
-   "q": [
-    "20.571",
-    "instalador"
-   ]
-  },
-  {
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LSElec.pdf",
-   "q": [
-    "0.7",
-    "Generación Distribuida",
-    "Interconexión"
-   ]
-  },
-  {
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LSE.pdf",
-   "q": [
-    "0.7",
-    "Generación Distribuida",
-    "Interconexión"
-   ]
-  },
-  {
-   "url": "https://www.cfe.mx/negocio/generadoresexentos/Pages/default.aspx",
-   "q": [
-    "contrato",
-    "interconexión"
-   ]
-  },
-  {
-   "url": "https://app.cfe.mx/Aplicaciones/CCFE/SolicitudesGD/",
-   "q": [
-    "interconexión"
-   ]
-  },
-  {
-   "url": "https://www.gob.mx/tramites/ficha/interconexion-de-centrales-electricas-con-capacidad-menor-a-0-5-mw/CFE4487",
-   "q": [
-    "interconexión"
-   ]
-  },
-  {
-   "url": "https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0174_2021.htm",
-   "q": [
-    "se declaren sin entrega de excedentes",
-    "No entrega excedentes",
-    "de igual forma debe seguir el procedimiento"
-   ]
-  },
-  {
-   "url": "https://www.argentina.gob.ar/node/369480",
-   "q": [
-    "deberá ser instalado por el instalador calificado",
-    "inversores electrónicos de conexión a red"
-   ]
-  },
-  {
-   "url": "https://www.gob.pe/institucion/minem/normas-legales/",
-   "q": [
-    "generación distribuida"
-   ]
-  },
-  {
-   "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transicion-ecologica/paginas/2025/170625-informe-apagon.aspx",
-   "q": [
+    "reposición",
+    "horas",
     "12:33"
    ]
   },
   {
-   "url": "https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/",
+   "url": "https://interior.gencat.cat/es/arees_dactuacio/proteccio_civil/consells_autoproteccio_emergencies/kit-demergencia/",
    "q": [
-    "12:33",
-    "28 April"
+    "agua",
+    "radio"
+   ]
+  },
+  {
+   "url": "https://www.proteccioncivil.es/",
+   "q": [
+    "emergencias"
+   ]
+  },
+  {
+   "url": "https://www.emergenciassanitarias.gob.es/",
+   "q": [
+    "calor"
+   ]
+  },
+  {
+   "url": "https://www.aesan.gob.es/es/actualidad/actualidad-noticias/alimentos_refrigerados",
+   "q": [
+    "hay que tirar",
+    "aspecto u olor",
+    "evaluar"
+   ]
+  },
+  {
+   "url": "https://www.sanidad.gob.es/campannas/campanas07/bombillas.htm",
+   "q": [
+    "monóxido"
+   ]
+  },
+  {
+   "url": "https://www.comunidad.madrid/servicios/salud/intoxicacion-monoxido-carbono",
+   "q": [
+    "monóxido"
+   ]
+  },
+  {
+   "url": "https://www.insst.es/",
+   "q": [
+    "monóxido"
+   ]
+  },
+  {
+   "url": "https://www.gob.mx/cenapred",
+   "q": [
+    "cortes"
    ]
   }
  ]
