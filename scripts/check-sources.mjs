@@ -50,7 +50,7 @@ const one = async ([url, j]) => {
     const low = norm(t);
     for (const q of j.q) {
       const at = []; // up to three places, so one can see the number in its sentence
-      for (let i = low.indexOf(norm(q)); i >= 0 && at.length < 3; i = low.indexOf(norm(q), i + 200)) at.push(`…${t.slice(Math.max(0, i - 90), i + q.length + 110).trim()}…`);
+      for (let i = low.indexOf(norm(q)); i >= 0 && at.length < 4; i = low.indexOf(norm(q), i + 200)) at.push(`…${t.slice(Math.max(0, i - 120), i + q.length + 160).trim()}…`);
       r.found.push(at.length ? `ok "${q}": ${at.join(' | ')}` : `NOT FOUND "${q}"`);
     }
   } catch (e) { r.status = `ERROR ${e.cause?.code ?? e.name}`; }
