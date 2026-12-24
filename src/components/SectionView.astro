@@ -1,0 +1,27 @@
+---
+// The front page of a section: headline, two sentences, the list of its pages.
+import Layout from '../layouts/Layout.astro';
+import PageList from './PageList.astro';
+import SunFigure from './SunFigure.astro';
+import type { Section } from '../lib/site';
+import { pagesOf } from '../lib/pages';
+import type { Lang } from '../lib/i18n';
+interface Props { section: Section; lang?: Lang }
+const { section, lang = 'en' } = Astro.props;
+const keep = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/plug-in|state-by-state/gi, '<span style="white-space:nowrap">$&</span>');
+const list = await pagesOf(section.id, lang);
+---
+<Layout title={section.seo} description={section.description} sky={section.sky} kind="CollectionPage">
+  <div class="wrap">
+    <header class="head" style="padding-top:clamp(1.5rem,4vw,3.4rem)">
+      <h1 set:html={keep(section.title)} />
+      <p class="answer">{section.intro}</p>
+    </header>
+    {section.id === 'sunroom' && <div class="suns">{[['phoenix', 'Phoenix'], ['new-york', 'New York'], ['london', 'London'], ['seattle', 'Seattle']].map(([id, n]) => <div><SunFigure city={id} name={n} caption={false} cls="use" size={300} from="2025-01-01" /><span>{n}, 2025</span></div>)}</div>}
+    <div style="padding-block:1rem clamp(3rem,7vw,6rem)"><PageList pages={list} /></div>
+  </div>
+</Layout>
+<style is:global>
+  .suns { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.8rem 1.4rem; margin-top: 2.2rem; text-align: center; font-weight: 600; font-stretch: 92%; }
+  .suns .scale { margin: 0 !important; } .suns svg { width: 100%; height: auto; }
+</style>

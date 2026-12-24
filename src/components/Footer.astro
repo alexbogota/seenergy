@@ -1,9 +1,15 @@
 ---
 import Mark from './Mark.astro';
-import { site, sections } from '../lib/site';
+import { site } from '../lib/site';
+import { langOf, twinOf } from '../lib/i18n';
 import { anyLive } from '../lib/partners';
 import { pagesOf } from '../lib/pages';
-const cols = [
+const here = Astro.url.pathname, lang = langOf(here), de = lang === 'de', base = de ? '/de' : '';
+const cols = de ? [
+  { h: 'Balkonkraftwerk', id: 'balkonkraftwerk' },
+  { h: 'Notstrom', id: 'notstrom' },
+  { h: 'Rechner', id: 'rechner' },
+] : [
   { h: 'Plug-in solar', id: 'plug-in-solar' },
   { h: 'Backup power', id: 'backup-power' },
   { h: 'Lights out', id: 'lights-out' },
@@ -12,8 +18,8 @@ const cols = [
   { h: 'Sunroom', id: 'sunroom' },
   { h: 'Tools', id: 'tools' },
 ];
-const data = await Promise.all(cols.map(async (c) => ({ ...c, pages: (await pagesOf(c.id)).slice(0, 7), total: (await pagesOf(c.id)).length })));
-const about = [['/about/', 'About'], ['/how-we-calculate/', 'How we calculate'], ['/editorial-policy/', 'Editorial policy'], ['/partners/', 'For partners'], ['/disclosure/', 'Affiliate disclosure'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms'], ['/contact/', 'Contact'], ['/all-pages/', 'All pages']];
+const data = await Promise.all(cols.map(async (c) => ({ ...c, pages: (await pagesOf(c.id, lang)).slice(0, de ? 10 : 7), total: (await pagesOf(c.id, lang)).length })));
+const about = de ? [['/de/ueber-uns/', 'Über uns'], ['/de/so-rechnen-wir/', 'So rechnen wir'], ['/de/werbung/', 'Werbung und Links'], ['/de/datenschutz/', 'Datenschutz'], ['/de/impressum/', 'Impressum'], [twinOf(here, lang) ?? '/', 'English version']] : [['/about/', 'About'], ['/how-we-calculate/', 'How we calculate'], ['/editorial-policy/', 'Editorial policy'], ['/partners/', 'For partners'], ['/disclosure/', 'Affiliate disclosure'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms'], ['/contact/', 'Contact'], ['/all-pages/', 'All pages'], [twinOf(here, lang) ?? '/de/', 'Auf Deutsch']];
 ---
 <footer class="night" style="--bg:#0a1f27">
   <div class="wrap foot">
@@ -21,23 +27,32 @@ const about = [['/about/', 'About'], ['/how-we-calculate/', 'How we calculate'],
     <div class="g">
       {data.map((c) => (
         <nav aria-label={c.h}>
-          <h2><a href={`/${c.id}/`}>{c.h}</a></h2>
+          <h2><a href={`${base}/${c.id}/`}>{c.h}</a></h2>
           <ul>
             {c.pages.map((p) => <li><a href={p.href}>{p.name}</a></li>)}
-            {c.total > c.pages.length && <li><a href={`/${c.id}/`}><u>All {c.total} pages</u></a></li>}
+            {c.total > c.pages.length && <li><a href={`${base}/${c.id}/`}><u>{de ? `Alle ${c.total} Seiten` : `All ${c.total} pages`}</u></a></li>}
           </ul>
         </nav>
       ))}
-      <nav aria-label="About the site">
-        <h2>The site</h2>
+      <nav aria-label={de ? 'Über die Seite' : 'About the site'}>
+        <h2>{de ? 'Die Seite' : 'The site'}</h2>
         <ul>{about.map(([href, name]) => <li><a href={href}>{name}</a></li>)}</ul>
       </nav>
     </div>
-    <p class="fine">
+    {de ? (
+      <p class="fine">
+        {anyLive('de')
+          ? <>Einige Links zu Shops sind Anzeigen: Kaufst du dort, bekommen wir vielleicht eine Provision, für dich ohne Aufpreis. Sie sind immer markiert. </>
+          : <>Links zu Herstellern sind heute einfache Links. Falls wir mit einem Link einmal Geld verdienen, steht es direkt daneben. </>}
+        Mehr dazu unter <a href="/de/werbung/">Werbung und Links</a>. Allgemeine Informationen, keine Elektro-, Rechts- oder medizinische Beratung. © 2026 {site.name}.
+      </p>
+    ) : (
+      <p class="fine">
       {anyLive()
         ? <>Some links to shops are paid links: if you buy, we may earn a commission at no extra cost to you. They are always marked. </>
         : <>Links to makers’ pages are plain links today. If a link ever earns us a commission, it will be marked right where it stands. </>}
       Read the <a href="/disclosure/">affiliate disclosure</a>. General information, not electrical, legal or medical advice. © 2026 {site.name}.
     </p>
+    )}
   </div>
 </footer>

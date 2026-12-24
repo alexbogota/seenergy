@@ -1,0 +1,16 @@
+---
+// What a kit brings in German-speaking cities: energy and, where there is a price, money.
+import { pvCities, pv, cityById, cityName, tariff } from '../../lib/pv';
+import { fmtNum } from '../../lib/energy';
+interface Props { watts?: number; use?: number; cities?: string[]; land?: string; money?: boolean }
+const { watts = 800, use = 0.65, land = 'DE', cities = pvCities.filter((c) => c.country === land).map((c) => c.id), money = true } = Astro.props;
+const p = tariff(land)?.v ?? 0, cash = money && p > 0;
+const rows = cities.map((id) => ({ n: cityName(cityById(id), 'de'), u: (pv[id].upright * watts) / 1000, s: (pv[id].tilted * watts) / 1000 })).sort((a, b) => b.u - a.u);
+const n = (x: number) => fmtNum(Math.round(x), 0, 'de');
+---
+<div class="tbl"><table class="stack" style={`--c:${cash ? 4 : 2}`}>
+  <caption>{n(watts)} Watt Module nach Süden, ohne Schatten, ein Jahr</caption>
+  <thead><tr><th scope="col">Stadt</th><th scope="col" class="n">Am Geländer</th>{cash && <th scope="col" class="n">spart</th>}<th scope="col" class="n">Schräg, 30°</th>{cash && <th scope="col" class="n">spart</th>}</tr></thead>
+  <tbody>{rows.map((r) => <tr><th scope="row">{r.n}</th><td class="n">{n(r.u)} kWh</td>{cash && <td class="n">{n(r.u * use * p)} €</td>}<td class="n">{n(r.s)} kWh</td>{cash && <td class="n">{n(r.s * use * p)} €</td>}</tr>)}</tbody>
+</table></div>
+<p class="small soft">{cash && <>Ersparnis = Ertrag × {Math.round(use * 100)} % selbst verbraucht × {fmtNum(p * 100, 1, 'de')} Cent je kWh. </>}Mittleres Wetter der Jahre {pv[cities[0]].years.replace('-', ' bis ')}, <a href="/de/so-rechnen-wir/#solar">gerechnet aus den Sonnendaten der NASA</a>.</p>

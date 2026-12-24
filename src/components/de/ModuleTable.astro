@@ -1,0 +1,16 @@
+---
+// How much of a bigger set of panels gets through an inverter of 800 watts.
+import { pv, cityById, cityName, through, clips } from '../../lib/pv';
+import { fmtNum } from '../../lib/energy';
+interface Props { city?: string; sizes?: number[] }
+const { city = 'cologne', sizes = [800, 1000, 1200, 1600, 2000] } = Astro.props;
+const c = cityById(city), p = pv[city], limit = clips.limits[c.country];
+const n = (x: number) => fmtNum(Math.round(x), 0, 'de');
+const rows = sizes.map((w) => { const a = through(city, 'tilted', w), b = through(city, 'upright', w); return { w, a, b, s: (p.tilted * w * a) / 1000, u: (p.upright * w * b) / 1000 }; });
+---
+<div class="tbl"><table class="stack" style="--c:4">
+  <caption>{cityName(c, 'de')}, Module nach Süden, Wechselrichter mit {n(limit)} Watt</caption>
+  <thead><tr><th scope="col">Module zusammen</th><th scope="col" class="n">Schräg: kommt an</th><th scope="col" class="n">abgeschnitten</th><th scope="col" class="n">Senkrecht: kommt an</th><th scope="col" class="n">abgeschnitten</th></tr></thead>
+  <tbody>{rows.map((r) => <tr><th scope="row">{n(r.w)} W</th><td class="n">{n(r.s)} kWh</td><td class="n">{n((1 - r.a) * 100)} %</td><td class="n">{n(r.u)} kWh</td><td class="n">{n((1 - r.b) * 100)} %</td></tr>)}</tbody>
+</table></div>
+<p class="small soft">Ein Jahr, mittleres Wetter, ohne Schatten. Der abgeschnittene Teil ist <a href="/de/so-rechnen-wir/#wechselrichter">geschätzt</a>.</p>

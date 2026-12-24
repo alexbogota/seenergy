@@ -1,0 +1,19 @@
+---
+// What a battery adds, from the half-hour simulation in scripts/calc-storage.mjs.
+import data from '../../../data/storage.json';
+import { cityById, cityName, tariff } from '../../lib/pv';
+import { fmtNum } from '../../lib/energy';
+interface Props { city?: string; low?: number; high?: number }
+const { city = 'cologne', low = 700, high = 1000 } = Astro.props;
+const d = (data.cities as any)[city], p = tariff('DE')!.v;
+const n = (x: number, k = 0) => fmtNum(k ? x : Math.round(x), k, 'de');
+const names: [string, string][] = [['upright-800', '800 W am Geländer'], ['tilted-800', '800 W schräg'], ['upright-2000', '2.000 W am Geländer'], ['tiltedEast-2000', '2.000 W schräg, Osten'], ['tilted-2000', '2.000 W schräg, Süden']];
+const years = (eur: number, cost: number) => { const y = cost / eur; return y < 10 ? Math.round(y * 2) / 2 : Math.round(y); };
+const rows = names.map(([k, name]) => { const r = d[k], eur = r.more * p; return { name, ...r, eur, a: years(eur, low), b: years(eur, high) }; });
+---
+<div class="tbl"><table class="stack" style="--c:4">
+  <caption>{cityName(cityById(city), 'de')}, Haushalt mit {n(data.use)} kWh im Jahr, Speicher mit 1,8 kWh nutzbar</caption>
+  <thead><tr><th scope="col">Module nach Süden</th><th scope="col" class="n">Ohne Speicher genutzt</th><th scope="col" class="n">Mit Speicher dazu</th><th scope="col" class="n">Wert im Jahr</th><th scope="col" class="n">Speicher bezahlt nach</th></tr></thead>
+  <tbody>{rows.map((r) => <tr><th scope="row">{r.name}</th><td class="n">{n(r.plain)} kWh</td><td class="n">{n(r.more)} kWh</td><td class="n">{n(r.eur)} €</td><td class="n">{n(r.a, 1)} bis {n(r.b, 1)} Jahren</td></tr>)}</tbody>
+</table></div>
+<p class="small soft">Gerechnet mit {n(p * 100)} Cent je kWh und einem Preis von {n(low)} bis {n(high)} € für den Speicher. <a href="/de/so-rechnen-wir/#speicher">So haben wir gerechnet</a>.</p>

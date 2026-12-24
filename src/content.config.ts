@@ -4,10 +4,7 @@ import { z } from 'astro/zod';
 
 const item = z.object({ name: z.string(), wh: z.number(), kind: z.enum(['make', 'store', 'use']), note: z.string().optional() });
 
-// One file = one page: src/content/pages/<section>/<page>.mdx becomes seenergy.com/<section>/<page>/
-const pages = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/pages' }),
-  schema: z.object({
+const schema = z.object({
     title: z.string(), // the headline (h1)
     seo: z.string().optional(), // browser title, if different from the headline
     short: z.string().optional(), // name in lists
@@ -27,6 +24,9 @@ const pages = defineCollection({
     sources: z.array(z.object({ t: z.string(), u: z.url(), n: z.string().optional(), q: z.string().optional() })).default([]),
     gaps: z.array(z.string()).default([]), // what we have not checked
     listed: z.boolean().default(true), // false: not in the list of its section
-  }),
 });
-export const collections = { pages };
+// One file = one page: src/content/pages/<section>/<page>.mdx becomes seenergy.com/<section>/<page>/
+const pages = defineCollection({ loader: glob({ pattern: '**/*.mdx', base: './src/content/pages' }), schema });
+// The German pages: src/content/de/<section>/<page>.mdx becomes seenergy.com/de/<section>/<page>/
+const de = defineCollection({ loader: glob({ pattern: '**/*.mdx', base: './src/content/de' }), schema });
+export const collections = { pages, de };

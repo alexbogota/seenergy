@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['data/cities.json', 'scripts/fetch-sun.mjs', 'scripts/calc-panels.mjs', 'scripts/fetch-prices.mjs', '.github/workflows/sun-data.yml']
+    paths: ['data/cities.json', 'scripts/fetch-sun.mjs', 'scripts/calc-panels.mjs', 'scripts/panel-model.mjs', 'scripts/calc-storage.mjs', 'scripts/fetch-prices.mjs', '.github/workflows/sun-data.yml']
 
 concurrency:
   group: sun-data
@@ -29,6 +29,7 @@ jobs:
           node-version: 24
       - run: node scripts/fetch-sun.mjs
       - run: node scripts/calc-panels.mjs
+      - run: node scripts/calc-storage.mjs
       - name: European electricity prices (Eurostat)
         run: node scripts/fetch-prices.mjs
         continue-on-error: true
@@ -39,7 +40,7 @@ jobs:
           if [ -z "$(git status --porcelain public/data data/)" ]; then echo "Nothing new."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data data/pv.json data/clip.json; [ -f data/prices-europe.json ] && git add data/prices-europe.json
+          git add public/data data/pv.json data/clip.json data/storage.json; [ -f data/prices-europe.json ] && git add data/prices-europe.json
           git commit -q -m "Update sun data"
           git pull -q --rebase
           git push -q

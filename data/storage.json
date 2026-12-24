@@ -1,0 +1,142 @@
+{
+ "note": "kWh a year in a home that uses 2,500 kWh. made = what the panels could give, plain = used at once through an 800 W inverter, more = what a battery with 1.8 usable kWh adds. Written by scripts/calc-storage.mjs.",
+ "use": 2500,
+ "usable": 1800,
+ "cities": {
+  "berlin": {
+   "upright-800": {
+    "made": 530,
+    "plain": 354,
+    "more": 139
+   },
+   "tilted-800": {
+    "made": 729,
+    "plain": 437,
+    "more": 228
+   },
+   "upright-2000": {
+    "made": 1326,
+    "plain": 548,
+    "more": 476
+   },
+   "tilted-2000": {
+    "made": 1822,
+    "plain": 647,
+    "more": 501
+   },
+   "tiltedEast-2000": {
+    "made": 1522,
+    "plain": 604,
+    "more": 415
+   }
+  },
+  "hamburg": {
+   "upright-800": {
+    "made": 550,
+    "plain": 362,
+    "more": 147
+   },
+   "tilted-800": {
+    "made": 748,
+    "plain": 444,
+    "more": 237
+   },
+   "upright-2000": {
+    "made": 1374,
+    "plain": 552,
+    "more": 487
+   },
+   "tilted-2000": {
+    "made": 1870,
+    "plain": 649,
+    "more": 503
+   },
+   "tiltedEast-2000": {
+    "made": 1546,
+    "plain": 602,
+    "more": 414
+   }
+  },
+  "cologne": {
+   "upright-800": {
+    "made": 558,
+    "plain": 370,
+    "more": 148
+   },
+   "tilted-800": {
+    "made": 769,
+    "plain": 456,
+    "more": 244
+   },
+   "upright-2000": {
+    "made": 1394,
+    "plain": 567,
+    "more": 485
+   },
+   "tilted-2000": {
+    "made": 1922,
+    "plain": 666,
+    "more": 517
+   },
+   "tiltedEast-2000": {
+    "made": 1596,
+    "plain": 620,
+    "more": 429
+   }
+  },
+  "munich": {
+   "upright-800": {
+    "made": 582,
+    "plain": 388,
+    "more": 151
+   },
+   "tilted-800": {
+    "made": 828,
+    "plain": 481,
+    "more": 271
+   },
+   "upright-2000": {
+    "made": 1454,
+    "plain": 588,
+    "more": 503
+   },
+   "tilted-2000": {
+    "made": 2070,
+    "plain": 690,
+    "more": 538
+   },
+   "tiltedEast-2000": {
+    "made": 1726,
+    "plain": 642,
+    "more": 449
+   }
+  },
+  "freiburg": {
+   "upright-800": {
+    "made": 638,
+    "plain": 415,
+    "more": 174
+   },
+   "tilted-800": {
+    "made": 892,
+    "plain": 507,
+    "more": 299
+   },
+   "upright-2000": {
+    "made": 1594,
+    "plain": 612,
+    "more": 529
+   },
+   "tilted-2000": {
+    "made": 2230,
+    "plain": 709,
+    "more": 559
+   },
+   "tiltedEast-2000": {
+    "made": 1824,
+    "plain": 653,
+    "more": 467
+   }
+  }
+ }
+}

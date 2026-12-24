@@ -1,10 +1,13 @@
 {
-  "note": "Affiliate partners and links. Nothing becomes an affiliate link until the partner is approved: set enabled to true and fill in the link url. Pages then show a marked button that goes through /go/<link>/ (noindex, nofollow). Link ids are generic: some programmes forbid their brand name in a URL. A link id is the id of a model in data/stations.json.",
+  "note": "Affiliate partners and links. Nothing becomes an affiliate link until the partner is approved: set enabled to true and fill in the link url. Pages then show a marked button that goes through /go/<link>/ (noindex, nofollow). Link ids are generic: some programmes forbid their brand name in a URL. A link id is the id of a model in data/stations.json or data/stations-de.json. German links stay off until the imprint is filled in (site.impressum).",
   "partners": {
     "bluetti": { "name": "BLUETTI", "enabled": false },
     "anker": { "name": "Anker SOLIX", "enabled": false },
     "jackery": { "name": "Jackery", "enabled": false },
-    "ecoflow": { "name": "EcoFlow", "enabled": false }
+    "ecoflow": { "name": "EcoFlow", "enabled": false },
+    "bluetti-de": { "name": "BLUETTI", "enabled": false },
+    "anker-de": { "name": "Anker SOLIX", "enabled": false },
+    "ecoflow-de": { "name": "EcoFlow", "enabled": false }
   },
   "links": {
     "station-b30": { "partner": "bluetti", "url": "" },
@@ -17,6 +20,11 @@
     "station-j2000": { "partner": "jackery", "url": "" },
     "station-e250": { "partner": "ecoflow", "url": "" },
     "station-e1000": { "partner": "ecoflow", "url": "" },
-    "station-e2000": { "partner": "ecoflow", "url": "" }
+    "station-e2000": { "partner": "ecoflow", "url": "" },
+    "de-station-a300": { "partner": "anker-de", "url": "" },
+    "de-station-b1000": { "partner": "bluetti-de", "url": "" },
+    "de-station-a1000": { "partner": "anker-de", "url": "" },
+    "de-station-e1000": { "partner": "ecoflow-de", "url": "" },
+    "de-station-e2000": { "partner": "ecoflow-de", "url": "" }
   }
 }

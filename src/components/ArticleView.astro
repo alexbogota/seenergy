@@ -1,0 +1,67 @@
+---
+// One article, English or German. The text comes from src/content/, the pieces between the paragraphs from the components below.
+import { render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Scale from './Scale.astro';
+import Art from './Art.astro';
+import Plate from './Plate.astro';
+import RunTable from './RunTable.astro';
+import Gear from './Gear.astro';
+import PageList from './PageList.astro';
+import Squares from './Squares.astro';
+import LawTable from './LawTable.astro';
+import StationTable from './StationTable.astro';
+import ModelTable from './ModelTable.astro';
+import SavingsTable from './SavingsTable.astro';
+import FillTable from './FillTable.astro';
+import HouseDay from './HouseDay.astro';
+import UkTable from './UkTable.astro';
+import BlanketTool from './BlanketTool.astro';
+import SunniestWeek from './SunniestWeek.astro';
+import MountTable from './MountTable.astro';
+import Letter from './Letter.astro';
+import SunFigure from './SunFigure.astro';
+import CityTable from './de/CityTable.astro';
+import ModuleTable from './de/ModuleTable.astro';
+import StorageTable from './de/StorageTable.astro';
+import { sectionById, niceDate } from '../lib/site';
+import { refById, skyOf, type Entry } from '../lib/pages';
+import type { Lang } from '../lib/i18n';
+interface Props { entry: Entry; lang?: Lang }
+const { entry, lang = 'en' } = Astro.props;
+const t = (en: string, de: string) => (lang === 'de' ? de : en), base = lang === 'de' ? '/de' : '';
+const inline = (x: string) => x.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
+const keep = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/plug-in|state-by-state/gi, '<span style="white-space:nowrap">$&</span>');
+const comps = { Scale, Plate, RunTable, Gear, Squares, LawTable, StationTable, ModelTable, SavingsTable, FillTable, HouseDay, UkTable, BlanketTool, SunniestWeek, MountTable, Letter, SunFigure, CityTable, ModuleTable, StorageTable };
+const { Content } = await render(entry as any);
+const d = entry.data as any, sec = sectionById(entry.id.split('/')[0], lang)!;
+const related = (await Promise.all(d.related.map((id: string) => refById(id, lang)))).filter(Boolean) as any[];
+---
+<Layout title={d.seo ?? d.title} description={d.description} sky={skyOf(entry, lang)} kind="Article" updated={d.updated} crumbs={[{ name: sec.name, href: `${base}/${sec.id}/` }]}>
+  <div class="wrap">
+    <p class="crumb" style="margin:0"><a href={`${base}/${sec.id}/`}>{sec.name}</a></p>
+    <header class:list={['head', { duo: d.art }]}>
+      <div><h1 set:html={keep(d.title)} />
+      <div class="answer"><Fragment set:html={d.answer.trim().split(/\n\n+/).map((p: string) => `<p>${inline(p)}</p>`).join('')} /></div></div>
+      {d.art && <Art id={d.art} note={d.artNote} />}
+    </header>
+    {d.scale && <Scale {...d.scale} />}
+    <div class="cols" style="margin-top:clamp(2.4rem,5vw,4rem)">
+      <article class="prose">
+        <Content components={comps} />
+        {d.gaps.length > 0 && <><h2>{t('What we have not checked', 'Was wir nicht geprüft haben')}</h2><ul>{d.gaps.map((g: string) => <li set:html={inline(g)} />)}</ul></>}
+        {d.sources.length > 0 && <><h2>{t('Sources', 'Quellen')}</h2><ul class="src">{d.sources.map((s: any) => <li><a href={s.u} rel="noopener">{s.t}</a>{s.n && `. ${s.n}`}</li>)}</ul></>}
+        <p class="stamp">{t('Written and checked', 'Geschrieben und geprüft am')} {niceDate(d.updated, lang)}. {t('Found a mistake?', 'Fehler gefunden?')} <a href={t('/contact/', '/de/ueber-uns/#kontakt')}>{t('Tell us', 'Schreib uns')}</a>.</p>
+      </article>
+      {d.plate && <aside class="rail"><Plate title={d.plateTitle ?? t('Key numbers', 'Kurz und knapp')} rows={d.plate} note={d.plateNote} /></aside>}
+    </div>
+    {related.length > 0 && <section style="padding-bottom:clamp(3rem,7vw,6rem)"><h2 style="margin-top:0">{t('Plugged into this page', 'Passt dazu')}</h2><PageList pages={related} /></section>}
+  </div>
+</Layout>
+<script>
+  // Checklists in articles can be ticked. Nothing is stored.
+  document.querySelectorAll<HTMLInputElement>('.prose .task-list-item input').forEach((i) => { i.disabled = false; i.setAttribute('aria-label', i.parentElement!.textContent!.trim().slice(0, 90)); });
+</script>
+<style is:global>
+  @media (max-width: 61.99rem) { .cols .rail { order: -1; } }
+</style>

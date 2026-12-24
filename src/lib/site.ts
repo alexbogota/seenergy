@@ -4,6 +4,9 @@ export const site = {
   email: 'contact@seenergy.com',
   // The one switch for search engines. false: every page carries "noindex". Set to true when the owner says the site may open.
   open: false,
+  // Who runs the site, for the German imprint (/de/impressum/). German law asks for a real name and address on a commercial site.
+  // As long as this is null, the German pages are a preview: search engines are kept out even if "open" is true.
+  impressum: null as null | { name: string; street: string; city: string; country: string },
   legalUpdated: 'December 24, 2026',
   checked: '2026-12-24',
 };
@@ -63,7 +66,32 @@ export const sections: Section[] = [
     intro: 'No sign-up and no email box. Each tool prints the formula it used, so you can check it or argue with it.',
   },
 ];
-export const sectionById = (id: string) => sections.find((s) => s.id === id);
+// The German part under /de/. Its pages are written for Germany, Austria and Switzerland, they are not translations.
+export const sectionsDe: Section[] = [
+  {
+    id: 'balkonkraftwerk', name: 'Balkonkraftwerk', sky: 'day', menu: true,
+    title: 'Balkonkraftwerk für Mieter und kleine Häuser',
+    seo: 'Balkonkraftwerk: Regeln, Ertrag, Speicher und Vermieter',
+    description: 'Balkonkraftwerk in klaren Worten: was seit 2024 gilt, was ein Set in deiner Stadt bringt, wann sich ein Speicher rechnet und wie du den Vermieter fragst.',
+    intro: 'Ein bis vier Module, ein kleiner Wechselrichter, ein Stecker. Die Regeln haben sich seit 2024 mehrmals geändert. Deshalb steht auf jeder Seite, was wir an der Quelle gelesen haben, was wir nicht prüfen konnten und wann wir nachgesehen haben.',
+  },
+  {
+    id: 'notstrom', name: 'Notstrom', sky: 'night', menu: true,
+    title: 'Notstrom für Wohnung und kleines Haus',
+    seo: 'Notstrom für die Wohnung: Powerstation, Laufzeit, Vorsorge',
+    description: 'Welche Powerstation bei Stromausfall reicht, wie lange Kühlschrank und WLAN laufen und was ein Akku nie schafft. Jede Zahl im selben Maßstab gezeichnet.',
+    intro: 'Ein Akku in der Kiste ersetzt das Stromnetz nicht. Er hält den Kühlschrank kalt, das WLAN wach und eine Lampe an, bis der Strom zurück ist. Hier steht, wie lange, mit offenem Rechenweg.',
+  },
+  {
+    id: 'rechner', name: 'Rechner', sky: 'day', menu: true,
+    title: 'Rechner, die ihren Rechenweg zeigen',
+    seo: 'Rechner für Balkonkraftwerk, Stromkosten und Powerstation',
+    description: 'Kostenlose Rechner: Ertrag eines Balkonkraftwerks in 348 Städten, Stromkosten jedes Geräts und Laufzeit einer Powerstation. Mit offener Formel.',
+    intro: 'Ohne Anmeldung und ohne E-Mail-Feld. Jeder Rechner zeigt die Formel, mit der er gerechnet hat. Du kannst sie prüfen oder ihr widersprechen.',
+  },
+];
+export const sectionsOf = (lang: 'en' | 'de') => (lang === 'de' ? sectionsDe : sections);
+export const sectionById = (id: string, lang: 'en' | 'de' = 'en') => sectionsOf(lang).find((s) => s.id === id);
 
-export const niceDate = (iso: string) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const niceDate = (iso: string, lang: 'en' | 'de' = 'en') =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

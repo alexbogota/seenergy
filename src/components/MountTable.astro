@@ -1,13 +1,18 @@
 ---
 // The same panel in four positions, as a share of the best one.
-import { allCities, pv, label } from '../lib/pv';
+import { allCities, pv, label, cityName } from '../lib/pv';
+import { fmtNum } from '../lib/energy';
+import { langOf } from '../lib/i18n';
 interface Props { cities?: string[] }
-const { cities = ['miami', 'los-angeles', 'phoenix', 'denver', 'new-york', 'boston', 'seattle', 'london'] } = Astro.props;
-const rows = cities.map((id) => allCities.find((c) => c.id === id)!).filter((c) => pv[c.id]).map((c) => { const p = pv[c.id] as any; const pc = (x: number) => `${Math.round((x / p.tilted) * 100)}%`; return { c, all: p.tilted, a: pc(p.tiltedEast), b: pc(p.upright), d: pc(p.uprightEast) }; });
+const lang = langOf(Astro.url.pathname);
+const t = (en: string, de: string) => (lang === 'de' ? de : en);
+const kw = t('0.4', '0.8');
+const { cities = lang === 'de' ? ['freiburg', 'munich', 'stuttgart', 'cologne', 'frankfurt', 'dresden', 'berlin', 'hamburg', 'kiel'] : ['miami', 'los-angeles', 'phoenix', 'denver', 'new-york', 'boston', 'seattle', 'london'] } = Astro.props;
+const rows = cities.map((id) => allCities.find((c) => c.id === id)!).filter((c) => pv[c.id]).map((c) => { const p = pv[c.id] as any; const pc = (x: number) => `${Math.round((x / p.tilted) * 100)}${t('%', ' %')}`; return { c, all: p.tilted, a: pc(p.tiltedEast), b: pc(p.upright), d: pc(p.uprightEast) }; });
 ---
 <div class="tbl"><table class="stack" style="--c:4">
-  <caption>Yearly output of 400 watts of panel, best position = 100%</caption>
-  <thead><tr><th scope="col">City</th><th scope="col" class="n">Tilted, south</th><th scope="col" class="n">Tilted, east or west</th><th scope="col" class="n">Upright, south</th><th scope="col" class="n">Upright, east or west</th></tr></thead>
-  <tbody>{rows.map((r) => <tr><th scope="row">{label(r.c)}</th><td class="n">{Math.round(r.all * 0.4)} kWh</td><td class="n">{r.a}</td><td class="n">{r.b}</td><td class="n">{r.d}</td></tr>)}</tbody>
+  <caption>{t('Yearly output of 400 watts of panel, best position = 100%', 'Ertrag von 800 Watt Modulen im Jahr, beste Lage = 100 %')}</caption>
+  <thead><tr><th scope="col">{t('City', 'Stadt')}</th><th scope="col" class="n">{t('Tilted, south', 'Schräg, Süden')}</th><th scope="col" class="n">{t('Tilted, east or west', 'Schräg, Ost oder West')}</th><th scope="col" class="n">{t('Upright, south', 'Senkrecht, Süden')}</th><th scope="col" class="n">{t('Upright, east or west', 'Senkrecht, Ost oder West')}</th></tr></thead>
+  <tbody>{rows.map((r) => <tr><th scope="row">{lang === 'de' ? cityName(r.c, 'de') : label(r.c)}</th><td class="n">{fmtNum(Math.round(r.all * Number(kw)), 0, lang)} kWh</td><td class="n">{r.a}</td><td class="n">{r.b}</td><td class="n">{r.d}</td></tr>)}</tbody>
 </table></div>
-<p class="small soft">Tilted means 30 degrees. No shade, average weather of the last 20 years. <a href="/how-we-calculate/#solar">How we calculate</a>.</p>
+<p class="small soft">{t('Tilted means 30 degrees. No shade, average weather of the last 20 years.', 'Schräg heißt 30 Grad. Ohne Schatten, mittleres Wetter der letzten 20 Jahre.')} <a href={t('/how-we-calculate/#solar', '/de/so-rechnen-wir/#solar')}>{t('How we calculate', 'So rechnen wir')}</a>.</p>

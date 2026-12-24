@@ -1,5 +1,7 @@
 // Two languages: English (the main site) and German (/de/). The German part has its own pages, it is not a translation of everything.
 export type Lang = 'en' | 'de';
+/** The language of a page by its address: everything under /de/ is German. */
+export const langOf = (path: string): Lang => (path.startsWith('/de/') ? 'de' : 'en');
 export const locale = { en: 'en-US', de: 'de-DE' } as const;
 /** In the browser: the language of the page. */
 export const pageLang = (): Lang => (document.documentElement.lang === 'de' ? 'de' : 'en');

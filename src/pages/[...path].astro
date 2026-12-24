@@ -1,28 +1,9 @@
 ---
-// Section fronts (/lights-out/) and every article (/lights-out/aquarium/).
-import { getCollection, render } from 'astro:content';
-import Layout from '../layouts/Layout.astro';
-import Scale from '../components/Scale.astro';
-import Art from '../components/Art.astro';
-import Plate from '../components/Plate.astro';
-import RunTable from '../components/RunTable.astro';
-import Gear from '../components/Gear.astro';
-import PageList from '../components/PageList.astro';
-import Squares from '../components/Squares.astro';
-import LawTable from '../components/LawTable.astro';
-import StationTable from '../components/StationTable.astro';
-import ModelTable from '../components/ModelTable.astro';
-import SavingsTable from '../components/SavingsTable.astro';
-import FillTable from '../components/FillTable.astro';
-import HouseDay from '../components/HouseDay.astro';
-import UkTable from '../components/UkTable.astro';
-import BlanketTool from '../components/BlanketTool.astro';
-import SunniestWeek from '../components/SunniestWeek.astro';
-import MountTable from '../components/MountTable.astro';
-import Letter from '../components/Letter.astro';
-import SunFigure from '../components/SunFigure.astro';
-import { sections, sectionById, niceDate } from '../lib/site';
-import { pagesOf, refById, skyOf } from '../lib/pages';
+// Section fronts (/lights-out/) and every article (/lights-out/aquarium/). The German ones are in de/[...path].astro.
+import { getCollection } from 'astro:content';
+import ArticleView from '../components/ArticleView.astro';
+import SectionView from '../components/SectionView.astro';
+import { sections } from '../lib/site';
 
 export async function getStaticPaths() {
   const entries = await getCollection('pages');
@@ -32,60 +13,5 @@ export async function getStaticPaths() {
   ];
 }
 const { entry, section } = Astro.props as any;
-const inline = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
-const keep = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/plug-in|state-by-state/gi, '<span style="white-space:nowrap">$&</span>');
-const comps = { Scale, Plate, RunTable, Gear, Squares, LawTable, StationTable, ModelTable, SavingsTable, FillTable, HouseDay, UkTable, BlanketTool, SunniestWeek, MountTable, Letter, SunFigure };
-let Content: any = null, d: any = null, sec: any = section, related: any[] = [], list: any[] = [], others: any[] = [];
-if (entry) {
-  ({ Content } = await render(entry));
-  d = entry.data;
-  sec = sectionById(entry.id.split('/')[0]);
-  related = (await Promise.all(d.related.map(refById))).filter(Boolean);
-} else {
-  list = await pagesOf(section.id);
-}
 ---
-{section && (
-  <Layout title={section.seo} description={section.description} sky={section.sky} kind="CollectionPage">
-    <div class="wrap">
-      <header class="head" style="padding-top:clamp(1.5rem,4vw,3.4rem)">
-        <h1 set:html={keep(section.title)} />
-        <p class="answer">{section.intro}</p>
-      </header>
-      {section.id === 'sunroom' && <div class="suns">{[['phoenix', 'Phoenix'], ['new-york', 'New York'], ['london', 'London'], ['seattle', 'Seattle']].map(([id, n]) => <div><SunFigure city={id} name={n} caption={false} cls="use" size={300} from="2025-01-01" /><span>{n}, 2025</span></div>)}</div>}
-      <div style="padding-block:1rem clamp(3rem,7vw,6rem)"><PageList pages={list} /></div>
-    </div>
-  </Layout>
-)}
-{entry && (
-  <Layout title={d.seo ?? d.title} description={d.description} sky={skyOf(entry)} kind="Article" updated={d.updated} crumbs={[{ name: sec.name, href: `/${sec.id}/` }]}>
-    <div class="wrap">
-      <p class="crumb" style="margin:0"><a href={`/${sec.id}/`}>{sec.name}</a></p>
-      <header class:list={['head', { duo: d.art }]}>
-        <div><h1 set:html={keep(d.title)} />
-        <div class="answer"><Fragment set:html={d.answer.trim().split(/\n\n+/).map((p: string) => `<p>${inline(p)}</p>`).join('')} /></div></div>
-        {d.art && <Art id={d.art} note={d.artNote} />}
-      </header>
-      {d.scale && <Scale {...d.scale} />}
-      <div class="cols" style="margin-top:clamp(2.4rem,5vw,4rem)">
-        <article class="prose">
-          <Content components={comps} />
-          {d.gaps.length > 0 && <><h2>What we have not checked</h2><ul>{d.gaps.map((g: string) => <li set:html={inline(g)} />)}</ul></>}
-          {d.sources.length > 0 && <><h2>Sources</h2><ul class="src">{d.sources.map((s: any) => <li><a href={s.u} rel="noopener">{s.t}</a>{s.n && `. ${s.n}`}</li>)}</ul></>}
-          <p class="stamp">Written and checked {niceDate(d.updated)}. Found a mistake? <a href="/contact/">Tell us</a>.</p>
-        </article>
-        {d.plate && <aside class="rail"><Plate title={d.plateTitle ?? 'Key numbers'} rows={d.plate} note={d.plateNote} /></aside>}
-      </div>
-      {related.length > 0 && <section style="padding-bottom:clamp(3rem,7vw,6rem)"><h2 style="margin-top:0">Plugged into this page</h2><PageList pages={related} /></section>}
-    </div>
-  </Layout>
-)}
-<script>
-  // Checklists in articles can be ticked. Nothing is stored.
-  document.querySelectorAll<HTMLInputElement>('.prose .task-list-item input').forEach((i) => { i.disabled = false; i.setAttribute('aria-label', i.parentElement!.textContent!.trim().slice(0, 90)); });
-</script>
-<style is:global>
-  @media (max-width: 61.99rem) { .cols .rail { order: -1; } }
-  .suns { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.8rem 1.4rem; margin-top: 2.2rem; text-align: center; font-weight: 600; font-stretch: 92%; }
-  .suns .scale { margin: 0 !important; } .suns svg { width: 100%; height: auto; }
-</style>
+{section ? <SectionView section={section} /> : <ArticleView entry={entry} />}

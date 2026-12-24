@@ -1,29 +1,35 @@
 ---
 // What to look for, plus real models with the makers' numbers. Links are plain until a partner is approved in data/partners.json.
-import data from '../../data/stations.json';
+import us from '../../data/stations.json';
+import eu from '../../data/stations-de.json';
 import { liveLink } from '../lib/partners';
 import { niceDate } from '../lib/site';
+import { fmtNum } from '../lib/energy';
+import { langOf } from '../lib/i18n';
 interface Props { title?: string; look: string[]; models?: ('small' | 'mid' | 'large')[]; note?: string }
-const { title = 'What to look for', look, models = [], note } = Astro.props;
-const rows = data.stations.filter((s) => (models as string[]).includes(s.class)).map((s) => ({ ...s, live: liveLink(s.id) }));
+const lang = langOf(Astro.url.pathname);
+const t = (en: string, de: string) => (lang === 'de' ? de : en);
+const data = lang === 'de' ? eu : us;
+const { title = t('What to look for', 'Worauf du achten solltest'), look, models = [], note } = Astro.props;
+const rows = (data.stations as any[]).filter((s) => (models as string[]).includes(s.class)).map((s) => ({ ...s, live: liveLink(s.id) }));
 const paid = rows.some((r) => r.live);
-const lb = (kg: number) => `${(kg * 2.20462).toFixed(1)} lb`;
+const weight = (kg: number) => (lang === 'de' ? `${fmtNum(kg, 1, 'de', true)} kg` : `${(kg * 2.20462).toFixed(1)} lb`);
 ---
 <section class="gear">
   <h2>{title}</h2>
   <ul>{look.map((l) => <li set:html={l} />)}</ul>
   {rows.length > 0 && <>
-    <h3>Models in that size</h3>
-    {paid && <p class="tag">Paid links are marked. If you buy through one, we may earn a commission at no extra cost to you.</p>}
+    <h3>{t('Models in that size', 'Modelle in dieser Größe')}</h3>
+    {paid && <p class="tag">{t('Paid links are marked. If you buy through one, we may earn a commission at no extra cost to you.', 'Anzeigen sind markiert. Kaufst du über so einen Link, bekommen wir vielleicht eine Provision. Für dich kostet es nichts extra.')}</p>}
     <div class="tbl"><table class="stack" style="--c:3">
-      <thead><tr><th scope="col">Power station</th><th scope="col" class="n">Stores</th><th scope="col" class="n">Outlet power</th><th scope="col" class="n">Weight</th></tr></thead>
+      <thead><tr><th scope="col">Power{t(' ', '')}station</th><th scope="col" class="n">{t('Stores', 'Speichert')}</th><th scope="col" class="n">{t('Outlet power', 'Dauerleistung')}</th><th scope="col" class="n">{t('Weight', 'Gewicht')}</th></tr></thead>
       <tbody>{rows.map((r) => (
         <tr>
-          <th scope="row">{r.live ? <><a href={r.live.href} rel="sponsored nofollow">{r.brand} {r.name}</a> <span class="tag">(paid link)</span></> : <a href={r.url} rel="nofollow noopener">{r.brand} {r.name}</a>}</th>
-          <td class="n">{r.wh.toLocaleString('en-US')} Wh</td><td class="n">{r.watts.toLocaleString('en-US')} W</td><td class="n">{r.kg ? lb(r.kg) : 'see maker'}</td>
+          <th scope="row">{r.live ? <><a href={r.live.href} rel="sponsored nofollow">{r.brand} {r.name}</a> <span class="tag">{t('(paid link)', '(Anzeige)')}</span></> : r.url ? <a href={r.url} rel="nofollow noopener">{r.brand} {r.name}</a> : <>{r.brand} {r.name}</>}</th>
+          <td class="n">{fmtNum(r.wh, 0, lang)} Wh</td><td class="n">{fmtNum(r.watts, 0, lang)} W</td><td class="n">{r.kg ? weight(r.kg) : t('see maker', 'siehe Hersteller')}</td>
         </tr>))}</tbody>
     </table></div>
-    <p class="small soft">Sorted by capacity, not by preference. Numbers are the makers’ own, read on {niceDate(data.checked)}. We have not tested these units. {note}</p>
+    <p class="small soft">{t('Sorted by capacity, not by preference. Numbers are the makers’ own, read on', 'Sortiert nach Kapazität, nicht nach Vorliebe. Angaben der Hersteller und Händler, gelesen am')} {niceDate(data.checked, lang)}. {t('We have not tested these units.', 'Wir haben die Geräte nicht getestet.')} {note}</p>
   </>}
   {rows.length === 0 && note && <p class="small soft">{note}</p>}
 </section>

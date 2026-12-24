@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site, type Sky } from '../lib/site';
+import { langOf, twinOf } from '../lib/i18n';
 import { existsSync } from 'node:fs';
 
 interface Props {
@@ -10,26 +11,29 @@ interface Props {
   crumbs?: { name: string; href: string }[]; kind?: 'Article' | 'WebPage' | 'CollectionPage' | 'WebApplication'; updated?: string;
 }
 const { title, description, sky = 'day', home = false, noindex = false, crumbs = [], kind = 'WebPage', updated = site.checked } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const t = (en: string, de: string) => (lang === 'de' ? de : en);
+const twin = twinOf(Astro.url.pathname, lang); // the same page in the other language, if there is one
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = home ? title : `${title} | ${site.name}`;
 const slug = Astro.url.pathname.replace(/^\/|\/$/g, '').replaceAll('/', '--') || 'home';
 const og = existsSync(`public/og/${slug}.png`) ? `/og/${slug}.png` : '/og/home.png';
 const ogUrl = new URL(og, Astro.site).href;
-const closed = noindex || !site.open;
+const closed = noindex || !site.open || (lang === 'de' && !site.impressum);
 const org = { '@type': 'Organization', name: site.name, url: site.url, email: site.email, logo: `${site.url}/icon-512.png` };
 const ld: object[] = home
   ? [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url, description, publisher: org }]
   : [{
       '@context': 'https://schema.org', '@type': kind, ...(kind === 'Article' ? { headline: title } : { name: title }), description, url: canonical,
-      image: ogUrl, dateModified: updated, inLanguage: 'en', author: org, publisher: org,
+      image: ogUrl, dateModified: updated, inLanguage: lang, author: org, publisher: org,
       ...(kind === 'Article' ? { datePublished: '2026-12-24' } : {}),
-      ...(kind === 'WebApplication' ? { applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } } : {}),
+      ...(kind === 'WebApplication' ? { applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: t('USD', 'EUR') } } : {}),
     }];
 if (crumbs.length) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [...crumbs, { name: title, href: Astro.url.pathname }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, Astro.site).href })) });
 const bar = { day: '#dceff6', golden: '#ffc940', night: '#0f2a33' }[sky];
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -37,8 +41,10 @@ const bar = { day: '#dceff6', golden: '#ffc940', night: '#0f2a33' }[sky];
     <meta name="description" content={description} />
     {closed && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    {twin && <><link rel="alternate" hreflang={lang} href={canonical} /><link rel="alternate" hreflang={t('de', 'en')} href={new URL(twin, Astro.site).href} /></>}
     <meta property="og:type" content={kind === 'Article' ? 'article' : 'website'} />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={t('en_US', 'de_DE')} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -55,7 +61,7 @@ const bar = { day: '#dceff6', golden: '#ffc940', night: '#0f2a33' }[sky];
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
   <body class={sky}>
-    <a class="skip" href="#main">Skip to the content</a>
+    <a class="skip" href="#main">{t('Skip to the content', 'Zum Inhalt springen')}</a>
     <Header />
     <main id="main"><slot /></main>
     <Footer />

@@ -2,18 +2,19 @@
 // A letter to copy: the text in the slot, with a button.
 interface Props { label: string; id: string }
 const { label, id } = Astro.props;
+const de = Astro.url.pathname.startsWith('/de/');
 ---
 <div class="letter panelbox">
   <p class="label" style="margin:0" id={`${id}-t`}>{label}</p>
   <div class="paper" id={id}><slot /></div>
-  <p style="margin:1rem 0 0"><button class="btn" type="button" data-copy={id}>Copy the letter</button> <span class="hint" role="status" aria-live="polite"></span></p>
+  <p style="margin:1rem 0 0"><button class="btn" type="button" data-copy={id}>{de ? 'Brief kopieren' : 'Copy the letter'}</button> <span class="hint" role="status" aria-live="polite"></span></p>
 </div>
 <script>
   document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     const box = document.getElementById(b.dataset.copy!)!;
     const say = b.parentElement!.querySelector('[role=status]')!;
-    try { await navigator.clipboard.writeText(box.innerText); say.textContent = 'Copied.'; }
-    catch { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection()!; s.removeAllRanges(); s.addRange(r); say.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy.'; }
+    try { await navigator.clipboard.writeText(box.innerText); say.textContent = document.documentElement.lang === 'de' ? 'Kopiert.' : 'Copied.'; }
+    catch { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection()!; s.removeAllRanges(); s.addRange(r); say.textContent = document.documentElement.lang === 'de' ? 'Markiert. Mit Strg+C oder Cmd+C kopieren.' : 'Selected. Press Ctrl+C or Cmd+C to copy.'; }
   }));
 </script>
 <style>

@@ -1,0 +1,17 @@
+---
+// The German sections and articles: /de/balkonkraftwerk/ and /de/balkonkraftwerk/regeln/.
+import { getCollection } from 'astro:content';
+import ArticleView from '../../components/ArticleView.astro';
+import SectionView from '../../components/SectionView.astro';
+import { sectionsDe } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('de');
+  return [
+    ...sectionsDe.map((s) => ({ params: { path: s.id }, props: { section: s } })),
+    ...entries.map((entry) => ({ params: { path: entry.id }, props: { entry } })),
+  ];
+}
+const { entry, section } = Astro.props as any;
+---
+{section ? <SectionView section={section} lang="de" /> : <ArticleView entry={entry} lang="de" />}
