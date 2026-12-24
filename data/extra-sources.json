@@ -1,40 +1,39 @@
 {
- "note": "Candidates for the source checker: pages we may cite. Not shown on the site.",
+ "note": "More pages for the source checker: official texts behind data/laws.json. Not shown on the site.",
  "sources": [
-  {
-   "url": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_353_hb1532e.pdf",
-   "q": [
-    "emergency measure",
-    "shall take effect",
-    "portable solar energy generating system",
-    "391 watts",
-    "landlord"
-   ]
-  },
-  {
-   "url": "https://opc.maryland.gov/Portals/0/Utility%20RELIEF%20Act%20FAQs.pdf",
-   "q": [
-    "take effect",
-    "effective",
-    "July 1",
-    "portable solar"
-   ]
-  },
-  {
-   "url": "https://www.jackery.com/products/jackery-explorer-1000-v2",
-   "q": [
-    "10.6",
-    "1024 Wh",
-    "1024Wh",
-    "1070 Wh"
-   ]
-  },
   {
    "url": "https://leg.colorado.gov/bill_files/116074/download",
    "q": [
     "one thousand nine hundred twenty",
-    "January 1, 2027",
-    "90-day"
+    "January 1, 2027"
+   ]
+  },
+  {
+   "url": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_353_hb1532e.pdf",
+   "q": [
+    "391 watts",
+    "portable solar energy generating system"
+   ]
+  },
+  {
+   "url": "https://legislature.maine.gov",
+   "q": [
+    "Wednesday, July 29, 2026"
+   ]
+  },
+  {
+   "url": "https://www.maine.gov/mpuc/regulated-utilities/electricity/plug-in-solar",
+   "q": [
+    "420 watts",
+    "30 days"
+   ]
+  },
+  {
+   "url": "https://psc.maryland.gov/regulated-utilities/electricity/renewable-energy/balcony-solar/",
+   "q": [
+    "1,200 watts",
+    "391 watts",
+    "consumption"
    ]
   }
  ]

@@ -1,5 +1,5 @@
 {
-  "note": "State laws on plug-in solar. Every entry was read in the law text or on an official page on the date in 'checked'. 'gaps' says what we could not confirm there.",
+  "note": "State laws on plug-in solar. Every entry was read in the law text or on an official page on the date in 'checked'. 'q' holds phrases that scripts/check-sources.mjs looks for on that page. 'page' is the state's own page for residents.",
   "checked": "2026-12-24",
   "states": [
     {
@@ -20,10 +20,9 @@
       "abbr": "ME",
       "state": "Maine",
       "law": "LD 1730, Public Law ch. 644 (2026)",
-      "code": "",
+      "code": "35-A M.R.S. § 3475",
       "url": "https://legislature.maine.gov/bills/getPDF.asp?paper=SP0676&item=5&snum=132",
       "from": "2026-07-29",
-      "fromReported": true,
       "watts": 420,
       "watts2": 1200,
       "per": "address",
@@ -35,13 +34,18 @@
         "420 watts",
         "1,200 watts",
         "30 days"
-      ]
+      ],
+      "fromUrl": "https://legislature.maine.gov",
+      "page": {
+        "t": "Maine Public Utilities Commission, with the form",
+        "u": "https://www.maine.gov/mpuc/regulated-utilities/electricity/plug-in-solar"
+      }
     },
     {
       "abbr": "MD",
       "state": "Maryland",
       "law": "Utility RELIEF Act, HB 1532, Ch. 353 (2026)",
-      "code": "",
+      "code": "Md. Code, Public Utilities § 7-321",
       "url": "https://opc.maryland.gov/Portals/0/Utility%20RELIEF%20Act%20FAQs.pdf",
       "from": "2026-07-01",
       "watts": 1200,
@@ -49,13 +53,16 @@
       "utility": "No interconnection agreement and no fee. It may require an automatic locking disconnect switch, which you would pay for.",
       "notice": "Tell the utility before you install, with proof of the safety features and the maximum output.",
       "rent": "Not covered on the official page we read.",
-      "extra": "One device per meter. Under 391 W the certification rule does not apply.",
+      "extra": "One device per meter. Up to 391 W the certification rule does not apply. The state warns that some meters count the power you send out as zero, and others add it to your use. Ask your electric company which one you have.",
       "q": [
-        "watts",
-        "kilowatt",
-        "one device",
-        "disconnect"
-      ]
+        "1200 watts",
+        "As of July 1",
+        "391 watts"
+      ],
+      "page": {
+        "t": "Maryland Public Service Commission, with the forms",
+        "u": "https://psc.maryland.gov/regulated-utilities/electricity/renewable-energy/balcony-solar/"
+      }
     },
     {
       "abbr": "VT",
@@ -89,10 +96,8 @@
       "rent": "From January 1, 2027 nobody may unreasonably prohibit a device, and covenants that do are void. Owners may set reasonable restrictions.",
       "extra": "One device per outlet. From January 1, 2027 only listed devices may be sold above 391 W.",
       "q": [
-        "1,920",
-        "watts",
-        "landlord",
-        "void"
+        "void",
+        "2027"
       ]
     },
     {

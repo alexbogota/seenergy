@@ -12,7 +12,7 @@ const states = [...laws.states].sort((a, b) => a.from.localeCompare(b.from));
     <tbody>{states.map((s) => (
       <tr>
         <th scope="row"><a href={`#${s.abbr.toLowerCase()}`}>{s.state}</a></th>
-        <td>{s.from <= today ? 'Since ' : 'From '}{niceDate(s.from)}{(s as any).fromReported && '*'}</td>
+        <td>{s.from <= today ? 'Since ' : 'From '}{niceDate(s.from)}</td>
         <td>{(s as any).watts2 ? <>{s.watts} W<br /><span class="soft small">{(s as any).watts2.toLocaleString('en-US')} with an electrician</span></> : `${s.watts.toLocaleString('en-US')} W`}</td>
         <td>{{ VA: 'Not if they own more than four units', NJ: 'Not if you pay the electric bill', CO: 'Not unreasonably, from 2027', VT: 'Only reasonable limits, within 10 days' }[s.abbr] ?? 'The law is silent, so ask'}</td>
       </tr>))}</tbody>
@@ -23,12 +23,13 @@ const states = [...laws.states].sort((a, b) => a.from.localeCompare(b.from));
       <h3>{s.state}</h3>
       <dl>
         <div><dt>Law</dt><dd><a href={s.url} rel="noopener">{s.law}</a>{s.code && `, ${s.code}`}</dd></div>
-        <div><dt>In force</dt><dd>{s.from <= today ? 'since ' : 'from '}{niceDate(s.from)}{(s as any).fromReported && '* (date from news reports, not from the law text)'}</dd></div>
+        <div><dt>In force</dt><dd>{s.from <= today ? 'since ' : 'from '}{niceDate(s.from)}{(s as any).fromUrl && <>, the <a href={(s as any).fromUrl} rel="noopener">legislature’s general date</a> for that session</>}</dd></div>
         <div><dt>Limit</dt><dd>{(s as any).watts2 ? `${s.watts} W for anyone, up to ${(s as any).watts2.toLocaleString('en-US')} W with an electrician, per ${s.per}` : `${s.watts.toLocaleString('en-US')} W per ${s.per}`}</dd></div>
         <div><dt>Your utility</dt><dd>{s.utility}</dd></div>
         <div><dt>Who to tell</dt><dd>{s.notice}</dd></div>
         <div><dt>Renters and associations</dt><dd>{s.rent}</dd></div>
         <div><dt>Also</dt><dd>{s.extra}</dd></div>
+        {(s as any).page && <div><dt>For residents</dt><dd><a href={(s as any).page.u} rel="noopener">{(s as any).page.t}</a></dd></div>}
       </dl>
     </section>))}</Fragment>
 )}
