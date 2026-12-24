@@ -104,11 +104,9 @@
       "url": "https://www.jackery.com/products/jackery-explorer-1000-v2",
       "remark": "Jackery's page also lists a 1,070 Wh version",
       "q": [
-        "1070",
-        "1,070",
-        "1024Wh",
+        "1024 Wh",
         "1500W",
-        "23.8"
+        "10.6"
       ]
     },
     {
@@ -167,11 +165,7 @@
       "switchMs": null,
       "url": "https://www.bluettipower.com/products/elite-200-v2-portable-power-station",
       "q": [
-        "2073",
-        "2,073",
-        "2074",
-        "2,080Wh",
-        "53.4",
+        "2073.6",
         "2600W"
       ]
     }

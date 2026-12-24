@@ -58,6 +58,12 @@ const one = async ([url, j]) => {
 };
 const queue = [...list];
 await Promise.all(Array.from({ length: 8 }, async () => { while (queue.length) await one(queue.shift()); }));
+// One more try for sites that were busy or slow.
+const again = rows.filter((r) => (r.status === '429' || r.status.startsWith('ERROR')) && !refuses(r.url));
+if (again.length) {
+  await new Promise((f) => setTimeout(f, 30000));
+  for (const r of again) { rows.splice(rows.indexOf(r), 1); await one([r.url, jobs.get(r.url)]); await new Promise((f) => setTimeout(f, 4000)); }
+}
 rows.sort((a, b) => a.where.localeCompare(b.where));
 let bad = 0;
 const hand = [];

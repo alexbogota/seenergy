@@ -12,7 +12,7 @@
       "watts": 1200,
       "per": "device",
       "utility": "May not require its approval before you install or use the device.",
-      "notice": "None in the law text we read.",
+      "notice": "Nobody, according to the law text.",
       "rent": "Nothing about landlords or associations. A bill for the 2027 session, H.B. 29, would change these rules from May 2027. It is not law.",
       "extra": "The device must be unable to feed the building during a power cut."
     },
@@ -27,7 +27,7 @@
       "watts2": 1200,
       "per": "address",
       "utility": "No approval, fee or study.",
-      "notice": "Up to 420 W: none. Above that: tell the utility within 30 days.",
+      "notice": "Up to 420 W: nobody. Above that: your utility, within 30 days.",
       "rent": "Nothing that stops a landlord from saying no. You must restore the building when you remove the kit.",
       "extra": "Anyone may plug in up to 420 W. From there to 1,200 W you need a licensed electrician and a dedicated circuit with a single outlet.",
       "q": [
@@ -110,7 +110,7 @@
       "watts": 1200,
       "per": "meter",
       "utility": "No approval, no fee, no extra controls.",
-      "notice": "None in the official analysis we read.",
+      "notice": "Nobody, according to the official analysis we read.",
       "rent": "Not covered in the official analysis we read.",
       "extra": "One exempt device per meter. The device must carry a warning: without a net-metering meter you can be charged for power you send out.",
       "q": [
