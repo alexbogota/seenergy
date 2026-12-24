@@ -27,8 +27,13 @@ const n = (await allRefs()).length;
     <li>After approval in your program, with a marked link: "paid link" stands next to it, and the page says what that means above the table.</li>
     <li>Links go through an address on our site that search engines are told not to follow, and lead straight to your page.</li>
   </ul>
-  <h2>How readers get here</h2>
-  <p>From search, and from our own posts on Pinterest, Bluesky and Mastodon, which lead to our pages and not straight to a shop.</p>
+  <p>This is what a row looks like with a marked link. The model is made up:</p>
+  <div class="tbl"><table class="stack" style="--c:3">
+    <thead><tr><th scope="col">Power station</th><th scope="col" class="n">Stores</th><th scope="col" class="n">Outlet power</th><th scope="col" class="n">Weight</th></tr></thead>
+    <tbody><tr><th scope="row"><span class="ex">Your Model 1000</span> <span class="tag">(paid link)</span></th><td class="n">1,024 Wh</td><td class="n">1,800 W</td><td class="n">25.0 lb</td></tr></tbody>
+  </table></div>
+  <h2>Where readers will come from</h2>
+  <p>From search, and from our own posts on Pinterest, Bluesky and Mastodon. The posts lead to our pages and not straight to a shop.</p>
   <h2>What we do not do</h2>
   <ul>
     <li>No ads on your brand name, no coupon pages, no pop-ups, no paid clicks, no cookies set without a click.</li>
@@ -39,3 +44,6 @@ const n = (await allRefs()).length;
   <p>Tell us which one and where the right one is published. We correct facts quickly, for partners and for everyone else.</p>
   <p><a class="btn" href={`mailto:${site.email}?subject=Partnership`}>Write to {site.email}</a></p>
 </Text>
+<style>
+  .ex { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+</style>
