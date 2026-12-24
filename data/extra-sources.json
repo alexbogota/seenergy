@@ -1,15 +1,204 @@
 {
-  "note": "German laws at a second address. The official site gesetze-im-internet.de does not answer the computers of GitHub, so scripts/check-sources.mjs reads the same text at buzer.de.",
-  "sources": [
-    { "url": "https://www.buzer.de/8_EEG_2023.htm", "q": ["Steckersolargerät", "800 Voltampere"] },
-    { "url": "https://www.buzer.de/554_BGB.htm", "q": ["Steckersolargeräte", "zugemutet", "unwirksam"] },
-    { "url": "https://www.buzer.de/20_WEG.htm", "q": ["Steckersolargeräte", "Durchführung"] },
-    { "url": "https://www.buzer.de/30_MsbG.htm", "q": ["6.000", "Euro brutto"] },
-    { "url": "https://www.buzer.de/35_MsbG.htm", "q": ["100 Euro", "30 Euro"] },
-    { "url": "https://www.buzer.de/34_MsbG.htm", "q": ["vier Monate", "100 Euro"] },
-    { "url": "https://www.buzer.de/41a_EnWG.htm", "q": ["dynamisch"] },
-    { "url": "https://www.buzer.de/12_UStG.htm", "q": ["30 Kilowatt", "Solarmodul"] },
-    { "url": "https://www.buzer.de/5_DDG.htm", "q": ["Anschrift", "geschäftsmäßig"] },
-    { "url": "https://www.buzer.de/3_BKleingG.htm", "q": ["24 Quadratmetern", "dauernden Wohnen"] }
-  ]
+ "note": "German laws at a second address. The official site gesetze-im-internet.de does not answer the computers of GitHub, so scripts/check-sources.mjs reads the same text at buzer.de.",
+ "sources": [
+  {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089",
+   "q": [
+    "800 VA",
+    "circuito",
+    "toma de corriente",
+    "tomas de corriente",
+    "certificado de instalación",
+    "antivertido",
+    "un mes"
+   ]
+  },
+  {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-18099",
+   "q": [
+    "800 VA",
+    "tomas de corriente"
+   ]
+  },
+  {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906",
+   "q": [
+    "energías renovables",
+    "un tercio",
+    "configuración o estado exterior"
+   ]
+  },
+  {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+   "q": [
+    "configuración de la vivienda"
+   ]
+  },
+  {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758",
+   "q": [
+    "específicamente al territorio español",
+    "denominación social"
+   ]
+  },
+  {
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24925",
+   "q": [
+    "Real Decreto 1063/2026",
+    "almacenamiento"
+   ]
+  },
+  {
+   "url": "https://www.miteco.gob.es/es/energia/energia-electrica/electricidad/autoconsumo-electrico/preguntas-frecuentes-autoconsumo.html",
+   "q": [
+    "800",
+    "certificado de instalación",
+    "enchuf",
+    "balc",
+    "antivertido"
+   ]
+  },
+  {
+   "url": "https://libreria.miteco.gob.es/ebook/416/free_download",
+   "q": [
+    "800 VA",
+    "800 W",
+    "10 kW"
+   ]
+  },
+  {
+   "url": "https://www.ocu.org/vivienda-y-energia/paneles-fotovoltaicos/informe/paneles-solares-plug-play",
+   "q": [
+    "kWh",
+    "legal",
+    "antivertido",
+    "euros",
+    "comunidad",
+    "certificado"
+   ]
+  },
+  {
+   "url": "https://www.ocu.org/organizacion/prensa/notas-de-prensa/2025/panelesolaresterraza070425",
+   "q": [
+    "16%",
+    "euros",
+    "kWh",
+    "años",
+    "legal"
+   ]
+  },
+  {
+   "url": "https://www.aesan.gob.es/es/actualidad/actualidad-noticias/alimentos_refrigerados",
+   "q": [
+    "4 horas",
+    "24-48",
+    "aspecto"
+   ]
+  },
+  {
+   "url": "https://www.caib.es/sites/seguretatalimentaria/f/527417",
+   "q": [
+    "48 horas",
+    "24 horas"
+   ]
+  },
+  {
+   "url": "https://tarifaluzhora.es/noticias/kit-apagon-2026-72-horas-comision-europea-coste",
+   "q": [
+    "1,5 litros",
+    "Ministerio del Interior"
+   ]
+  },
+  {
+   "url": "https://www.consumer.es/medio-ambiente/apagon-mundial-kit-de-emergencia.html",
+   "q": [
+    "12 horas",
+    "28 de abril"
+   ]
+  },
+  {
+   "url": "https://autosolar.es/legislacion-autoconsumo-fotovoltaico/como-dar-de-alta-tu-kit-solar-autoinstalable-y-evitar-problemas",
+   "q": [
+    "respuesta corta",
+    "CIE",
+    "multa"
+   ]
+  },
+  {
+   "url": "https://autosolar.es/kits-solares/kits-placas-solares-enchufables",
+   "q": [
+    "435"
+   ]
+  },
+  {
+   "url": "https://selectra.es/energia/noticias/placas-solares-2026-balcon-piso-permiso",
+   "q": [
+    "800",
+    "desde 2019",
+    "vertical"
+   ]
+  },
+  {
+   "url": "https://www.xatakahome.com/iluminacion-y-energia/hay-paneles-solares-que-se-cuelgan-balcon-funcionan-simple-enchufe-evitar-multa-depende-cumplir-estos-requisitos",
+   "q": [
+    "800 VA",
+    "registro",
+    "certificado"
+   ]
+  },
+  {
+   "url": "https://www.opsglobal.mx/blog/interconexion-paneles-solares-cfe",
+   "q": [
+    "0.7 MW",
+    "contrato"
+   ]
+  },
+  {
+   "url": "https://geckosolarmexico.mx/interconexion-cfe-paneles-solares-requisitos/",
+   "q": [
+    "0.7 MW",
+    "medidor"
+   ]
+  },
+  {
+   "url": "https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0174_2021.htm",
+   "q": [
+    "1 MW",
+    "Procedimiento simplificado",
+    "procedimiento de conexión",
+    "sin entrega de excedentes",
+    "No entrega excedentes"
+   ]
+  },
+  {
+   "url": "https://www.chileatiende.gob.cl/fichas/48597-declaracion-de-puesta-en-servicio-de-generadoras-residenciales-te4",
+   "q": [
+    "instalador",
+    "SEC"
+   ]
+  },
+  {
+   "url": "https://modulor.cl/especialidades/electricidad/guia-energia-solar-fotovoltaica-te4/",
+   "q": [
+    "TE4",
+    "autorizado"
+   ]
+  },
+  {
+   "url": "https://www.argentina.gob.ar/node/369480",
+   "q": [
+    "instalador",
+    "potencia máxima",
+    "Certificado"
+   ]
+  },
+  {
+   "url": "https://www.derechoenzapatillas.com/2026/podes-enchufar-un-panel-solar-en-el-balcon-lo-que-acaba-de-aprobar-california-el-impuesto-al-sol-espanol-y-que-dice-la-ley-argentina/",
+   "q": [
+    "casilla",
+    "enchufable",
+    "multa"
+   ]
+  }
+ ]
 }

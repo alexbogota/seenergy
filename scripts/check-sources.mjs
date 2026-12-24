@@ -22,7 +22,7 @@ const add = (url, where, q) => { const j = jobs.get(url) ?? { where: new Set(), 
 for (const [f, key] of [['data/laws.json', 'states'], ['data/stations.json', 'stations'], ['data/extra-sources.json', 'sources']]) {
   if (existsSync(f)) for (const x of JSON.parse(readFileSync(f, 'utf8'))[key]) add(x.url, f, x.q);
 }
-const only = process.argv[2]; // part of an address, to test a few
+const only = process.argv[2]; // part of an address or of a file name, to test a few
 // These sites turn robots away or need a real browser. They are listed for a look by hand, not as a problem.
 const byHand = ['cdc.gov', 'foodsafety.gov', 'fsis.usda.gov', 'fda.gov', 'ftc.gov', 'eia.gov', 'iea.org', 'science.org', 'ifas.ufl.edu', 'leginfo.legislature.ca.gov', 'lis.virginia.gov', 'le.utah.gov', 'gesetze-im-internet.de', 'schleswig-holstein.de', 'galaxus.at'];
 const refuses = (u) => byHand.some((h) => new URL(u).hostname.endsWith(h));
@@ -31,7 +31,7 @@ const decode = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePo
 const text = (html) => decode(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
 const norm = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
 const rows = [];
-const list = [...jobs].filter(([u]) => !only || u.includes(only));
+const list = [...jobs].filter(([u, j]) => !only || u.includes(only) || [...j.where].some((w) => w.includes(only)));
 const one = async ([url, j]) => {
   const r = { url, where: [...j.where].join(', '), status: '', title: '', found: [] };
   try {
