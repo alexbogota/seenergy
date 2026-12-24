@@ -32,6 +32,13 @@ import { prices } from '../lib/pv';
   <p><strong>worth = output × share used at home × price per kWh</strong></p>
   <p>The share used at home is our assumption, 80% unless the page says otherwise, and you can change it in <a href="/tools/plug-in-solar/">the tool</a>. American prices are state averages for homes, {prices.month}, from <a href={prices.source} rel="noopener">table 5.6.A of the Electric Power Monthly</a>. We count nothing for power that flows to the grid, because the laws we read do not pay for it. We do not add price increases, tax credits or the pleasure of watching the app.</p>
 
+  <h2 id="cost">What a device costs to run</h2>
+  <p><strong>cost of a year = watts × hours a day × 365 ÷ 1,000 × price per kWh</strong></p>
+  <p>The watts are averages while the thing is in use, so a refrigerator counts with 50 and not with what its label says. The prices are the state averages from the table above. <a href="/tools/running-cost/">The calculator</a> lets you change all of them.</p>
+
+  <h2 id="heat">Hot water and food</h2>
+  <p>Warming a liter of water from 20 to 100 °C takes 93 Wh: 4,186 joules for each kilogram and degree. A real kettle loses a little, so we count 105 Wh for a liter and 100 for a quart. For everything else in the kitchen it is watts on the label × minutes ÷ 60.</p>
+
   <h2 id="sun">The suns</h2>
   <p>Daily solar energy at the ground since January 1, 1984, from NASA's POWER project (parameter ALLSKY_SFC_SW_DWN), in kilowatt-hours per square meter and day. It is worked out from satellite pictures and weather models for an area of many square miles, not measured in your street. New days arrive about a week late and are corrected later. We fetch them every Monday. NASA does not endorse this site.</p>
 
