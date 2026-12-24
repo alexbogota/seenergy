@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const jobs = new Map(); // url -> { where:Set, q:Set }
-const add = (url, where, q) => { const j = jobs.get(url) ?? { where: new Set(), q: new Set() }; j.where.add(where); if (q) j.q.add(q); jobs.set(url, j); };
+const add = (url, where, q) => { const j = jobs.get(url) ?? { where: new Set(), q: new Set() }; j.where.add(where); for (const x of [q].flat()) if (x) j.q.add(x); jobs.set(url, j); };
 (function walk(d) {
   for (const f of readdirSync(d)) {
     const p = join(d, f);

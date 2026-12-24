@@ -2,16 +2,171 @@
   "note": "Power stations named on the site. Numbers are the makers' own, read on their US product pages (the C300 on the maker's Australian guide) on the date below. Not tested by us.",
   "checked": "2026-12-24",
   "stations": [
-    { "id": "station-e250", "brand": "EcoFlow", "name": "RIVER 3", "class": "small", "wh": 245, "watts": 300, "kg": 3.55, "switchMs": 20, "url": "https://us.ecoflow.com/products/river-3-portable-power-station" },
-    { "id": "station-b30", "brand": "BLUETTI", "name": "Elite 30 V2", "class": "small", "wh": 288, "watts": 600, "kg": 4.3, "switchMs": null, "url": "https://www.bluettipower.com/products/elite-30-v2-portable-power-station" },
-    { "id": "station-a300", "brand": "Anker SOLIX", "name": "C300", "class": "small", "wh": 288, "watts": 300, "kg": null, "switchMs": 10, "url": "https://www.ankersolix.com/au/blogs/news/best-portable-power-station-buying-guide-in-australia" },
-    { "id": "station-a1000", "brand": "Anker SOLIX", "name": "C1000 Gen 2", "class": "mid", "wh": 1024, "watts": 2000, "kg": 11.3, "switchMs": 10, "url": "https://www.ankersolix.com/products/c1000-gen2" },
-    { "id": "station-b100", "brand": "BLUETTI", "name": "Elite 100 V2", "class": "mid", "wh": 1024, "watts": 1800, "kg": 11.3, "switchMs": null, "url": "https://www.bluettipower.com/products/elite-100-v2-portable-power-station" },
-    { "id": "station-e1000", "brand": "EcoFlow", "name": "DELTA 3", "class": "mid", "wh": 1024, "watts": 1800, "kg": 12.5, "switchMs": 10, "url": "https://us.ecoflow.com/products/delta-3-portable-power-station" },
-    { "id": "station-j1000", "brand": "Jackery", "name": "Explorer 1000 v2", "class": "mid", "wh": 1024, "watts": 1500, "kg": 10.6, "switchMs": null, "url": "https://www.jackery.com/products/jackery-explorer-1000-v2", "remark": "Jackery's page also lists a 1,070 Wh version" },
-    { "id": "station-j2000", "brand": "Jackery", "name": "Explorer 2000 v2", "class": "large", "wh": 2042, "watts": 2200, "kg": 17.9, "switchMs": null, "url": "https://www.jackery.com/products/jackery-explorer-2000-v2-portable-power-station" },
-    { "id": "station-a2000", "brand": "Anker SOLIX", "name": "C2000 Gen 2", "class": "large", "wh": 2048, "watts": 2400, "kg": 18.9, "switchMs": null, "url": "https://www.ankersolix.com/products/c2000-gen2" },
-    { "id": "station-e2000", "brand": "EcoFlow", "name": "DELTA 3 Max", "class": "large", "wh": 2048, "watts": 2400, "kg": 20.3, "switchMs": 10, "url": "https://us.ecoflow.com/products/ecoflow-delta-3-max-portable-power-station-2048wh" },
-    { "id": "station-b200", "brand": "BLUETTI", "name": "Elite 200 V2", "class": "large", "wh": 2074, "watts": 2600, "kg": 24.2, "switchMs": null, "url": "https://www.bluettipower.com/products/elite-200-v2-portable-power-station" }
+    {
+      "id": "station-e250",
+      "brand": "EcoFlow",
+      "name": "RIVER 3",
+      "class": "small",
+      "wh": 245,
+      "watts": 300,
+      "kg": 3.55,
+      "switchMs": 20,
+      "url": "https://us.ecoflow.com/products/river-3-portable-power-station",
+      "q": [
+        "245Wh",
+        "300W"
+      ]
+    },
+    {
+      "id": "station-b30",
+      "brand": "BLUETTI",
+      "name": "Elite 30 V2",
+      "class": "small",
+      "wh": 288,
+      "watts": 600,
+      "kg": 4.3,
+      "switchMs": null,
+      "url": "https://www.bluettipower.com/products/elite-30-v2-portable-power-station",
+      "q": [
+        "288Wh",
+        "600W"
+      ]
+    },
+    {
+      "id": "station-a300",
+      "brand": "Anker SOLIX",
+      "name": "C300",
+      "class": "small",
+      "wh": 288,
+      "watts": 300,
+      "kg": null,
+      "switchMs": 10,
+      "url": "https://www.ankersolix.com/au/blogs/news/best-portable-power-station-buying-guide-in-australia",
+      "q": [
+        "C300",
+        "288Wh"
+      ]
+    },
+    {
+      "id": "station-a1000",
+      "brand": "Anker SOLIX",
+      "name": "C1000 Gen 2",
+      "class": "mid",
+      "wh": 1024,
+      "watts": 2000,
+      "kg": 11.3,
+      "switchMs": 10,
+      "url": "https://www.ankersolix.com/products/c1000-gen2",
+      "q": [
+        "1,024Wh",
+        "2,000W"
+      ]
+    },
+    {
+      "id": "station-b100",
+      "brand": "BLUETTI",
+      "name": "Elite 100 V2",
+      "class": "mid",
+      "wh": 1024,
+      "watts": 1800,
+      "kg": 11.3,
+      "switchMs": null,
+      "url": "https://www.bluettipower.com/products/elite-100-v2-portable-power-station",
+      "q": [
+        "1,024Wh",
+        "1,800W"
+      ]
+    },
+    {
+      "id": "station-e1000",
+      "brand": "EcoFlow",
+      "name": "DELTA 3",
+      "class": "mid",
+      "wh": 1024,
+      "watts": 1800,
+      "kg": 12.5,
+      "switchMs": 10,
+      "url": "https://us.ecoflow.com/products/delta-3-portable-power-station",
+      "q": [
+        "1024Wh",
+        "1800W"
+      ]
+    },
+    {
+      "id": "station-j1000",
+      "brand": "Jackery",
+      "name": "Explorer 1000 v2",
+      "class": "mid",
+      "wh": 1024,
+      "watts": 1500,
+      "kg": 10.6,
+      "switchMs": null,
+      "url": "https://www.jackery.com/products/jackery-explorer-1000-v2",
+      "remark": "Jackery's page also lists a 1,070 Wh version",
+      "q": [
+        "1070Wh",
+        "1500W"
+      ]
+    },
+    {
+      "id": "station-j2000",
+      "brand": "Jackery",
+      "name": "Explorer 2000 v2",
+      "class": "large",
+      "wh": 2042,
+      "watts": 2200,
+      "kg": 17.9,
+      "switchMs": null,
+      "url": "https://www.jackery.com/products/jackery-explorer-2000-v2-portable-power-station",
+      "q": [
+        "2042Wh",
+        "2200W"
+      ]
+    },
+    {
+      "id": "station-a2000",
+      "brand": "Anker SOLIX",
+      "name": "C2000 Gen 2",
+      "class": "large",
+      "wh": 2048,
+      "watts": 2400,
+      "kg": 18.9,
+      "switchMs": null,
+      "url": "https://www.ankersolix.com/products/c2000-gen2",
+      "q": [
+        "2,048Wh",
+        "2,400W"
+      ]
+    },
+    {
+      "id": "station-e2000",
+      "brand": "EcoFlow",
+      "name": "DELTA 3 Max",
+      "class": "large",
+      "wh": 2048,
+      "watts": 2400,
+      "kg": 20.3,
+      "switchMs": 10,
+      "url": "https://us.ecoflow.com/products/ecoflow-delta-3-max-portable-power-station-2048wh",
+      "q": [
+        "2048Wh",
+        "2400W"
+      ]
+    },
+    {
+      "id": "station-b200",
+      "brand": "BLUETTI",
+      "name": "Elite 200 V2",
+      "class": "large",
+      "wh": 2074,
+      "watts": 2600,
+      "kg": 24.2,
+      "switchMs": null,
+      "url": "https://www.bluettipower.com/products/elite-200-v2-portable-power-station",
+      "q": [
+        "2,073.6",
+        "2,080Wh"
+      ]
+    }
   ]
 }
