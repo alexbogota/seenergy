@@ -137,6 +137,141 @@
     "plain": 653,
     "more": 467
    }
+  },
+  "madrid": {
+   "upright-800": {
+    "made": 783,
+    "plain": 505,
+    "more": 216
+   },
+   "tilted-800": {
+    "made": 1199,
+    "plain": 620,
+    "more": 441
+   },
+   "upright-2000": {
+    "made": 1958,
+    "plain": 695,
+    "more": 569
+   },
+   "tilted-2000": {
+    "made": 2998,
+    "plain": 794,
+    "more": 604
+   },
+   "tiltedEast-2000": {
+    "made": 2446,
+    "plain": 723,
+    "more": 557
+   }
+  },
+  "barcelona": {
+   "upright-800": {
+    "made": 762,
+    "plain": 490,
+    "more": 211
+   },
+   "tilted-800": {
+    "made": 1125,
+    "plain": 598,
+    "more": 409
+   },
+   "upright-2000": {
+    "made": 1906,
+    "plain": 685,
+    "more": 578
+   },
+   "tilted-2000": {
+    "made": 2812,
+    "plain": 781,
+    "more": 615
+   },
+   "tiltedEast-2000": {
+    "made": 2288,
+    "plain": 713,
+    "more": 561
+   }
+  },
+  "valencia": {
+   "upright-800": {
+    "made": 792,
+    "plain": 508,
+    "more": 220
+   },
+   "tilted-800": {
+    "made": 1194,
+    "plain": 622,
+    "more": 442
+   },
+   "upright-2000": {
+    "made": 1980,
+    "plain": 701,
+    "more": 561
+   },
+   "tilted-2000": {
+    "made": 2986,
+    "plain": 797,
+    "more": 609
+   },
+   "tiltedEast-2000": {
+    "made": 2426,
+    "plain": 726,
+    "more": 571
+   }
+  },
+  "seville": {
+   "upright-800": {
+    "made": 795,
+    "plain": 518,
+    "more": 214
+   },
+   "tilted-800": {
+    "made": 1267,
+    "plain": 646,
+    "more": 477
+   },
+   "upright-2000": {
+    "made": 1988,
+    "plain": 711,
+    "more": 556
+   },
+   "tilted-2000": {
+    "made": 3168,
+    "plain": 811,
+    "more": 612
+   },
+   "tiltedEast-2000": {
+    "made": 2610,
+    "plain": 740,
+    "more": 579
+   }
+  },
+  "bilbao": {
+   "upright-800": {
+    "made": 628,
+    "plain": 420,
+    "more": 163
+   },
+   "tilted-800": {
+    "made": 920,
+    "plain": 521,
+    "more": 311
+   },
+   "upright-2000": {
+    "made": 1570,
+    "plain": 628,
+    "more": 516
+   },
+   "tilted-2000": {
+    "made": 2300,
+    "plain": 728,
+    "more": 577
+   },
+   "tiltedEast-2000": {
+    "made": 1924,
+    "plain": 678,
+    "more": 506
+   }
   }
  }
 }
