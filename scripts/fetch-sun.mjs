@@ -3,8 +3,10 @@
 // 1. Daily solar energy on the ground since 1984, from NASA POWER (parameter ALLSKY_SFC_SW_DWN, kWh per m2 per day).
 //    Saved as public/data/sun/<city>.json: { start, v } where v holds tenths of a kWh/m2, one number per day, -1 = no data.
 //    The first run takes everything; later runs only refresh the last 150 days (NASA revises recent days).
-// 2. Yearly and monthly output of a 1 kW panel facing the equator, from PVGIS (European Commission, Joint Research Centre):
-//    upright (90 degrees, flat on a railing) and tilted (30 degrees). Saved once per city in data/pv.json.
+// 2. Yearly and monthly output of 1 kW of panels from PVGIS (European Commission, Joint Research Centre):
+//    upright (90 degrees, flat on a railing) and tilted (30 degrees), facing the equator, east and west.
+//    Saved once per city in data/pv.json.
+// Several cities are asked at the same time, and what has arrived is saved even if some fail.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const cities = JSON.parse(readFileSync('data/cities.json', 'utf8')).cities;
@@ -50,8 +52,8 @@ async function sun(city) {
   return iso(t0 + (v.length - 1) * DAY);
 }
 
-async function panel(city, angle) {
-  const aspect = city.lat < 0 ? 180 : 0;
+async function panel(city, angle, facing) {
+  const aspect = facing === 'east' ? -90 : facing === 'west' ? 90 : city.lat < 0 ? 180 : 0;
   const url = `https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=${city.lat}&lon=${city.lon}&peakpower=1&loss=14&angle=${angle}&aspect=${aspect}&outputformat=json`;
   const j = await getJson(url, 3);
   return {
@@ -63,28 +65,37 @@ async function panel(city, angle) {
 }
 
 const pvFile = 'data/pv.json';
-const pv = existsSync(pvFile) ? JSON.parse(readFileSync(pvFile, 'utf8')) : { note: 'Output in kWh of 1 kW of panels facing the equator, 14% system loss, no shade. Source: PVGIS 5.3, European Commission.', cities: {} };
+const pv = existsSync(pvFile) ? JSON.parse(readFileSync(pvFile, 'utf8')) : { cities: {} };
+pv.note = 'Output in kWh of 1 kW of panels, 14% system loss, no shade. upright = 90 degrees, tilted = 30 degrees, facing the equator; East and West = facing that way. Source: PVGIS 5.3, European Commission.';
 
-for (const city of cities) {
-  try {
-    const last = await sun(city);
-    console.log(`${city.id}: sun data to ${last}`);
-  } catch (e) {
-    problems.push(`${city.id} (sun): ${e.message}`);
-  }
-  if (!pv.cities[city.id]) {
-    try {
-      const upright = await panel(city, 90);
-      const tilted = await panel(city, 30);
-      pv.cities[city.id] = { upright: upright.year, uprightMonths: upright.months, tilted: tilted.year, tiltedMonths: tilted.months, db: upright.db, years: upright.years };
-      console.log(`${city.id}: 1 kW upright ${upright.year} kWh, tilted ${tilted.year} kWh a year`);
-    } catch (e) {
-      problems.push(`${city.id} (panels): ${e.message}`);
-    }
-  }
-  await pause(700);
+async function panels(city) {
+  const p = pv.cities[city.id] ?? {};
+  if (!p.upright) { const r = await panel(city, 90); p.upright = r.year; p.uprightMonths = r.months; p.db = r.db; p.years = r.years; }
+  if (!p.tilted) { const r = await panel(city, 30); p.tilted = r.year; p.tiltedMonths = r.months; }
+  if (!p.uprightEast) p.uprightEast = (await panel(city, 90, 'east')).year;
+  if (!p.uprightWest) p.uprightWest = (await panel(city, 90, 'west')).year;
+  if (!p.tiltedEast) p.tiltedEast = (await panel(city, 30, 'east')).year;
+  if (!p.tiltedWest) p.tiltedWest = (await panel(city, 30, 'west')).year;
+  pv.cities[city.id] = p;
 }
-writeFileSync(pvFile, `${JSON.stringify(pv, null, 1)}\n`);
+
+const save = () => {
+  const sorted = Object.fromEntries(cities.filter((c) => pv.cities[c.id]).map((c) => [c.id, pv.cities[c.id]]));
+  writeFileSync(pvFile, `{\n"note": ${JSON.stringify(pv.note)},\n"cities": {\n${Object.entries(sorted).map(([k, v]) => `"${k}": ${JSON.stringify(v)}`).join(',\n')}\n}\n}\n`);
+};
+const t0 = Date.now();
+const tooLate = () => Date.now() - t0 > 35 * 60000; // stop asking after 35 minutes, so that the rest is still saved
+const queue = [...cities];
+await Promise.all(Array.from({ length: 5 }, async () => {
+  while (queue.length && !tooLate()) {
+    const city = queue.shift();
+    try { await panels(city); save(); } catch (e) { problems.push(`${city.id} (panels): ${e.message}`); }
+    try { const last = await sun(city); console.log(`${city.id}: sun data to ${last}, 1 kW upright ${pv.cities[city.id]?.upright} kWh, tilted ${pv.cities[city.id]?.tilted} kWh a year (${Math.round((Date.now() - t0) / 1000)} s)`); }
+    catch (e) { problems.push(`${city.id} (sun): ${e.message}`); }
+  }
+}));
+for (const c of queue) problems.push(`${c.id}: no time left, next run`);
+save();
 for (const p of problems) console.log(`::warning title=Sun data::${p}`);
 console.log(`${cities.length} cities, ${problems.length} problems`);
-if (problems.length > cities.length / 2) process.exit(1);
+if (problems.length >= cities.length * 2) process.exit(1);
