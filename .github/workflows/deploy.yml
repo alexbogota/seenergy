@@ -115,4 +115,22 @@ jobs:
             c=$(curl -sL -o /dev/null -w '%{http_code}' -m 20 "https://seenergy.com$u"); echo "$c $u"; [ "$c" = "200" ] || bad=1
           done
           c=$(curl -s -o /dev/null -w '%{http_code}' -m 20 "https://seenergy.com/no-such-page/"); echo "$c for a page that does not exist"; [ "$c" = "404" ] || bad=1
+          for u in / /de/ /es/; do
+            if curl -s -m 20 "https://seenergy.com$u?run=$GITHUB_RUN_ID" | grep -q '<meta name="robots" content="noindex'; then echo "$u closed to search engines"; else echo "$u open to search engines"; fi
+          done
           if [ "$bad" = 1 ]; then echo "::warning title=Pages::Some addresses did not answer as expected, see the log."; fi
+
+      # Bing and other search engines that use IndexNow hear about new and changed pages. Google reads the sitemap by itself.
+      - name: Remember which pages were announced last time
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+      - name: Tell search engines about new and changed pages (IndexNow)
+        run: node scripts/indexnow.mjs || echo "::warning title=IndexNow::not sent. The site itself is online."
+      - name: Save the list for next time
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}

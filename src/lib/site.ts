@@ -3,8 +3,8 @@ export const site = {
   name: 'See Energy',
   url: 'https://seenergy.com',
   email: 'contact@seenergy.com',
-  // The one switch for search engines. false: every page carries "noindex". Set to true when the owner says the site may open.
-  open: false,
+  // The one switch for search engines. false: every page carries "noindex". Opened on December 24, 2026, when the owner said so.
+  open: true,
   // Who runs the site, for the German imprint (/de/impressum/) and the Spanish one (/es/aviso-legal/). Both laws ask for a real name and address on a commercial site.
   // As long as this is null, the German and the Spanish pages are a preview: search engines are kept out even if "open" is true.
   impressum: null as null | { name: string; street: string; city: string; country: string },

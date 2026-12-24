@@ -34,7 +34,18 @@ for (const [p, h] of htmls) {
     if (hash && ids.has(target) && !ids.get(target).has(hash)) errors.push(`${u}: missing anchor ${href}`);
   }
 }
+// Search engines: once the site is open, a page is either in the sitemap or carries "noindex". Nothing in between.
+const listed = new Set([...readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8').matchAll(/<loc>https:\/\/seenergy\.com([^<]*)<\/loc>/g)].map((m) => m[1]));
+const isClosed = (h) => /<meta name="robots" content="noindex/.test(h);
+const siteOpen = !isClosed(htmls.get(join(DIST, 'index.html')));
+let open = 0;
+for (const [p, h] of htmls) {
+  const u = urlOf(p);
+  if (!isClosed(h)) open++;
+  if (siteOpen && isClosed(h) && listed.has(u)) errors.push(`${u}: in the sitemap, but closed with noindex`);
+  if (!isClosed(h) && !listed.has(u)) errors.push(`${u}: open to search engines, but not in the sitemap`);
+}
 for (const u of ids.keys()) if (!linked.has(u) && u !== '/404' && !u.startsWith('/go/')) errors.push(`${u}: no page links here`);
-console.log(`${pages.length} pages checked`);
+console.log(`${pages.length} pages checked, ${open} of them open to search engines`);
 if (errors.length) { console.error([...new Set(errors)].join('\n')); process.exit(1); }
 console.log('OK');
