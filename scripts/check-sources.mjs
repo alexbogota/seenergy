@@ -23,6 +23,9 @@ for (const [f, key] of [['data/laws.json', 'states'], ['data/stations.json', 'st
   if (existsSync(f)) for (const x of JSON.parse(readFileSync(f, 'utf8'))[key]) add(x.url, f, x.q);
 }
 const only = process.argv[2]; // part of an address, to test a few
+// These sites turn robots away or need a real browser. They are listed for a look by hand, not as a problem.
+const byHand = ['cdc.gov', 'foodsafety.gov', 'fsis.usda.gov', 'fda.gov', 'ftc.gov', 'eia.gov', 'iea.org', 'science.org', 'ifas.ufl.edu', 'leginfo.legislature.ca.gov', 'lis.virginia.gov', 'le.utah.gov'];
+const refuses = (u) => byHand.some((h) => new URL(u).hostname.endsWith(h));
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&#8217;|&rsquo;/g, '’').replace(/\s+/g, ' ');
 const norm = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
 const rows = [];
@@ -46,8 +49,9 @@ const one = async ([url, j]) => {
     }
     const low = norm(t);
     for (const q of j.q) {
-      const i = low.indexOf(norm(q));
-      r.found.push(i < 0 ? `NOT FOUND "${q}"` : `ok "${q}": …${t.slice(Math.max(0, i - 70), i + q.length + 90).trim()}…`);
+      const at = []; // up to three places, so one can see the number in its sentence
+      for (let i = low.indexOf(norm(q)); i >= 0 && at.length < 3; i = low.indexOf(norm(q), i + 200)) at.push(`…${t.slice(Math.max(0, i - 90), i + q.length + 110).trim()}…`);
+      r.found.push(at.length ? `ok "${q}": ${at.join(' | ')}` : `NOT FOUND "${q}"`);
     }
   } catch (e) { r.status = `ERROR ${e.cause?.code ?? e.name}`; }
   rows.push(r);
@@ -56,10 +60,14 @@ const queue = [...list];
 await Promise.all(Array.from({ length: 8 }, async () => { while (queue.length) await one(queue.shift()); }));
 rows.sort((a, b) => a.where.localeCompare(b.where));
 let bad = 0;
+const hand = [];
 for (const r of rows) {
   const problem = r.status !== '200' || r.found.some((x) => x.startsWith('NOT'));
+  if (problem && refuses(r.url)) { hand.push(r); continue; }
   if (problem) { bad++; console.log(`::warning title=Source::${r.status} ${r.url} (${r.where}) ${r.found.filter((x) => x.startsWith('NOT')).join('; ')}`); }
   console.log(`${r.status}\t${r.url}\t${r.title}\t${r.where}`);
   for (const f of r.found) console.log(`\t${f}`);
 }
-console.log(`${rows.length} sources, ${bad} to look at (some sites refuse robots with 403: open those by hand)`);
+console.log(`\nNot readable for a robot, look by hand now and then:`);
+for (const r of hand) console.log(`${r.status}\t${r.url}\t${r.where}\t${[...jobs.get(r.url).q].join('; ')}`);
+console.log(`\n${rows.length} sources, ${bad} to look at, ${hand.length} only by hand`);

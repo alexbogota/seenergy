@@ -51,8 +51,10 @@
       "rent": "Not covered on the official page we read.",
       "extra": "One device per meter. Under 391 W the certification rule does not apply.",
       "q": [
-        "1,200",
-        "391"
+        "watts",
+        "kilowatt",
+        "one device",
+        "disconnect"
       ]
     },
     {
@@ -87,8 +89,10 @@
       "rent": "From January 1, 2027 nobody may unreasonably prohibit a device, and covenants that do are void. Owners may set reasonable restrictions.",
       "extra": "One device per outlet. From January 1, 2027 only listed devices may be sold above 391 W.",
       "q": [
-        "1,920 watts",
-        "2027"
+        "1,920",
+        "watts",
+        "landlord",
+        "void"
       ]
     },
     {

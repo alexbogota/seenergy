@@ -2,50 +2,11 @@
  "note": "Candidates for the source checker: pages we may cite. Not shown on the site.",
  "sources": [
   {
-   "url": "https://consumer.ftc.gov/articles/0072-shopping-home-appliances-use-energyguide-label",
-   "q": "EnergyGuide"
-  },
-  {
-   "url": "https://consumer.ftc.gov/node/77485",
-   "q": "EnergyGuide"
-  },
-  {
-   "url": "https://www.ftc.gov/news-events/topics/tools-consumers/energyguide-labels",
-   "q": "EnergyGuide"
-  },
-  {
-   "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
-   "q": "4 hours"
-  },
-  {
-   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/emergencies/keep-your-food-safe-during-emergencies",
-   "q": "4 hours"
-  },
-  {
    "url": "https://www.steamdeck.com/en/tech",
    "q": [
-    "40Wh",
-    "50Wh"
+    "40Whr",
+    "50Whr"
    ]
-  },
-  {
-   "url": "https://extension.umaine.edu/publications/2072e/",
-   "q": [
-    "99.5",
-    "power"
-   ]
-  },
-  {
-   "url": "https://extension.psu.edu/programs/4-h/counties/montgomery/programs/school-enrichment/embryology/maintaining-the-incubator",
-   "q": "power"
-  },
-  {
-   "url": "https://wiki.bambulab.com/en/a1/manual/faq",
-   "q": "power"
-  },
-  {
-   "url": "https://www.ready.gov/kit",
-   "q": "flashlight"
   }
  ]
 }
