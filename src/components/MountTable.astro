@@ -10,4 +10,4 @@ const rows = cities.map((id) => allCities.find((c) => c.id === id)!).filter((c) 
   <thead><tr><th scope="col">City</th><th scope="col" class="n">Tilted, south</th><th scope="col" class="n">Tilted, east or west</th><th scope="col" class="n">Upright, south</th><th scope="col" class="n">Upright, east or west</th></tr></thead>
   <tbody>{rows.map((r) => <tr><th scope="row">{label(r.c)}</th><td class="n">{Math.round(r.all * 0.4)} kWh</td><td class="n">{r.a}</td><td class="n">{r.b}</td><td class="n">{r.d}</td></tr>)}</tbody>
 </table></div>
-<p class="small soft">Tilted means 30 degrees. No shade, average weather since 1984. <a href="/how-we-calculate/#solar">How we calculate</a>.</p>
+<p class="small soft">Tilted means 30 degrees. No shade, average weather of the last 20 years. <a href="/how-we-calculate/#solar">How we calculate</a>.</p>

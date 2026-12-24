@@ -1,0 +1,95 @@
+---
+// First screen of the home page: the sun of a city and what one panel on a railing covers there. English and German.
+import CitySelect from '../CitySelect.astro';
+import SunFigure from '../SunFigure.astro';
+import { pvCities, pv, cityById, cityName } from '../../lib/pv';
+import type { Lang } from '../../lib/i18n';
+interface Props { lang?: Lang; h1: string; lead: string }
+const { lang = 'en', h1, lead } = Astro.props;
+const t = (en: string, de: string) => (lang === 'de' ? de : en);
+const start = cityById(t('new-york', 'berlin')), name = cityName(start, lang);
+// output of 1 kW, upright, in kWh a year. Negative: southern half of the world.
+const data = Object.fromEntries(pvCities.map((c) => [c.id, c.lat < 0 ? -pv[c.id].upright : pv[c.id].upright]));
+---
+<section class="wrap hero">
+  <div>
+    <h1>{h1}</h1>
+    <p class="answer">{lead}</p>
+    <p class="pickl">{t('Show me the sun over', 'Zeig mir die Sonne über')}</p>
+    <div class="pick"><CitySelect id="city" lang={lang} /></div>
+    <p class="hint" id="cap" style="max-width:26rem;margin-top:1rem">{t(`The last 365 days on record in ${name}. One ray for each day, as long as that day was bright.`, `Die letzten 365 Tage in ${name}. Ein Strahl für jeden Tag, so lang, wie der Tag hell war.`)}</p>
+  </div>
+  <div class="sunbox" id="sunbox"><SunFigure city={start.id} name={name} caption={false} size={640} fit lang={lang} /></div>
+</section>
+<section class="wrap covers">
+  <h2 id="covh">{t(`One panel on a railing in ${name}, one average day`, `Ein Modul am Geländer in ${name}, ein mittlerer Tag`)}</h2>
+  <div class="row" id="cov" aria-live="polite"></div>
+  <p class="hint measure">{t('One square is 10 watt-hours. The panel is a 400-watt one, upright, facing ', 'Ein Quadrat sind 10 Wattstunden. Das Modul hat 450 Watt, hängt senkrecht und schaut nach ')}<span id="face">{t('south', 'Süden')}</span>{t(', without shade. Yellow is what it covers, empty is what it does not.', ', ohne Schatten. Gelb ist, was es deckt, leer ist, was fehlt.')}</p>
+</section>
+<script type="application/json" id="cd" set:html={JSON.stringify(data)} />
+<style is:global>
+  .hero { display: grid; gap: 1.5rem 3rem; align-items: center; padding-block: clamp(0.8rem, 2.5vw, 2rem) clamp(1rem, 3vw, 2rem); }
+  .pickl { font-weight: 620; margin-top: 1.8rem; }
+  .hero .pick { margin-top: 0.7rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; max-width: 31rem; }
+  .hero .pick label { font-size: 0.95rem; font-weight: 500; } .hero .pick select { font-size: 1.05rem; width: 100%; text-overflow: ellipsis; }
+  .sunbox .scale { margin: 0 !important; } .sunbox path { fill: #ee9a12; } .sunbox svg { display: block; width: 100%; height: auto; max-width: 42rem; margin-inline: auto; }
+  @media (min-width: 60rem) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); } .hero h1 { font-size: clamp(3rem, 5.1vw, 4.9rem); } }
+  .covers h2 { margin-top: 0; }
+  .covers .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.8rem clamp(1.3rem, 3vw, 2.8rem); margin-top: 1.6rem; }
+  .covers .row > div { width: calc(142px * var(--k)); }
+  .covers .row svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .covers .row p { margin: 0.7rem 0 0; font-stretch: 90%; line-height: 1.28; font-size: 1rem; min-height: 5.2em; }
+  .covers .row b { display: block; } .covers .row span { color: var(--soft); display: block; }
+  .covers .no { fill: none; stroke: #0f2a33; stroke-opacity: 0.45; }
+</style>
+<script>
+  import { slice, raysPath, isoAt, longDate, fitBox, loadSun, GEO, type SunFile } from '../../lib/sun';
+  import { squares, fmtNum } from '../../lib/energy';
+  import { cityPick, chosen } from '../../lib/citypick';
+  import { pageLang } from '../../lib/i18n';
+  const l = pageLang(), t = (en: string, de: string) => (l === 'de' ? de : en);
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const D: Record<string, number> = JSON.parse($('#cd').textContent!);
+  const watts = l === 'de' ? 450 : 400;
+  const mins = (x: number) => Math.floor((x * 60) / 5) * 5;
+  const things: [string, number, (h: number) => string][] = l === 'de' ? [
+    ['Kühlschrank', 550, (x) => (x >= 1 ? 'ein ganzer Tag' : `${Math.floor(x * 24)} Stunden`)],
+    ['WLAN-Router', 240, (x) => (x >= 2 ? `ein Tag und ${Math.floor((x - 1) * 24)} Stunden dazu` : 'ein Tag')],
+    ['Arbeitstag am Laptop', 240, (x) => (x >= 1 ? (Math.floor(x) === 1 ? 'für eine Person' : `für ${Math.floor(x)} Personen`) : `${Math.floor(x * 8)} Stunden`)],
+    ['Heizlüfter, eine Stunde', 2000, (x) => (x >= 1 ? 'die ganze Stunde' : `${mins(x)} Minuten`)],
+  ] : [
+    ['Refrigerator', 1200, (x) => (x >= 1 ? 'a whole day' : `${Math.floor(x * 24)} hours`)],
+    ['Wi-Fi router', 240, (x) => (x >= 2 ? `a day, and ${Math.floor((x - 1) * 24)} hours more` : 'a day')],
+    ['Laptop work day', 240, (x) => (x >= 1 ? `${Math.floor(x)} ${Math.floor(x) === 1 ? 'person' : 'people'}` : `${Math.floor(x * 8)} hours`)],
+    ['Space heater, one hour', 1500, (x) => (x >= 1 ? 'the whole hour' : `${mins(x)} minutes`)],
+  ];
+  function tower(wh: number, got: number, cls = 'make') {
+    const full = squares(wh / 10, 10, 12, 2), have = squares(Math.min(got, wh) / 10, 10, 12, 2), dy = full.height - have.height;
+    return `<svg viewBox="-1 -1 142 ${full.height + 2}" aria-hidden="true"><path class="no" d="${full.d}"/><g transform="translate(0 ${dy})"><path class="${cls}" d="${have.d}"/></g></svg>`;
+  }
+  function cover() {
+    const c = chosen('city'), y = D[c.id];
+    const day = (Math.abs(y) * watts) / 365, q = Math.round(day / 10);
+    $('#covh').textContent = t(`One panel on a railing in ${c.name}, one average day`, `Ein Modul am Geländer in ${c.name}, ein mittlerer Tag`);
+    $('#face').textContent = y < 0 ? t('north, where the sun is', 'Norden, wo dort die Sonne steht') : t('south', 'Süden');
+    $('#cov').innerHTML = `<div>${tower(day, day)}<p><b>${t(`It makes ${q} squares`, `Es macht ${q} Quadrate`)}</b><span>${fmtNum(q * 10, 0, l)} Wh</span></p></div>` + things.map(([n, wh, f]) => `<div>${tower(wh, day)}<p><b>${n}</b><span>${f(day / wh)}</span></p></div>`).join('');
+  }
+  const cache: Record<string, SunFile> = {};
+  let last = 0;
+  async function sun() {
+    const c = chosen('city'), turn = ++last;
+    try {
+      const f = (cache[c.id] ??= await loadSun(c.id));
+      if (turn !== last) return;
+      const i0 = f.v.length - 365, v = slice(f, i0, 365), p = document.querySelector<SVGPathElement>('#sunbox path')!, to = longDate(isoAt(f, f.v.length - 1), l);
+      p.setAttribute('d', raysPath(v, GEO)); p.ownerSVGElement!.setAttribute('viewBox', fitBox(v));
+      document.querySelector('#sunbox svg')!.setAttribute('aria-label', t(`A sun of 365 rays: sunlight in ${c.name}, ${longDate(isoAt(f, i0))} to ${to}`, `Eine Sonne aus 365 Strahlen: Sonnenlicht in ${c.name}, ${longDate(isoAt(f, i0), l)} bis ${to}`));
+      $('#cap').textContent = t(`The last 365 days on record in ${c.name}, to ${to}. One ray for each day, as long as that day was bright.`, `Die letzten 365 Tage in ${c.name}, bis zum ${to}. Ein Strahl für jeden Tag, so lang, wie der Tag hell war.`);
+    } catch { $('#cap').textContent = t('The sun data did not load. Check your connection and choose the city again.', 'Die Sonnendaten wurden nicht geladen. Prüf die Verbindung und wähl die Stadt noch einmal.'); }
+  }
+  const drawn = chosen('city').id;
+  cityPick('city', l === 'de' ? ['DE', 'AT', 'CH'] : undefined);
+  $('#city').addEventListener('change', () => { cover(); sun(); });
+  cover();
+  if (chosen('city').id !== drawn) sun();
+</script>

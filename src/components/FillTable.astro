@@ -9,7 +9,7 @@ const rows = cities.map((id) => allCities.find((c) => c.id === id)!).filter((c) 
   const w = south(c) ? day(5, 30) : day(11, 31), s = south(c) ? day(11, 31) : day(5, 30);
   return { c, w, s, dw: wh / (w * 0.9), ds: wh / (s * 0.9) };
 }).sort((a, b) => a.dw - b.dw);
-const f = (d: number) => (d < 9.5 ? `${(Math.ceil(d * 2) / 2).toString()} days` : `${Math.ceil(d)} days`).replace(/^1 days/, '1 day');
+const f = (d: number) => (d < 9.5 ? `${Math.ceil(d * 2 - 0.06) / 2} days` : `${Math.ceil(d - 0.03)} days`).replace(/^1 days/, '1 day');
 ---
 <div class="tbl"><table class="stack" style="--c:2">
   <caption>A {panel} W panel filling a {wh.toLocaleString('en-US')} Wh station</caption>

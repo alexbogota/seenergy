@@ -1,11 +1,10 @@
 ---
-import { allCities, label } from '../lib/pv';
+import CitySelect from './CitySelect.astro';
 const year = new Date().getUTCFullYear();
-const groups = [['United States', allCities.filter((c) => c.country === 'US')], ['United Kingdom', allCities.filter((c) => c.country === 'UK')], ['Elsewhere', allCities.filter((c) => !['US', 'UK'].includes(c.country))]] as const;
 ---
 <div class="panelbox blanket" id="blanket">
   <div class="pick">
-    <div class="field"><label for="b-city">City</label><select id="b-city">{groups.map(([g, l]) => <optgroup label={g}>{l.map((c) => <option value={c.id} selected={c.id === 'new-york'}>{label(c)}</option>)}</optgroup>)}</select></div>
+    <CitySelect id="b-city" />
     <div class="field"><label for="b-year">Year</label><select id="b-year">{Array.from({ length: year - 1984 + 1 }, (_, i) => year - i).map((y) => <option value={y} selected={y === year - 1}>{y}</option>)}</select></div>
   </div>
   <div class="out">
@@ -16,7 +15,8 @@ const groups = [['United States', allCities.filter((c) => c.country === 'US')], 
   <p class="hint" id="b-note" role="status"></p>
 </div>
 <script>
-  import { slice, isoAt, dayIndex, shortDate, mean, type SunFile } from '../lib/sun';
+  import { slice, isoAt, dayIndex, shortDate, mean, loadSun, type SunFile } from '../lib/sun';
+  import { cityPick } from '../lib/citypick';
   const cols = ['#12303b', '#1f5b66', '#4b8f86', '#a9bf8a', '#ecd98a', '#f6b73c', '#ee8a2c', '#fff6d8'];
   const cuts = [1, 2, 3, 4, 5, 6, 7];
   const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
@@ -24,7 +24,7 @@ const groups = [['United States', allCities.filter((c) => c.country === 'US')], 
   const cache: Record<string, SunFile> = {};
   async function draw() {
     const id = $<HTMLSelectElement>('#b-city').value, y = Number($<HTMLSelectElement>('#b-year').value);
-    const f = (cache[id] ??= await (await fetch(`/data/sun/${id}.json`)).json());
+    const f = (cache[id] ??= await loadSun(id));
     const i0 = dayIndex(f, `${y}-01-01`);
     let svg = '', rows = '', missing = 0; const count = Array(8).fill(0);
     for (let w = 0; w < 52; w++) {
@@ -39,6 +39,7 @@ const groups = [['United States', allCities.filter((c) => c.country === 'US')], 
     $('#b-key').innerHTML = cols.map((c, i) => `<li><i style="background:${c}"></i><span>${i === 0 ? 'under 1' : i === 7 ? '7 and over' : `${i} to ${i + 1}`} kWh/m²</span><b>${count[i]} ${count[i] === 1 ? 'row' : 'rows'}</b></li>`).join('');
     $('#b-note').textContent = missing ? `${missing} weeks of ${y} are not on record yet.` : '';
   }
+  cityPick('b-city');
   document.querySelectorAll('#b-city, #b-year').forEach((e) => e.addEventListener('change', draw));
   draw();
 </script>

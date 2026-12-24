@@ -1,6 +1,7 @@
 ---
 import Text from '../layouts/Text.astro';
-import { prices } from '../lib/pv';
+import { prices, allCities } from '../lib/pv';
+const lands = new Set(allCities.map((c) => c.country)).size;
 ---
 <Text title="How we calculate" description="The formulas behind every table and tool on See Energy: battery runtime, balcony solar output, savings and the suns, with the assumptions and their weak spots." lead="Every table and every tool on this site uses the formulas on this page. If you find a mistake here, you have found it everywhere, so please tell us.">
   <h2 id="scale">The scale</h2>
@@ -18,23 +19,24 @@ import { prices } from '../lib/pv';
   <p>Weak spots: old batteries, cold batteries, and your own appliances. A plug-in watt meter improves the result more than any better formula.</p>
 
   <h2 id="solar">What a panel makes</h2>
-  <p>We start from the sunlight that reached the ground in each of our 56 cities on every day since 1984, from NASA's POWER project. Then a program does four things for each day:</p>
+  <p>We start from the sunlight that reached the ground on every day of the last 20 finished years in each of our {allCities.length} cities in {lands} countries. The records come from NASA's POWER project. Then a program does four things for each day:</p>
   <ol>
     <li>It splits the light into a direct part, which casts shadows, and a diffuse part, which comes from the whole sky. The clearer the day, the smaller the diffuse part.</li>
     <li>It spreads the day over half-hour steps, following the height of the sun.</li>
-    <li>It turns the light onto the panel: upright at 90 degrees or tilted at 30, facing south, east or west (north instead of south in Australia), with 20% of the light reflected from the ground.</li>
+    <li>It turns the light onto the panel: upright at 90 degrees or tilted at 30, facing south, east or west (north instead of south below the equator), with 20% of the light reflected from the ground.</li>
     <li>It takes 78% of what lands on the panel. The rest is lost to heat, cables, the inverter, dirt and uneven cells.</li>
   </ol>
-  <p>The methods are the ones in the textbook by Duffie and Beckman, <em>Solar Engineering of Thermal Processes</em>. As a test we asked <a href="https://pvwatts.nlr.gov/" rel="noopener">PVWatts</a>, the calculator of the U.S. National Laboratory of the Rockies, about New York and Phoenix, tilted and upright. Our four results were between 5% lower and 4% higher.</p>
+  <p>The methods are the ones in the textbook by Duffie and Beckman, <em>Solar Engineering of Thermal Processes</em>. As a test we asked <a href="https://pvwatts.nlr.gov/" rel="noopener">PVWatts</a>, the calculator of the U.S. National Laboratory of the Rockies, about New York and Phoenix, tilted and upright. Our four results were between 4% lower and 4% higher.</p>
+  <p>In some countries the inverter of a plug-in kit may send only 800 watts into the outlet, in Switzerland 600. For bigger sets of panels the calculator takes off what the inverter cuts. A program splits every day into sunny and gray moments that add up to the sunlight on record, and applies the limit to each. This part is a rougher estimate than the rest: count on a few percent more or less.</p>
   <p>All of that assumes open sky. A balcony has a ceiling, side walls and neighbors, and its real output is lower, sometimes by half. The tools have a shade setting for that.</p>
 
   <h2 id="savings">What it is worth</h2>
   <p><strong>worth = output × share used at home × price per kWh</strong></p>
-  <p>The share used at home is our assumption, 80% unless the page says otherwise, and you can change it in <a href="/tools/plug-in-solar/">the tool</a>. American prices are state averages for homes, {prices.month}, from <a href={prices.source} rel="noopener">table 5.6.A of the Electric Power Monthly</a>. We count nothing for power that flows to the grid, because the laws we read do not pay for it. We do not add price increases, tax credits or the pleasure of watching the app.</p>
+  <p>The share used at home is our assumption, 80% unless the page says otherwise, and you can change it in <a href="/tools/plug-in-solar/">the tool</a>. American prices are state averages for homes, {prices.month}, from <a href={prices.source} rel="noopener">table 5.6.A of the Electric Power Monthly</a>. British ones follow <a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027" rel="noopener">Ofgem's price cap</a>, those of 38 other European countries come from <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table" rel="noopener">Eurostat</a>, homes with 2,500 to 5,000 kWh a year, taxes included. We count nothing for power that flows to the grid, because the laws we read do not pay for it. We do not add price increases, tax credits or the pleasure of watching the app.</p>
 
   <h2 id="cost">What a device costs to run</h2>
   <p><strong>cost of a year = watts × hours a day × 365 ÷ 1,000 × price per kWh</strong></p>
-  <p>The watts are averages while the thing is in use, so a refrigerator counts with 50 and not with what its label says. The prices are the state averages from the table above. <a href="/tools/running-cost/">The calculator</a> lets you change all of them.</p>
+  <p>The watts are averages while the thing is in use, so a refrigerator counts with 50 and not with what its label says. The prices are the averages described above. <a href="/tools/running-cost/">The calculator</a> lets you change all of them.</p>
 
   <h2 id="heat">Hot water and food</h2>
   <p>Warming a liter of water from 20 to 100 °C takes 93 Wh: 4,186 joules for each kilogram and degree. A real kettle loses a little, so we count 105 Wh for a liter and 100 for a quart. For everything else in the kitchen it is watts on the label × minutes ÷ 60.</p>

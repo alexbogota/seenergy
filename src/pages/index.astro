@@ -4,14 +4,12 @@ import SunFigure from '../components/SunFigure.astro';
 import PageList from '../components/PageList.astro';
 import Art from '../components/Art.astro';
 import { pagesOf, refById } from '../lib/pages';
-import { pvCities, pv, label } from '../lib/pv';
+import HomeSun from '../components/tools/HomeSun.astro';
+import { allCities } from '../lib/pv';
 import { arts } from '../lib/art';
 const solar = (await pagesOf('plug-in-solar')).slice(0, 5);
 const backup = (await pagesOf('backup-power')).slice(0, 5);
 const nSolar = (await pagesOf('plug-in-solar')).length, nBackup = (await pagesOf('backup-power')).length;
-const groups = [['United States', pvCities.filter((c) => c.country === 'US')], ['United Kingdom', pvCities.filter((c) => c.country === 'UK')], ['Elsewhere', pvCities.filter((c) => !['US', 'UK'].includes(c.country))]] as const;
-const start = pvCities.find((c) => c.id === 'new-york') ?? pvCities[0];
-const cityData = Object.fromEntries(pvCities.map((c) => [c.id, { n: c.name, y: pv[c.id].upright }]));
 // things on one baseline, each made of exactly the energy it uses
 const parade = [
   ['lights-out/wifi', 'wifi', 'Wi-Fi', 'one day'], ['lights-out/incubator', 'egg', 'Hatching eggs', 'one day'], ['lights-out/aquarium', 'fish', 'Fish tank', 'one night'],
@@ -21,21 +19,7 @@ const parade = [
 const walk = (await Promise.all(parade.map(async ([id, art, name, time]) => ({ r: await refById(id), art, name, time, n: arts[art].n })))).filter((x) => x.r);
 ---
 <Layout home title="See Energy: plug-in solar and backup power, drawn to scale" description="Plug-in solar and backup power for renters and small homes. Laws read at the source, honest arithmetic, and every number drawn to the same scale." sky="day">
-  <section class="wrap hero">
-    <div>
-      <h1>See what a balcony of sun can run</h1>
-      <p class="answer">Plug-in solar and backup power for renters and small homes. Every number on this site is drawn to one scale, so you see the answer before you read it.</p>
-      <div class="field pick"><label for="city">Show me the sun over</label>
-        <select id="city">{groups.map(([g, l]) => l.length > 0 && <optgroup label={g}>{l.map((c) => <option value={c.id} selected={c.id === start?.id}>{label(c)}</option>)}</optgroup>)}</select></div>
-      <p class="hint" id="cap" style="max-width:26rem;margin-top:1rem">The last 365 days on record in {start?.name}. One ray for each day, as long as that day was bright.</p>
-    </div>
-    <div class="sunbox" id="sunbox"><SunFigure city={start?.id} name={start?.name} caption={false} size={640} fit /></div>
-  </section>
-  <section class="wrap covers">
-    <h2 id="covh">One panel on a railing in {start?.name}, one average day</h2>
-    <div class="row" id="cov" aria-live="polite"></div>
-    <p class="hint measure">One square is 10 watt-hours. The panel is a 400-watt one, upright, facing south, without shade. Yellow is what it covers, empty is what it does not.</p>
-  </section>
+  <HomeSun h1="See what a balcony of sun can run" lead="Plug-in solar and backup power for renters and small homes. Every number on this site is drawn to one scale, so you see the answer before you read it." />
   <section class="wrap" style="padding-block:clamp(3rem,7vw,5.5rem)">
     <h2 style="margin:0">Panels work the day shift</h2>
     <p class="measure">Ten American states and Great Britain have made rules that let you plug a small solar kit into an ordinary outlet. What the rules say, what a kit earns, and what your landlord can say about it.</p>
@@ -47,7 +31,7 @@ const walk = (await Promise.all(parade.map(async ([id, art, name, time]) => ({ r
     <div class="wrap">
       <div class="g2">
         <div><h2 style="margin:0">Three cities, one year, the same scale</h2>
-          <p>Each ray is a real day of sunlight from satellite records. You can draw the sun of your own city, for any year since 1984 or from a birthday on. Free, for walls, hoops and windows.</p>
+          <p>Each ray is a real day of sunlight from satellite records. You can draw the sun of your own city, one of {allCities.length} in {new Set(allCities.map((c) => c.country)).size} countries, for any year since 1984 or from a birthday on. Free, for walls, hoops and windows.</p>
           <p><a class="btn" href="/sunroom/make-your-sun/">Make your sun</a></p></div>
         <div class="three">{[['phoenix', 'Phoenix'], ['new-york', 'New York'], ['seattle', 'Seattle']].map(([id, n]) => <div><SunFigure city={id} name={n} caption={false} cls="use" size={300} from="2025-01-01" /><span>{n}</span></div>)}</div>
       </div>
@@ -79,21 +63,8 @@ const walk = (await Promise.all(parade.map(async ([id, art, name, time]) => ({ r
       </div>
     </div>
   </section>
-  <script type="application/json" id="cd" set:html={JSON.stringify(cityData)} />
 </Layout>
 <style is:global>
-  .hero { display: grid; gap: 1.5rem 3rem; align-items: center; padding-block: clamp(0.8rem, 2.5vw, 2rem) clamp(1rem, 3vw, 2rem); }
-  .hero .pick { margin-top: 1.8rem; max-width: 19rem; }
-  .hero .pick select { font-size: 1.1rem; }
-  .sunbox .scale { margin: 0 !important; } .sunbox path { fill: #ee9a12; } .sunbox svg { display: block; width: 100%; height: auto; max-width: 42rem; margin-inline: auto; }
-  @media (min-width: 60rem) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); } .hero h1 { font-size: clamp(3rem, 5.1vw, 4.9rem); } }
-  .covers h2 { margin-top: 0; }
-  .covers .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.8rem clamp(1.3rem, 3vw, 2.8rem); margin-top: 1.6rem; }
-  .covers .row > div { width: calc(142px * var(--k)); }
-  .covers .row svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .covers .row p { margin: 0.7rem 0 0; font-stretch: 90%; line-height: 1.28; font-size: 1rem; min-height: 5.2em; }
-  .covers .row b { display: block; } .covers .row span { color: var(--soft); display: block; }
-  .covers .no { fill: none; stroke: #0f2a33; stroke-opacity: 0.45; }
   .band { padding-block: clamp(3rem, 7vw, 6rem); }
   .g2 { display: grid; gap: 2rem 3.5rem; align-items: center; }
   @media (min-width: 60rem) { .g2 { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); } }
@@ -105,40 +76,3 @@ const walk = (await Promise.all(parade.map(async ([id, art, name, time]) => ({ r
   .how { display: grid; gap: 1.6rem 3rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: clamp(2.5rem, 6vw, 4.5rem); }
   .how h3 { margin: 0; } .how p { margin-top: 0.5rem; }
 </style>
-<script>
-  import { slice, raysPath, isoAt, longDate, fitBox, GEO, type SunFile } from '../lib/sun';
-  import { squares, fmtHours } from '../lib/energy';
-  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
-  const D: Record<string, { n: string; y: number }> = JSON.parse($('#cd').textContent!);
-  const city = $<HTMLSelectElement>('#city');
-  const things: [string, number, (h: number) => string][] = [
-    ['Refrigerator', 1200, (x) => (x >= 1 ? 'a whole day' : `${Math.floor(x * 24)} hours`)],
-    ['Wi-Fi router', 240, (x) => (x >= 2 ? `a day, and ${Math.floor((x - 1) * 24)} hours more` : 'a day')],
-    ['Laptop work day', 240, (x) => (x >= 1 ? `${Math.floor(x)} ${Math.floor(x) === 1 ? 'person' : 'people'}` : `${Math.floor(x * 8)} hours`)],
-    ['Space heater, one hour', 1500, (x) => `${Math.floor((x * 60) / 5) * 5} minutes`],
-  ];
-  function tower(wh: number, got: number, cls = 'make') {
-    const full = squares(wh / 10, 10, 12, 2), have = squares(Math.min(got, wh) / 10, 10, 12, 2), dy = full.height - have.height;
-    return `<svg viewBox="-1 -1 142 ${full.height + 2}" aria-hidden="true"><path class="no" d="${full.d}"/><g transform="translate(0 ${dy})"><path class="${cls}" d="${have.d}"/></g></svg>`;
-  }
-  function cover() {
-    const c = D[city.value]; if (!c) return;
-    const day = (c.y * 0.4 * 1000) / 365;
-    $('#covh').textContent = `One panel on a railing in ${c.n}, one average day`;
-    $('#cov').innerHTML = `<div>${tower(day, day)}<p><b>It makes ${Math.round(day / 10)} squares</b><span>${Math.round(day / 10) * 10} Wh</span></p></div>` + things.map(([n, wh, f]) => `<div>${tower(wh, day)}<p><b>${n}</b><span>${f(day / wh)}</span></p></div>`).join('');
-  }
-  const cache: Record<string, SunFile> = {};
-  async function sun() {
-    const id = city.value, c = D[id];
-    try {
-      const f = (cache[id] ??= await (await fetch(`/data/sun/${id}.json`)).json());
-      const i0 = f.v.length - 365, v = slice(f, i0, 365), p = document.querySelector<SVGPathElement>('#sunbox path')!;
-      p.setAttribute('d', raysPath(v, GEO)); p.ownerSVGElement!.setAttribute('viewBox', fitBox(v));
-      document.querySelector('#sunbox svg')!.setAttribute('aria-label', `A sun of 365 rays: sunlight in ${c.n}, ${longDate(isoAt(f, i0))} to ${longDate(isoAt(f, f.v.length - 1))}`);
-      $('#cap').textContent = `The last 365 days on record in ${c.n}, to ${longDate(isoAt(f, f.v.length - 1))}. One ray for each day, as long as that day was bright.`;
-    } catch { $('#cap').textContent = 'The sun data did not load. Check your connection and choose the city again.'; }
-  }
-  city.addEventListener('change', () => { cover(); sun(); });
-  cover();
-  if (city.value !== 'new-york') sun();
-</script>

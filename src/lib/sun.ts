@@ -1,8 +1,22 @@
 // Drawing a sun from daily sunlight records. Used at build time and in the browser.
+import type { Lang } from './i18n';
 export interface SunFile { id: string; start: string; v: number[] } // v: tenths of kWh per m2 per day, -1 = no data
 export const DAY = 86400000;
 export const dayIndex = (file: { start: string }, iso: string) => Math.round((Date.parse(iso) - Date.parse(file.start)) / DAY);
 export const isoAt = (file: { start: string }, i: number) => new Date(Date.parse(file.start) + i * DAY).toISOString().slice(0, 10);
+
+/** The finished years and the current one are two files. This puts them together. */
+export function join(a: SunFile, b: SunFile): SunFile {
+  const at = dayIndex(a, b.start), v = a.v.slice(0, at);
+  while (v.length < at) v.push(-1);
+  return { id: a.id, start: a.start, v: v.concat(b.v) };
+}
+/** In the browser: all days of one city. */
+export async function loadSun(id: string): Promise<SunFile> {
+  const get = async (p: string): Promise<SunFile> => { const r = await fetch(p); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); };
+  const [a, b] = await Promise.all([get(`/data/sun/${id}.json`), get(`/data/sun/now/${id}.json`)]);
+  return join(a, b);
+}
 
 /** Values (kWh/m2) from index i0 for n days. Missing days become null. */
 export const slice = (file: SunFile, i0: number, n: number): (number | null)[] =>
@@ -64,5 +78,6 @@ export function linesPath(values: (number | null)[], o: { cx: number; cy: number
   return d;
 }
 
-export const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-export const shortDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const loc = (lang: Lang) => (lang === 'de' ? 'de-DE' : 'en-US');
+export const longDate = (iso: string, lang: Lang = 'en') => new Date(`${iso}T12:00:00Z`).toLocaleDateString(loc(lang), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const shortDate = (iso: string, lang: Lang = 'en') => new Date(`${iso}T12:00:00Z`).toLocaleDateString(loc(lang), { day: 'numeric', month: 'long', timeZone: 'UTC' });

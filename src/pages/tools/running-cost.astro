@@ -1,43 +1,24 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageList from '../../components/PageList.astro';
-import prices from '../../../data/prices.json';
+import Cost from '../../components/tools/Cost.astro';
+import { prices, allCountries, tariff } from '../../lib/pv';
 import { refById } from '../../lib/pages';
-// Average watts while the thing is in use, and hours in an ordinary day. Same typical values as data/devices.json.
-const things: [string, [string, number, number][]][] = [
-  ['Always on', [['Refrigerator', 50, 24], ['Chest freezer', 35, 24], ['Wi-Fi router', 10, 24], ['Fish tank: heater, pump, filter', 65, 24], ['NAS, two disks', 15, 24], ['Something on standby', 2, 24]]],
-  ['Heat and cold', [['Space heater', 1500, 4], ['Small window air conditioner', 320, 10], ['Box fan', 40, 8], ['Heated blanket', 60, 6], ['Kettle, four times a day', 1500, 0.25]]],
-  ['Living room and desk', [['TV', 90, 4], ['Game console and TV', 200, 2], ['Laptop', 30, 8], ['Monitor', 25, 8], ['LED lamp', 9, 5], ['3D printer, PLA', 95, 8]]],
-  ['Bedroom and yard', [['CPAP, humidifier on', 56, 8], ['Egg incubator', 12, 24], ['String lights', 10, 5]]],
-];
 const names: Record<string, string> = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
 const states = Object.entries(prices.states as Record<string, number>).map(([k, v]) => ({ k, v, n: names[k] })).sort((a, b) => a.n.localeCompare(b.n));
 const usd = (w: number, h: number) => ((w * h * 365) / 1000) * (prices.US / 100);
 const money = (n: number) => (n < 10 ? `$${n.toFixed(2)}` : `$${Math.round(n).toLocaleString('en-US')}`);
 const table = [['One watt that never sleeps', 1, 24], ['Wi-Fi router', 10, 24], ['LED lamp, 5 hours a day', 9, 5], ['TV, 4 hours a day', 90, 4], ['Laptop, 8 hours a day', 30, 8], ['Refrigerator', 50, 24], ['Fish tank', 65, 24], ['Window air conditioner, 10 hours a day', 320, 10], ['Space heater, 4 hours a day', 1500, 4]] as [string, number, number][];
+const lands = allCountries.filter((c) => tariff(c.id)).length;
 const cheap = [...states].sort((a, b) => a.v - b.v)[0], dear = [...states].sort((a, b) => b.v - a.v)[0];
 const related = (await Promise.all(['small-solar/power-savers', 'backup-power/watts-and-watt-hours', 'tools/plug-in-solar', 'tools/runtime'].map(refById))).filter(Boolean) as any[];
 ---
-<Layout title="Electricity cost calculator: what does it cost to run?" description="Pick a device, your state and the hours. See the cost per month and per year with the average electricity price of all 50 states, and the formula behind it." sky="day" kind="WebApplication" crumbs={[{ name: 'Tools', href: '/tools/' }]}>
+<Layout title="Electricity cost calculator: what does it cost to run?" description={`Pick a device, the hours and your country or state. See the cost per month and year with average prices of ${lands} countries and all 50 states.`} sky="day" kind="WebApplication" crumbs={[{ name: 'Tools', href: '/tools/' }]}>
   <div class="wrap">
     <p class="crumb" style="margin:0"><a href="/tools/">Tools</a></p>
     <header class="head"><h1>What does it cost to run?</h1>
-      <p class="answer">Pick a thing and your state. Every square is 10 watt-hours, so you see at once why the lamp is not your problem and the heater is.</p></header>
-    <div class="tool" id="rc">
-      <div class="form">
-        <div class="field"><label for="thing">What is it?</label><select id="thing">{things.map(([g, l]) => <optgroup label={g}>{l.map(([n, w, h]) => <option value={`${w}|${h}`} selected={n === 'Space heater'}>{n}</option>)}</optgroup>)}<optgroup label="Other"><option value="own">Something else</option></optgroup></select></div>
-        <div class="field"><label for="w">Watts while it is on, on average</label><input id="w" type="number" min="0.1" max="20000" step="any" value="1500" style="width:8rem" /></div>
-        <div class="field"><label for="h">Hours a day: <output id="hl"></output></label><input id="h" type="range" min="0.25" max="24" step="0.25" value="4" /></div>
-        <div class="field"><label for="st">Where?</label><select id="st"><option value={prices.US}>U.S. average</option>{states.map((s) => <option value={s.v}>{s.n}</option>)}</select></div>
-        <div class="field"><label for="rate">Price for one kWh</label><div style="display:flex;gap:.6rem;align-items:center"><input id="rate" type="number" min="0" max="500" step="any" value={prices.US} style="width:7rem" /><span>¢</span></div><p class="hint" id="rn" style="margin:0"></p></div>
-      </div>
-      <div class="stay">
-        <p class="big" id="out" role="status"></p>
-        <p class="res" id="why"></p>
-        <div id="day" style="margin-top:1.6rem"></div>
-        <p class="small soft formula" id="sum" style="margin-top:1.4rem"></p>
-      </div>
-    </div>
+      <p class="answer">Pick a thing and the place where you live. Every square is 10 watt-hours, so you see at once why the lamp is not your problem and the heater is.</p></header>
+    <Cost states={states} />
     <section class="measure prose" style="padding-block:clamp(2.5rem,6vw,4.5rem) 0">
       <h2 style="margin-top:0">A year of ordinary things</h2>
       <p>At the U.S. average of {prices.US} cents. The range is wide: {cheap.v.toFixed(2)} cents in {cheap.n}, {dear.v.toFixed(2)} in {dear.n}.</p>
@@ -55,33 +36,8 @@ const related = (await Promise.all(['small-solar/power-savers', 'backup-power/wa
         <li><strong>On the yellow EnergyGuide label</strong> for big appliances. It gives kilowatt-hours for a year, so you only multiply by your price.</li>
       </ul>
       <h2>What the calculator leaves out</h2>
-      <p>Some plans charge more in the evening than at night. The price here is the state's average for homes in {prices.month}: all that customers paid, divided by the kilowatt-hours, so the fixed monthly fee is already mixed in. It comes from the <a href={prices.source} rel="noopener">Energy Information Administration</a>. Your own bill is better: divide the total by the kilowatt-hours and type that in. The watts are typical values and not measurements of ours.</p>
+      <p>Some plans charge more in the evening than at night. The American price here is the state's average for homes in {prices.month}: all that customers paid, divided by the kilowatt-hours, so the fixed monthly fee is already mixed in. It comes from the <a href={prices.source} rel="noopener">Energy Information Administration</a>. Prices for Europe are averages for homes from <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table" rel="noopener">Eurostat</a>, the British one is <a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027" rel="noopener">Ofgem's cap</a>. Your own bill is better: divide the total by the kilowatt-hours and type that in. The watts are typical values and not measurements of ours.</p>
     </section>
     <section style="padding-block:clamp(2.5rem,6vw,4rem) clamp(3rem,7vw,6rem)"><h2 style="margin:0">Plugged into this page</h2><PageList pages={related} /></section>
   </div>
 </Layout>
-<script>
-  import { squares, fmtNum } from '../../lib/energy';
-  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
-  const thing = $<HTMLSelectElement>('#thing'), w = $<HTMLInputElement>('#w'), h = $<HTMLInputElement>('#h'), st = $<HTMLSelectElement>('#st'), rate = $<HTMLInputElement>('#rate');
-  const usd = (n: number) => (n < 0.995 ? `${n < 0.0995 ? (n * 100).toFixed(1) : Math.round(n * 100)}¢` : n < 100 ? `$${n.toFixed(2)}` : `$${fmtNum(Math.round(n))}`);
-  const hrs = (x: number) => (x < 1 ? `${Math.round(x * 60)} minutes` : x === 24 ? 'day and night' : `${fmtNum(x, 2)} ${x === 1 ? 'hour' : 'hours'}`);
-  let own = false;
-  function calc() {
-    const W = Math.max(0, Number(w.value) || 0), H = Number(h.value), r = Math.max(0, Number(rate.value) || 0);
-    const day = W * H, kwh = (day * 365) / 1000, year = (kwh * r) / 100;
-    $('#hl').textContent = hrs(H);
-    $('#out').textContent = `About ${usd(year / 12)} a month`;
-    $('#why').textContent = `${usd(year)} a year for ${fmtNum(kwh, kwh < 10 ? 1 : 0)} kWh. One hour of it costs ${(W * r) / 100000 < 0.001 ? 'less than a tenth of a cent' : usd((W * r) / 100000)}.`;
-    const n = day / 10, cap = 2400, big = n > 400, size = big ? 7 : 12, gap = big ? 1.5 : 2, cols = big ? 40 : 20;
-    const s = squares(Math.min(n, cap), cols, size, gap), width = cols * (size + gap);
-    $('#day').innerHTML = `<svg viewBox="-1 -1 ${width} ${s.height + 2}" width="${width}" style="max-width:100%;height:auto" role="img" aria-label="One day: ${Math.round(n)} squares of 10 watt-hours"><path class="use" d="${s.d}"/></svg><p class="small soft" style="margin:.7rem 0 0">One day: ${n < 10 ? fmtNum(n, 1) : fmtNum(Math.round(n))} squares of 10 Wh${n > cap ? `, of which ${fmtNum(cap)} fit here` : ''}. ${n >= 126 ? `As much as ${fmtNum(n / 120, 1)} refrigerators.` : n > 114 ? 'That is an ordinary refrigerator.' : 'A refrigerator uses 120.'}</p>`;
-    $('#sum').textContent = `${fmtNum(W, 1)} W × ${fmtNum(H, 2)} h × 365 ÷ 1,000 = ${fmtNum(kwh, 1)} kWh × ${r} ¢ = $${year.toFixed(2)}`;
-    $('#rn').textContent = own ? 'Your own price.' : 'The state average for homes. Your bill knows better.';
-  }
-  thing.addEventListener('change', () => { if (thing.value !== 'own') { const [a, b] = thing.value.split('|'); w.value = a; h.value = b; } else w.focus(); calc(); });
-  st.addEventListener('change', () => { own = false; rate.value = st.value; calc(); });
-  rate.addEventListener('input', () => { own = true; });
-  $('#rc').addEventListener('input', calc);
-  calc();
-</script>

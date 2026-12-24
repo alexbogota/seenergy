@@ -1,11 +1,11 @@
 import { raysPath, linesPath } from './sun';
 export type Style = 'gold' | 'night' | 'sky' | 'line' | 'print';
-export const styles: Record<Style, { bg: string; ray: string; first: string; text: string; name: string }> = {
-  night: { bg: '#0f2a33', ray: '#f6b73c', first: '#ffffff', text: '#ecf4f5', name: 'Poster, night' },
-  gold: { bg: '#ffc940', ray: '#0f2a33', first: '#b4390b', text: '#0f2a33', name: 'Poster, gold' },
-  sky: { bg: '#dceff6', ray: '#e07b12', first: '#0f2a33', text: '#0f2a33', name: 'Poster, sky' },
-  line: { bg: '#ffffff', ray: '#000000', first: '#000000', text: '#000000', name: 'Line, for stitching, glass and engraving' },
-  print: { bg: '#ffffff', ray: '#000000', first: '#000000', text: '#000000', name: 'Sun print, black for clear film' },
+export const styles: Record<Style, { bg: string; ray: string; first: string; text: string; name: string; de: string }> = {
+  night: { bg: '#0f2a33', ray: '#f6b73c', first: '#ffffff', text: '#ecf4f5', name: 'Poster, night', de: 'Poster, Nacht' },
+  gold: { bg: '#ffc940', ray: '#0f2a33', first: '#b4390b', text: '#0f2a33', name: 'Poster, gold', de: 'Poster, Gold' },
+  sky: { bg: '#dceff6', ray: '#e07b12', first: '#0f2a33', text: '#0f2a33', name: 'Poster, sky', de: 'Poster, Himmel' },
+  line: { bg: '#ffffff', ray: '#000000', first: '#000000', text: '#000000', name: 'Line, for stitching, glass and engraving', de: 'Linie, zum Sticken, für Glas und Gravur' },
+  print: { bg: '#ffffff', ray: '#000000', first: '#000000', text: '#000000', name: 'Sun print, black for clear film', de: 'Sonnendruck, schwarz für klare Folie' },
 };
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** An 8 by 10 sun. All suns use the same scale: 28 units for 1 kWh/m2, so two of them can be compared. */

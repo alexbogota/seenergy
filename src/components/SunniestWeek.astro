@@ -1,12 +1,11 @@
 ---
 // The brightest and the darkest week of the year in every city, averaged over all years on record. Worked out at build time.
-import { existsSync, readFileSync } from 'node:fs';
-import { allCities, label } from '../lib/pv';
-import { shortDate, type SunFile } from '../lib/sun';
-const rows = allCities.map((c) => {
-  const p = `public/data/sun/${c.id}.json`;
-  if (!existsSync(p)) return null;
-  const f: SunFile = JSON.parse(readFileSync(p, 'utf8'));
+import { coreCities, label } from '../lib/pv';
+import { shortDate } from '../lib/sun';
+import { readSun } from '../lib/sunfiles';
+const rows = coreCities.map((c) => {
+  const f = readSun(c.id);
+  if (!f) return null;
   const sum = Array(365).fill(0), n = Array(365).fill(0);
   const t0 = Date.parse(f.start);
   f.v.forEach((v, i) => {

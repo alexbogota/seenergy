@@ -34,7 +34,7 @@ const rows = data.stations.map((s) => ({ ...s, lb: s.kg ? s.kg * 2.20462 : null,
   });
 </script>
 <style>
-  button { font: inherit; color: inherit; background: none; border: 0; padding: 0.2em 0; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 0.25em; font-stretch: inherit; font-weight: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0.2em 0; min-height: 40px; vertical-align: bottom; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 0.25em; font-stretch: inherit; font-weight: inherit; }
   th[aria-sort='ascending'] button::after { content: ' ▲'; font-size: 0.7em; }
   th[aria-sort='descending'] button::after { content: ' ▼'; font-size: 0.7em; }
 </style>

@@ -6,7 +6,7 @@ import { refById } from '../../lib/pages';
 const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const related = (await Promise.all(['sunroom/make-your-sun', 'sunroom/sunniest-week', 'sunroom/newspaper-printed-by-the-sun', 'plug-in-solar/where-to-put-panels'].map(refById))).filter(Boolean) as any[];
 ---
-<Layout title="This day in sunlight: how bright was it since 1984?" description="Pick a city and a date and see how much sunlight that day brought in every year since 1984: the brightest, the darkest and the usual one." sky="golden" kind="WebApplication" crumbs={[{ name: 'Sunroom', href: '/sunroom/' }]}>
+<Layout title="This day in sunlight: how bright was it since 1984?" description="Pick a country, a city and a date and see how much sunlight that day brought in every year since 1984: the brightest, the darkest and the usual one." sky="golden" kind="WebApplication" crumbs={[{ name: 'Sunroom', href: '/sunroom/' }]}>
   <div class="wrap">
     <p class="crumb" style="margin:0"><a href="/sunroom/">Sunroom</a></p>
     <header class="head"><h1>This day in sunlight</h1>
@@ -35,7 +35,8 @@ const related = (await Promise.all(['sunroom/make-your-sun', 'sunroom/sunniest-w
   #bars svg { display: block; min-width: 40rem; width: 100%; max-width: 62rem; height: auto; } #bars text { font-size: 11px; fill: var(--fg); font-stretch: 85%; }
 </style>
 <script>
-  import { dayIndex, type SunFile } from '../../lib/sun';
+  import { dayIndex, loadSun, type SunFile } from '../../lib/sun';
+  import { cityPick, chosen } from '../../lib/citypick';
   import { squares, fmtNum } from '../../lib/energy';
   const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
   const val = (s: string) => $<HTMLSelectElement>(s).value;
@@ -44,8 +45,8 @@ const related = (await Promise.all(['sunroom/make-your-sun', 'sunroom/sunniest-w
   const t = new Date();
   $<HTMLSelectElement>('#mo').value = String(t.getMonth() + 1); $<HTMLSelectElement>('#da').value = String(t.getDate());
   async function draw() {
-    const id = val('#city'), city = $<HTMLSelectElement>('#city').selectedOptions[0].dataset.name!;
-    try { cache[id] ??= await (await fetch(`/data/sun/${id}.json`)).json(); } catch { $('#out').textContent = 'The sun data did not load.'; $('#why').textContent = 'Check your connection and choose the city again.'; return; }
+    const { id, name: city } = chosen('city');
+    try { cache[id] ??= await loadSun(id); } catch { $('#out').textContent = 'The sun data did not load.'; $('#why').textContent = 'Check your connection and choose the city again.'; return; }
     const f = cache[id], mo = Number(val('#mo')), da = Number(val('#da'));
     const all: { y: number; v: number }[] = [];
     const end = new Date(Date.parse(f.start) + (f.v.length - 1) * 864e5).getUTCFullYear();
@@ -60,6 +61,8 @@ const related = (await Promise.all(['sunroom/make-your-sun', 'sunroom/sunniest-w
     const wh = mid * 0.4 * 0.75 * 1000, q = squares(wh / 10, 20, 12, 2);
     $('#sq').innerHTML = `<svg width="282" height="${q.height + 2}" viewBox="-1 -1 282 ${q.height + 2}" role="img" aria-label="${Math.round(wh / 10)} squares"><path class="make" d="${q.d}"/></svg><p class="small soft" style="margin:.7rem 0 0;max-width:36rem">What a 400-watt panel lying flat would make on the usual ${M[mo - 1]} ${da}: about ${fmtNum(Math.round(wh / 10))} squares of 10 watt-hours. A refrigerator uses 120 a day.</p>`;
   }
+  cityPick('city');
+  $('#city').addEventListener('change', draw);
   $('#td').addEventListener('input', draw);
   draw();
 </script>

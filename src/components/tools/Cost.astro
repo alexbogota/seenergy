@@ -1,0 +1,88 @@
+---
+// What a device costs to run: device, hours, country (and American state). English and German.
+import { allCountries, tariff, prices } from '../../lib/pv';
+import type { Lang } from '../../lib/i18n';
+interface Props { lang?: Lang; states: { k: string; v: number; n: string }[] }
+const { lang = 'en', states } = Astro.props;
+const t = (en: string, de: string) => (lang === 'de' ? de : en);
+// Average watts while the thing is in use, and hours in an ordinary day. Typical values, same as data/devices.json.
+type Thing = [string, number, number];
+const things: [string, Thing[]][] = lang === 'de' ? [
+  ['Läuft immer', [['Kühlschrank, 200 kWh im Jahr', 23, 24], ['Gefriertruhe, 175 kWh im Jahr', 20, 24], ['WLAN-Router', 10, 24], ['Aquarium: Heizer, Pumpe, Filter', 65, 24], ['NAS mit zwei Platten', 15, 24], ['Etwas im Standby', 2, 24]]],
+  ['Wärme und Kälte', [['Heizlüfter', 2000, 4], ['Mobiles Klimagerät', 900, 6], ['Ventilator', 40, 8], ['Heizdecke', 60, 6], ['Wasserkocher, viermal am Tag', 2000, 0.25]]],
+  ['Wohnzimmer und Schreibtisch', [['Fernseher', 90, 4], ['Spielkonsole und Fernseher', 200, 2], ['Laptop', 30, 8], ['Monitor', 25, 8], ['LED-Lampe', 9, 5], ['3D-Drucker, PLA', 95, 8]]],
+  ['Schlafzimmer und Garten', [['CPAP-Gerät mit Befeuchter', 56, 8], ['Brutautomat', 12, 24], ['Lichterkette', 10, 5]]],
+] : [
+  ['Always on', [['Refrigerator', 50, 24], ['Chest freezer', 35, 24], ['Wi-Fi router', 10, 24], ['Fish tank: heater, pump, filter', 65, 24], ['NAS, two disks', 15, 24], ['Something on standby', 2, 24]]],
+  ['Heat and cold', [['Space heater', 1500, 4], ['Small window air conditioner', 320, 10], ['Box fan', 40, 8], ['Heated blanket', 60, 6], ['Kettle, four times a day', 1500, 0.25]]],
+  ['Living room and desk', [['TV', 90, 4], ['Game console and TV', 200, 2], ['Laptop', 30, 8], ['Monitor', 25, 8], ['LED lamp', 9, 5], ['3D printer, PLA', 95, 8]]],
+  ['Bedroom and yard', [['CPAP, humidifier on', 56, 8], ['Egg incubator', 12, 24], ['String lights', 10, 5]]],
+];
+const start = t('Space heater', 'Heizlüfter');
+const near = t('US,GB,IE', 'DE,AT').split(',');
+const lands = allCountries.map((c) => ({ ...c, n: c[lang], p: tariff(c.id) })).filter((c) => c.p);
+const top = near.map((i) => lands.find((c) => c.id === i)!), rest = lands.filter((c) => !near.includes(c.id)).sort((a, b) => a.n.localeCompare(b.n, lang));
+const data = Object.fromEntries(lands.map((c) => [c.id, [c.cur, c.small, c.p!.v, c.p![lang]]]));
+---
+<div class="tool" id="rc">
+  <div class="form">
+    <div class="field"><label for="thing">{t('What is it?', 'Was ist es?')}</label><select id="thing" autocomplete="off">{things.map(([g, l]) => <optgroup label={g}>{l.map(([n, w, h]) => <option value={`${w}|${h}`} selected={n === start}>{n}</option>)}</optgroup>)}<optgroup label={t('Other', 'Sonstiges')}><option value="own">{t('Something else', 'Etwas anderes')}</option></optgroup></select></div>
+    <div class="field"><label for="w">{t('Watts while it is on, on average', 'Watt, solange es läuft, im Mittel')}</label><input id="w" type="number" min="0.1" max="20000" step="any" value={t('1500', '2000')} style="width:8rem" autocomplete="off" /></div>
+    <div class="field"><label for="h">{t('Hours a day', 'Stunden am Tag')}: <output id="hl"></output></label><input id="h" type="range" min="0.25" max="24" step="0.25" value="4" autocomplete="off" /></div>
+    <div class="field"><label for="land">{t('Country', 'Land')}</label><select id="land" autocomplete="off">{top.map((c) => <option value={c.id}>{c.n}</option>)}<option disabled>──────</option>{rest.map((c) => <option value={c.id}>{c.n}</option>)}<option disabled>──────</option><option value="own">{t('Another country', 'Ein anderes Land')}</option></select></div>
+    <div class="field" id="stf" hidden={lang === 'de'}><label for="st">{t('State', 'Bundesstaat')}</label><select id="st" autocomplete="off"><option value={prices.US}>{t('U.S. average', 'Durchschnitt der USA')}</option>{states.map((s) => <option value={s.v}>{s.n}</option>)}</select></div>
+    <div class="field"><label for="rate">{t('Price for one kWh', 'Preis für eine kWh')}</label><div style="display:flex;gap:.6rem;align-items:center"><input id="rate" type="number" min="0" step="any" style="width:7.5rem" autocomplete="off" /><span id="unit"></span></div><p class="hint" id="rn" style="margin:0"></p></div>
+  </div>
+  <div class="stay">
+    <p class="big" id="out" role="status"></p>
+    <p class="res" id="why"></p>
+    <div id="day" style="margin-top:1.6rem"></div>
+    <p class="small soft formula" id="sum" style="margin-top:1.4rem"></p>
+  </div>
+</div>
+<script type="application/json" id="rcd" set:html={JSON.stringify({ lands: data, month: prices.month })} />
+<script>
+  import { squares, fmtNum } from '../../lib/energy';
+  import { pageLang, money, coinName } from '../../lib/i18n';
+  const l = pageLang(), t = (en: string, de: string) => (l === 'de' ? de : en), num = (n: number, d = 0) => fmtNum(n, d, l);
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const D = JSON.parse($('#rcd').textContent!) as { lands: Record<string, [string, string, number, string]>; month: string };
+  const thing = $<HTMLSelectElement>('#thing'), w = $<HTMLInputElement>('#w'), h = $<HTMLInputElement>('#h'), land = $<HTMLSelectElement>('#land'), st = $<HTMLSelectElement>('#st'), rate = $<HTMLInputElement>('#rate');
+  const hrs = (x: number) => (x < 1 ? t(`${Math.round(x * 60)} minutes`, `${Math.round(x * 60)} Minuten`) : x === 24 ? t('day and night', 'Tag und Nacht') : t(`${num(x, 2)} ${x === 1 ? 'hour' : 'hours'}`, `${num(x, 2)} ${x === 1 ? 'Stunde' : 'Stunden'}`));
+  let own = false, cur = '$', small = '¢';
+  const coin = () => coinName(small, l);
+  /** Small amounts in the small coin, middle ones with two decimals, large ones round. */
+  function cash(n: number) {
+    if (small && n < 0.995) { const c = n * 100, x = num(c, c < 9.95 ? 1 : 0); return small === '¢' ? `${x}¢` : `${x} ${coin()}`; }
+    return n < 100 ? money(n, cur, l, 2) : money(Math.round(n), cur, l);
+  }
+  function setLand() {
+    const c = D.lands[land.value];
+    ($('#stf') as HTMLElement).hidden = land.value !== 'US';
+    if (c) { [cur, small] = c; const v = land.value === 'US' ? Number(st.value) : c[2] * (small ? 100 : 1); if (!own) rate.value = String(Math.round(v * 100) / 100); } else { cur = ''; small = ''; if (!own) rate.value = ''; }
+    $('#unit').textContent = small ? coin() : cur;
+  }
+  function calc() {
+    const W = Math.max(0, Number(w.value) || 0), H = Number(h.value), r = Math.max(0, Number(rate.value) || 0), div = small ? 100 : 1;
+    const day = W * H, kwh = (day * 365) / 1000, year = (kwh * r) / div, hour = (W * r) / 1000 / div;
+    $('#hl').textContent = hrs(H);
+    $('#out').textContent = r ? t(`About ${cash(year / 12)} a month`, `Rund ${cash(year / 12)} im Monat`) : t(`${num(kwh / 12, kwh < 120 ? 1 : 0)} kWh a month`, `${num(kwh / 12, kwh < 120 ? 1 : 0)} kWh im Monat`);
+    const k = num(kwh, kwh < 10 ? 1 : 0), tiny = small && hour * 100 < 0.1;
+    $('#why').textContent = r ? t(`${cash(year)} a year for ${k} kWh. One hour of it costs ${tiny ? `less than a tenth of a ${small === '¢' ? 'cent' : small === 'p' ? 'penny' : small}` : cash(hour)}.`, `${cash(year)} im Jahr für ${k} kWh. Eine Stunde kostet ${tiny ? `weniger als ein zehntel ${small === 'cent' ? 'Cent' : small}` : cash(hour)}.`) : t(`${k} kWh a year. Type in your price to see the cost.`, `${k} kWh im Jahr. Trag deinen Preis ein, dann siehst du die Kosten.`);
+    const n = day / 10, cap = 2400, big = n > 400, size = big ? 7 : 12, gap = big ? 1.5 : 2, cols = big ? 40 : 20;
+    const s = squares(Math.min(n, cap), cols, size, gap), width = cols * (size + gap), q = n < 10 ? num(n, 1) : num(Math.round(n)), fridge = l === 'de' ? 55 : 120;
+    $('#day').innerHTML = `<svg viewBox="-1 -1 ${width} ${s.height + 2}" width="${width}" style="max-width:100%;height:auto" role="img" aria-label="${t(`One day: ${q} squares of 10 watt-hours`, `Ein Tag: ${q} Quadrate zu 10 Wattstunden`)}"><path class="use" d="${s.d}"/></svg><p class="small soft" style="margin:.7rem 0 0">${t(`One day: ${q} squares of 10 Wh${n > cap ? `, of which ${num(cap)} fit here` : ''}.`, `Ein Tag: ${q} Quadrate zu 10 Wh${n > cap ? `, davon passen ${num(cap)} hierher` : ''}.`)} ${n >= fridge * 1.05 ? t(`As much as ${num(n / fridge, 1)} American refrigerators.`, `So viel wie ${num(n / fridge, 1)} Kühlschränke.`) : n > fridge * 0.95 ? t('That is an ordinary American refrigerator.', 'Das ist ein gewöhnlicher Kühlschrank.') : t('An American refrigerator uses 120.', 'Ein Kühlschrank mit 200 kWh im Jahr braucht 55.')}</p>`;
+    $('#sum').textContent = `${num(W, 1)} W × ${num(H, 2)} h × 365 ÷ ${num(1000)} = ${num(kwh, 1)} kWh${r ? ` × ${num(r, 2)} ${small ? coin() : cur} = ${money(year, cur, l, 2)}` : ''}`;
+    const note = D.lands[land.value]?.[3];
+    $('#rn').textContent = own ? t('Your own price.', 'Dein eigener Preis.') : land.value === 'US' ? t(`Average for homes, ${D.month} (EIA). Your bill knows better.`, 'Durchschnitt für Haushalte (EIA). Deine Rechnung weiß es besser.') : note ? t(`${note[0].toUpperCase()}${note.slice(1)}. Your bill knows better.`, `${note}. Deine Rechnung weiß es besser.`) : t('Type in the price from your bill.', 'Trag den Preis von deiner Rechnung ein.');
+  }
+  // Start with the country the time zone points to, if it is one of ours. Nothing is sent.
+  const zone: Record<string, string> = { London: 'GB', Dublin: 'IE', Berlin: 'DE', Vienna: 'AT', Paris: 'FR', Madrid: 'ES', Rome: 'IT', Amsterdam: 'NL', Brussels: 'BE', Lisbon: 'PT', Warsaw: 'PL', Prague: 'CZ', Budapest: 'HU', Bucharest: 'RO', Sofia: 'BG', Athens: 'GR', Stockholm: 'SE', Oslo: 'NO', Copenhagen: 'DK', Helsinki: 'FI', Riga: 'LV', Vilnius: 'LT', Tallinn: 'EE', Istanbul: 'TR', Luxembourg: 'LU', Bratislava: 'SK', Ljubljana: 'SI', Zagreb: 'HR', Belgrade: 'RS' };
+  try { const z = zone[Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop()!]; if (z && D.lands[z] && (l === 'en' || z === 'AT')) land.value = z; } catch { /* the first country stays */ }
+  thing.addEventListener('change', () => { if (thing.value !== 'own') { const [a, b] = thing.value.split('|'); w.value = a; h.value = b; } else w.focus(); calc(); });
+  land.addEventListener('change', () => { own = false; setLand(); calc(); });
+  st.addEventListener('change', () => { own = false; setLand(); calc(); });
+  rate.addEventListener('input', () => { own = true; });
+  $('#rc').addEventListener('input', calc);
+  setLand(); calc();
+</script>

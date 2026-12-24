@@ -1,0 +1,5 @@
+{
+  "note": "Electricity prices that do not come from Eurostat or the EIA, per kWh in the money of the country. Check once a quarter.",
+  "GB": { "v": 0.3269, "en": "Ofgem price cap, January to March 2027", "de": "Ofgem-Preisdeckel, Januar bis März 2027", "source": "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027", "q": "32.69" },
+  "DE": { "v": 0.35, "en": "average of 2026 (37 cents) minus the tax cut of January 2027", "de": "Durchschnitt 2026 (37 Cent) minus Steuersenkung ab Januar 2027", "source": "https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/", "q": "37,0" }
+}

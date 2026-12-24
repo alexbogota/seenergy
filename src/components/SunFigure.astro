@@ -1,11 +1,11 @@
 ---
 // A sun drawn from one city's daily sunlight. Default: the last 365 days on record.
-import { existsSync, readFileSync } from 'node:fs';
-import { slice, raysPath, linesPath, group, isoAt, longDate, fitBox, GEO, type SunFile } from '../lib/sun';
-interface Props { city?: string; name?: string; from?: string; days?: number; per?: number; line?: boolean; size?: number; caption?: boolean; cls?: string; fit?: boolean }
-const { city = 'new-york', name = 'New York', from, days = 365, per = 1, line = false, size = 760, caption = true, cls = 'make', fit = false } = Astro.props;
-const path = `public/data/sun/${city}.json`;
-const file: SunFile | null = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null;
+import { slice, raysPath, linesPath, group, isoAt, longDate, fitBox, GEO } from '../lib/sun';
+import { readSun } from '../lib/sunfiles';
+import type { Lang } from '../lib/i18n';
+interface Props { city?: string; name?: string; from?: string; days?: number; per?: number; line?: boolean; size?: number; caption?: boolean; cls?: string; fit?: boolean; lang?: Lang }
+const { city = 'new-york', name = 'New York', from, days = 365, per = 1, line = false, size = 760, caption = true, cls = 'make', fit = false, lang = 'en' } = Astro.props;
+const file = readSun(city);
 let d = '', i0 = 0, last = '', first = '', box = '0 0 760 760';
 if (file) {
   i0 = from ? Math.round((Date.parse(from) - Date.parse(file.start)) / 86400000) : file.v.length - days;
@@ -17,7 +17,7 @@ if (file) {
 ---
 {file && (
   <figure class="scale" style="margin-top:2rem">
-    <svg viewBox={box} width={size} height={fit ? undefined : size} role="img" aria-label={`A sun of ${Math.ceil(days / per)} rays: sunlight in ${name} from ${longDate(first)} to ${longDate(last)}`}>
+    <svg viewBox={box} width={size} height={fit ? undefined : size} role="img" aria-label={lang === 'de' ? `Eine Sonne aus ${Math.ceil(days / per)} Strahlen: Sonnenlicht in ${name} vom ${longDate(first, lang)} bis ${longDate(last, lang)}` : `A sun of ${Math.ceil(days / per)} rays: sunlight in ${name} from ${longDate(first)} to ${longDate(last)}`}>
       <path d={d} class={line ? 'case' : cls} style={line ? 'stroke-width:1.6' : 'stroke:none'} />
     </svg>
     {caption && <figcaption>{name}, {longDate(first)} to {longDate(last)}. {per === 1 ? 'Each ray is one day' : `Each ray is ${per} days`}: a long ray means a lot of sunlight reached the ground. Data: NASA POWER.</figcaption>}
