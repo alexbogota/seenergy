@@ -1,15 +1,158 @@
 {
-  "note": "German laws at a second address. The official site gesetze-im-internet.de does not answer the computers of GitHub, so scripts/check-sources.mjs reads the same text at buzer.de.",
-  "sources": [
-    { "url": "https://www.buzer.de/8_EEG_2023.htm", "q": ["Steckersolargerät", "800 Voltampere"] },
-    { "url": "https://www.buzer.de/554_BGB.htm", "q": ["Steckersolargeräte", "zugemutet", "unwirksam"] },
-    { "url": "https://www.buzer.de/20_WEG.htm", "q": ["Steckersolargeräte", "Durchführung"] },
-    { "url": "https://www.buzer.de/30_MsbG.htm", "q": ["6.000", "Euro brutto"] },
-    { "url": "https://www.buzer.de/35_MsbG.htm", "q": ["100 Euro", "30 Euro"] },
-    { "url": "https://www.buzer.de/34_MsbG.htm", "q": ["vier Monate", "100 Euro"] },
-    { "url": "https://www.buzer.de/41a_EnWG.htm", "q": ["dynamisch"] },
-    { "url": "https://www.buzer.de/12_UStG.htm", "q": ["30 Kilowatt", "Solarmodul"] },
-    { "url": "https://www.buzer.de/5_DDG.htm", "q": ["Anschrift", "geschäftsmäßig"] },
-    { "url": "https://www.buzer.de/3_BKleingG.htm", "q": ["24 Quadratmetern", "dauernden Wohnen"] }
-  ]
+ "note": "German laws at a second address. The official site gesetze-im-internet.de does not answer the computers of GitHub, so scripts/check-sources.mjs reads the same text at buzer.de.",
+ "sources": [
+  {
+   "url": "https://espanol.epa.gov/node/1163",
+   "q": [
+    "Nunca use un generador portátil",
+    "ni oler",
+    "puertas y ventanas"
+   ]
+  },
+  {
+   "url": "https://espanol.epa.gov/cai/los-apagones-y-calidad-del-aire-interior-iaq",
+   "q": [
+    "parrillas para barbacoa",
+    "linternas"
+   ]
+  },
+  {
+   "url": "https://www.energias-renovables.com/autoconsumo/autoconsumoa--en-modo-apag-n-20250702",
+   "q": [
+    "85 y el 90",
+    "híbrido"
+   ]
+  },
+  {
+   "url": "https://selectra.es/energia/noticias/placas-solares-2026-apagon-sin-luz-inversor",
+   "q": [
+    "por diseño",
+    "Una batería, por sí sola",
+    "kit"
+   ]
+  },
+  {
+   "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/sanidad14/Paginas/2023/150623-medidas-proteccion-altas-temperaturas.aspx",
+   "q": [
+    "Bebe agua",
+    "lugares frescos",
+    "golpe de calor",
+    "112"
+   ]
+  },
+  {
+   "url": "https://maldita.es/malditaciencia/20211211/mecanismo-botijo-enfria-evaporacion-agua-poros/",
+   "q": [
+    "grados",
+    "seco",
+    "horas"
+   ]
+  },
+  {
+   "url": "https://www.divulgameteo.es/archivos/articulos/misarticulos/Botijos-calor.pdf",
+   "q": [
+    "Si las condiciones son ideales",
+    "dura unas horas"
+   ]
+  },
+  {
+   "url": "https://wwwhatsnew.com/2026/05/19/balcon-solar-plug-play-2026-anker-plenti-klein-ley-espana-guia/",
+   "q": [
+    "589",
+    "999"
+   ]
+  },
+  {
+   "url": "https://www.xatakahome.com/seleccion/kit-solar-leroy-merlin-que-se-instala-obras-balcones-terrazas-te-permite-tener-luz-gratis/amp",
+   "q": [
+    "395"
+   ]
+  },
+  {
+   "url": "https://pvpc.es/historico",
+   "q": [
+    "Último año",
+    "Precio medio por año",
+    "impuestos"
+   ]
+  },
+  {
+   "url": "https://tarifaluzhora.es/noticias/factura-luz-2026-noviembre-mas-cara-viento",
+   "q": [
+    "29,42",
+    "15,46",
+    "20,65"
+   ]
+  },
+  {
+   "url": "https://tarifaluzhora.es/noticias/consumo-luz-2026-media-casa-personas-invierno",
+   "q": [
+    "26,82",
+    "IVA del 21",
+    "3.220"
+   ]
+  },
+  {
+   "url": "https://tarifaluzhora.es/noticias/kit-apagon-2026-72-horas-comision-europea-coste",
+   "q": [
+    "siete cosas",
+    "1,5 litros"
+   ]
+  },
+  {
+   "url": "https://gestornormativo.creg.gov.co/gestor/entorno/docs/concepto_creg_0006427_2026.htm",
+   "q": [
+    "por ese solo hecho",
+    "suministro de energía de emergencia"
+   ]
+  },
+  {
+   "url": "https://libreria.miteco.gob.es/ebook/416/free_download",
+   "q": [
+    "RADNE",
+    "potencia máxima del inversor",
+    "potencia instalada"
+   ]
+  },
+  {
+   "url": "https://www.xatakahome.com/iluminacion-y-energia/hay-paneles-solares-que-se-cuelgan-balcon-funcionan-simple-enchufe-evitar-multa-depende-cumplir-estos-requisitos",
+   "q": [
+    "regleta",
+    "toma de tierra"
+   ]
+  },
+  {
+   "url": "https://www.ocu.org/vivienda-y-energia/paneles-fotovoltaicos/informe/paneles-solares-plug-play",
+   "q": [
+    "Tiempo para amortizar",
+    "riesgo quebrarse",
+    "bien sujeta",
+    "barandilla",
+    "peso"
+   ]
+  },
+  {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089",
+   "q": [
+    "ANEXO I Sistemas para evitar",
+    "interrumpir el suministro",
+    "interrupción de suministro",
+    "potencia instalada"
+   ]
+  },
+  {
+   "url": "https://www.miteco.gob.es/es/prensa/ultimas-noticias/2025/junio/se-presenta-el-informe-del-comite-de-analisis-de-la-crisis-elect.html",
+   "q": [
+    "a las 22.00 h",
+    "99,95%"
+   ]
+  },
+  {
+   "url": "https://www.sec.cl/generacion-ciudadana-te4/declaracion-te4/",
+   "q": [
+    "instalador eléctrico",
+    "TE4"
+   ]
+  }
+ ]
 }
