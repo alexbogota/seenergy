@@ -1,138 +1,15 @@
 {
- "note": "German laws at a second address. The official site gesetze-im-internet.de does not answer the computers of GitHub, so scripts/check-sources.mjs reads the same text at buzer.de.",
- "sources": [
-  {
-   "url": "https://www.sec.cl/generacion-ciudadana-te4/declaracion-te4/",
-   "q": [
-    "instalador eléctrico autorizado",
-    "TE-4",
-    "declarar",
-    "puesta en servicio"
-   ]
-  },
-  {
-   "url": "https://www.sec.cl/generacion-distribuida-para-autoconsumo/",
-   "q": [
-    "instalador",
-    "autoriz"
-   ]
-  },
-  {
-   "url": "https://modulor.cl/especialidades/electricidad/guia-energia-solar-fotovoltaica-te4/",
-   "q": [
-    "debe cumplir con"
-   ]
-  },
-  {
-   "url": "https://www.iec.ch/world-plugs",
-   "q": [
-    "Mexico",
-    "Peru",
-    "120 V"
-   ]
-  },
-  {
-   "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
-   "q": [
-    "Mexico",
-    "Colombia",
-    "Peru",
-    "Chile",
-    "Argentina",
-    "Ecuador",
-    "Venezuela",
-    "Bolivia",
-    "Uruguay",
-    "Paraguay",
-    "Cuba",
-    "Dominican",
-    "Guatemala",
-    "Spain",
-    "Panama",
-    "Costa Rica",
-    "Honduras",
-    "Salvador",
-    "Nicaragua",
-    "Puerto Rico"
-   ]
-  },
-  {
-   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089",
-   "q": [
-    "código de autoconsumo",
-    "comunicar",
-    "ANEXO I Sistemas para evitar el vertido",
-    "I.4",
-    "interrupción del suministro"
-   ]
-  },
-  {
-   "url": "https://libreria.miteco.gob.es/ebook/416/free_download",
-   "q": [
-    "comunicar",
-    "de oficio",
-    "baja tensión en los que la instalación generadora",
-    "menor de 100 kW"
-   ]
-  },
-  {
-   "url": "https://www.miteco.gob.es/es/prensa/ultimas-noticias/2025/junio/se-presenta-el-informe-del-comite-de-analisis-de-la-crisis-elect.html",
-   "q": [
-    "reposición",
-    "horas",
-    "12:33"
-   ]
-  },
-  {
-   "url": "https://interior.gencat.cat/es/arees_dactuacio/proteccio_civil/consells_autoproteccio_emergencies/kit-demergencia/",
-   "q": [
-    "agua",
-    "radio"
-   ]
-  },
-  {
-   "url": "https://www.proteccioncivil.es/",
-   "q": [
-    "emergencias"
-   ]
-  },
-  {
-   "url": "https://www.emergenciassanitarias.gob.es/",
-   "q": [
-    "calor"
-   ]
-  },
-  {
-   "url": "https://www.aesan.gob.es/es/actualidad/actualidad-noticias/alimentos_refrigerados",
-   "q": [
-    "hay que tirar",
-    "aspecto u olor",
-    "evaluar"
-   ]
-  },
-  {
-   "url": "https://www.sanidad.gob.es/campannas/campanas07/bombillas.htm",
-   "q": [
-    "monóxido"
-   ]
-  },
-  {
-   "url": "https://www.comunidad.madrid/servicios/salud/intoxicacion-monoxido-carbono",
-   "q": [
-    "monóxido"
-   ]
-  },
-  {
-   "url": "https://www.insst.es/",
-   "q": [
-    "monóxido"
-   ]
-  },
-  {
-   "url": "https://www.gob.mx/cenapred",
-   "q": [
-    "cortes"
-   ]
-  }
- ]
+  "note": "German laws at a second address. The official site gesetze-im-internet.de does not answer the computers of GitHub, so scripts/check-sources.mjs reads the same text at buzer.de.",
+  "sources": [
+    { "url": "https://www.buzer.de/8_EEG_2023.htm", "q": ["Steckersolargerät", "800 Voltampere"] },
+    { "url": "https://www.buzer.de/554_BGB.htm", "q": ["Steckersolargeräte", "zugemutet", "unwirksam"] },
+    { "url": "https://www.buzer.de/20_WEG.htm", "q": ["Steckersolargeräte", "Durchführung"] },
+    { "url": "https://www.buzer.de/30_MsbG.htm", "q": ["6.000", "Euro brutto"] },
+    { "url": "https://www.buzer.de/35_MsbG.htm", "q": ["100 Euro", "30 Euro"] },
+    { "url": "https://www.buzer.de/34_MsbG.htm", "q": ["vier Monate", "100 Euro"] },
+    { "url": "https://www.buzer.de/41a_EnWG.htm", "q": ["dynamisch"] },
+    { "url": "https://www.buzer.de/12_UStG.htm", "q": ["30 Kilowatt", "Solarmodul"] },
+    { "url": "https://www.buzer.de/5_DDG.htm", "q": ["Anschrift", "geschäftsmäßig"] },
+    { "url": "https://www.buzer.de/3_BKleingG.htm", "q": ["24 Quadratmetern", "dauernden Wohnen"] }
+  ]
 }

@@ -1,4 +1,4 @@
-// How much of its own solar power a home uses, without and with a small battery. For the German page about storage.
+// How much of its own solar power a home uses, without and with a small battery. For the German and the Spanish page about storage.
 // Writes data/storage.json. By hand: node scripts/calc-storage.mjs (in the workflow "Sun data" after calc-panels.mjs)
 //
 // The home uses 2,500 kWh a year: 110 W around the clock, lamps, TV and computers by the time of day (a quarter of the rest is not
@@ -60,7 +60,7 @@ function year(c, plane, watts, wh) {
   return { made: Math.round(out.made), plain: Math.round(out.plain), more: Math.round(out.stored) };
 }
 const res = {};
-for (const id of ['berlin', 'hamburg', 'cologne', 'munich', 'freiburg']) {
+for (const id of ['berlin', 'hamburg', 'cologne', 'munich', 'freiburg', 'madrid', 'barcelona', 'valencia', 'seville', 'bilbao']) {
   const c = cities.find((x) => x.id === id); res[id] = {};
   for (const [plane, watts] of [['upright', 800], ['tilted', 800], ['upright', 2000], ['tilted', 2000], ['tiltedEast', 2000]]) for (const wh of [1800]) res[id][`${plane}-${watts}`] = year(c, plane, watts, wh);
 }

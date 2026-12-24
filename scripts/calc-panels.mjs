@@ -18,7 +18,7 @@ const YEARS = 20;
 const planes = { upright: [90, 0], uprightEast: [90, -90], uprightWest: [90, 90], tilted: [30, 0], tiltedEast: [30, -90], tiltedWest: [30, 90] };
 
 // Countries where the inverter of a plug-in kit may send only so much into the outlet (watts).
-const LIMIT = { DE: 800, AT: 800, GB: 800, CH: 600 }, SIZES = [800, 1000, 1200, 1400, 1600, 1800, 2000];
+const LIMIT = { DE: 800, AT: 800, GB: 800, ES: 800, CH: 600 }, SIZES = [800, 1000, 1200, 1400, 1600, 1800, 2000];
 
 // What a small inverter cuts off depends on the moments of full sun, not on the average of the day. So a day is taken
 // apart into sunny and gray moments that add up to the sunlight on record, and only then the limit is applied.
